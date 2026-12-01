@@ -239,3 +239,31 @@ Strict checks and production build passed. The focused Home suite passed 21 test
 | 3440 × 1440 | 1935px | 1965px | +825px | 112px |
 
 Measurements are rounded to the nearest CSS pixel. The Hero height excludes the 109px header. At 1280px the extra overlap accommodates the wrapped Tigercat title. At 1024px the featured group clears RESUME by 20px and the titles and controls sit below the video. At the other checked widths, the project titles end 7–31px above the media boundary and the controls begin 17–41px below it. Subsequent sections retain their dimensions and spacing relative to Game Development. Browser checks cover the matching video and poster geometry, link containment, no horizontal overflow and stable placement through playback startup. The owner completed final visual and functional acceptance of Milestones 4.1–4.6. Acceptance includes the uncropped 16:9 video and poster, featured overlap, the 1024px layout exception, the taller Hero at wider viewports, game sections and scroll-linked navy fade, the mixed gallery and lightbox, and the footer and navigation.
+
+### Milestone 5 draft verification
+
+The pending-clearance build passed strict Astro/TypeScript checks and all 83 Chromium tests. The seven added tests cover Game inventory, Graphic grouping and carousel controls, UI/UX fit and startup media requests, About's fragment/footer behavior, and the isolated video lifecycle and failure fixture. Baseline Contact checks still assert URL, offset, history, active navigation, focus and narrow behavior. The expected accessible headings, next tabbable control, and hydration counts now reflect the reconstructed routes.
+
+The standard build emitted 213 files and 77,061,225 bytes. A production build without the private asset library emitted 213 files and 77,061,223 bytes. Startup CLS was at most 0.00638 across four routes and four desktop widths. No startup MP4 or YouTube requests were observed. See the ignored `asset-library/milestone-5-validation/REPORT.md` for comparisons, route-level bytes and the manual acceptance checklist. Final media validation depends on publication clearance and final owner acceptance.
+
+### Milestone 5 approved-media validation
+
+The initial asset-integrated build passed strict checks and 85 Chromium tests, including the actual EasyLife stream and Maxverse embed cue. Chrome played all five local MP4s after explicit activation. Across four routes at four desktop sizes, startup CLS peaked at 0.002106 and no playback media was requested during startup.
+
+After the owner cleared the four additional Graphic photographs, the complete 29-item Side Projects collection passed four-width verification. Each restored tile decoded and matched its audited box within 1 CSS pixel. A focused Chromium test covers order, next and previous navigation, the collection endpoint and focus return. A browser probe verified repeatable scroll reveal and stationary crossfade from the portrait to the following landscape photograph. Graphic startup CLS was at most 0.000458, with no horizontal overflow or startup video requests at any of the four widths.
+
+Strict checks passed and all 86 Chromium tests passed on the final production preview. An alternate preview run failed the unchanged JavaScript-disabled Contact anchor offset assertion. The full final run also passed that assertion without source or test changes. The production build emitted 465 files totaling 265,813,858 bytes. The independent build without the private asset library also succeeded with 465 files totaling 265,813,856 bytes. The comparison grid, transfer measurements and manual checklist are in the ignored `asset-library/milestone-5-validation/FINAL-REPORT.md` package. Final owner acceptance remains pending.
+
+## About refinement verification
+
+The Education, Work and Skills headings share one measured row, and Contact labels share a baseline at 1920 × 1080, 1440 × 900, 1280 × 720 and 1024 × 768. All four widths fit without horizontal scrolling. Strict Astro and TypeScript checks, the production build, and 87 Chromium tests passed. Production emitted 463 files totaling 265,816,056 bytes. The separate build without the private library emitted 463 files totaling 265,816,054 bytes.
+
+An intermediate JavaScript-disabled suite run measured a 102px Contact gap instead of 90px. The failure log is retained. Grid content previously grew beyond the audited row reserve, which could move the fragment target as text wrapped. After recalibrating the reserve, diagnostic runs with ordinary, delayed and blocked font requests held the 1280px document heading at y=2898 and the native gap at 90px, with both link activation and direct entry. The cause of the older 135px observation remains unconfirmed. Native fragment markup, navigation and history behavior are preserved. See the ignored `asset-library/milestone-5-validation/about-refinement/REPORT.md` for the four-width screenshots and measurements.
+
+### Final Contact micro-refinement
+
+The owner approved Arial Italic as the final Contact typeface and closed Bree acquisition. At all four desktop reference sizes, Chromium verified `#4F4F4F` on all three labels and an 8px upward shift of the phone icon. The label baselines and the other icon boxes matched the prior build. The email retained its mailto destination, no resting underline and a visible focus outline. Strict checks, the production build and all 87 Chromium tests passed. The build emitted 463 files totaling 265,816,062 bytes. See the ignored `asset-library/milestone-5-validation/about-refinement/` directory for the screenshots and measurements.
+
+### Milestone 5 final owner acceptance
+
+The owner accepted Game, Graphic with all 29 Side Projects artworks, UI/UX including mixed-media playback, and About. Acceptance includes the Education, Work and Skills grid and typography, Contact card typography and colors, icon sizing and alignment, the final label color and phone icon shift, permanent Arial Italic, the OYA destination correction, and the removal of the obsolete Taoyou link. Milestone 5 is complete. The original intermittent JavaScript-disabled Contact offset remains documented above with its root cause unconfirmed.

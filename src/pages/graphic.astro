@@ -1,9 +1,67 @@
 ---
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import PortfolioFooter from '../components/PortfolioFooter.astro';
+import Gallery from '../components/gallery/Gallery.astro';
+import { measuredGalleryLayout } from '../components/gallery/measuredGalleryLayout';
+import { animation, commercial, commercialGeometry, graphicSide, graphicSideGeometry, webDesign } from '../data/mainGalleryArtwork';
+import { Image } from 'astro:assets';
+import '../styles/mainCollections.css';
+
+const webLinks = ['https://ian9807281.wixsite.com/metamental', 'https://ian9807281.wixsite.com/cairdrop'];
+const bannerWidths = (max: number) => [...new Set([480, 960, 1440, 1820].map((width) => Math.min(width, max)))];
 ---
 
 <PortfolioLayout title="Graphic Design | Ian Wang" description="Ian Wang’s graphic design portfolio." activeItem="graphic">
-  <main class="inline-gutter">
-    <h1>Graphic Design</h1>
+  <main>
+    <h1 class="portfolio-page-label">Graphic Design</h1>
+    <section aria-labelledby="commercial">
+      <h2 id="commercial" class="collection-heading primary-heading">COMMERCIAL ARTWORKS</h2>
+      <div class="collection-body commercial">
+        <Gallery label="Commercial Artworks" sources={commercial} defaultContainerWidth={1360}
+          measuredLayout={measuredGalleryLayout(commercialGeometry, 80)} radius={20} />
+      </div>
+    </section>
+    <section class="next-collection" aria-labelledby="graphic-side">
+      <h2 id="graphic-side" class="collection-heading">SIDE PROJECTS</h2>
+      <div class="collection-body side-projects">
+        <Gallery label="Graphic Side Projects" sources={graphicSide} defaultContainerWidth={1340}
+          measuredLayout={measuredGalleryLayout(graphicSideGeometry, 100)} radius={20} />
+      </div>
+    </section>
+    <section class="next-collection" aria-labelledby="animation">
+      <h2 id="animation" class="collection-heading">3D ANIMATION &amp; PROCEDURAL ART</h2>
+      <div class="collection-body">
+        <Gallery label="3D Animation and Procedural Art" sources={animation} defaultContainerWidth={1340} radius={20} carousel />
+      </div>
+    </section>
+    <section class="next-collection web-design" aria-labelledby="web-design">
+      <h2 id="web-design" class="collection-heading">WEB DESIGN</h2>
+      <div class="collection-body banners">
+        {webDesign.map((work, index) => (
+          <a href={webLinks[index]} target="_blank" rel="noopener noreferrer" class="banner" aria-label={`View ${work.title}`}>
+            <Image src={work.image} alt={work.alt} widths={bannerWidths(work.image.width)} sizes="calc(100vw - 100px)"
+              format="webp" quality={90} />
+          </a>
+        ))}
+      </div>
+    </section>
   </main>
+  <PortfolioFooter />
 </PortfolioLayout>
+
+<style>
+  .commercial { margin-inline: clamp(18px, 4vw, 40px); }
+  @media (width >= 1024px) {
+    .side-projects { margin-inline: 50px; }
+  }
+  .banners { display: grid; gap: 31px; padding-bottom: 104px; }
+  .banner {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1820 / 820;
+    background: #0d0d30;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .banner img { width: 100%; height: 100%; object-fit: cover; }
+</style>

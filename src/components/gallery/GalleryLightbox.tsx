@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import Lightbox, { ImageSlide, useContainerRect, useLightboxState, useMotionPreference, type ContainerRect } from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
 import type { GalleryItem } from './galleryTypes';
+import GalleryPlaybackControls from './GalleryPlaybackControls';
 import styles from './gallery.module.css';
 
 interface Props {
@@ -79,7 +80,7 @@ function ArtworkFrame({ artwork, rect, phase, active, onReady, onFinished }: Art
   );
 }
 
-function ViewerContent({ items }: { items: readonly GalleryItem[] }) {
+function ViewerContent({ items, open }: { items: readonly GalleryItem[]; open: boolean }) {
   const { currentIndex } = useLightboxState();
   const [stage, setStage] = useState<{ settled: number; incoming?: number }>({ settled: currentIndex });
   const reducedMotion = useMotionPreference();
@@ -112,6 +113,9 @@ function ViewerContent({ items }: { items: readonly GalleryItem[] }) {
             />
           );
         })}
+        {open && settled === currentIndex && next === undefined && item.playback && (
+          <GalleryPlaybackControls key={item.id} media={item.playback} title={item.title} />
+        )}
       </div>
       <aside className={styles.information} aria-live="polite" aria-label="Artwork information" tabIndex={0}>
         <h2>{item.title}</h2>
@@ -146,7 +150,7 @@ export default function GalleryLightbox({ label, items, index, open, close, exit
       render={{
         // The carousel retains its navigation state. The artwork stays in the stationary controls layer.
         slide: () => <></>,
-        controls: () => <ViewerContent items={items} />,
+        controls: () => <ViewerContent items={items} open={open} />,
         iconPrev: () => <Chevron previous />,
         iconNext: () => <Chevron />,
       }}

@@ -1,0 +1,167 @@
+﻿import { expect, test } from '@playwright/test';
+
+test('Game retains ten linked projects in audited grouping and order', async ({ page }) => {
+  await page.goto('/game/');
+  const game = page.getByRole('main');
+  const titles = ['Tigercat Simulator', 'Scotty', 'Neon Flash', 'DreadArmilla', 'Neon Break', 'Dummy Insomnia',
+    'Toy Mania', 'Traffic Jam', 'Yell Out for Survival', 'Other'];
+  expect(await game.getByRole('heading', { level: 3 }).allTextContents()).toEqual(titles);
+  await expect(game.getByRole('link', { name: 'Tigercat Simulator' })).toHaveAttribute('href', 'https://www.ianwang.info/tigercat-simulator');
+  await expect(game.getByRole('link', { name: 'Other' })).toHaveAttribute('href', 'https://www.ianwang.info/copy-of-scotty');
+  await expect(game.getByRole('heading', { name: 'PROFESSIONAL PROJECTS' })).toBeVisible();
+  await expect(game.getByRole('heading', { name: 'SIDE PROJECTS' })).toBeVisible();
+});
+
+test('Graphic collections remain distinct and carousel can select its last slide', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/graphic/');
+  await expect(page.getByRole('region', { name: 'Commercial Artworks', exact: true }).locator('[data-gallery-item]')).toHaveCount(19);
+  await expect(page.getByRole('region', { name: 'Graphic Side Projects' }).locator('[data-gallery-item]')).toHaveCount(29);
+  const animation = page.getByRole('region', { name: '3D Animation and Procedural Art' });
+  await expect(animation.locator('[data-gallery-item]')).toHaveCount(4);
+  await animation.scrollIntoViewIfNeeded();
+  await expect(animation.locator('xpath=..')).not.toHaveAttribute('ssr');
+  await animation.getByRole('button', { name: /Show .*Surviving/ }).click();
+  await expect(animation.getByRole('button', { name: 'Next', exact: true })).toBeDisabled();
+  await expect(animation.getByRole('button', { name: 'Previous', exact: true })).toBeEnabled();
+  await expect(page.getByRole('link', { name: 'View Caridrop' })).toHaveAttribute('target', '_blank');
+});
+
+test('Graphic lightbox continues from the original photographs through the restored collection end', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/graphic/');
+  const sideProjects = page.getByRole('region', { name: 'Graphic Side Projects' });
+  const titles = ['Photography3', 'line1 after effect.jpg', 'color2.jpg', 'IMGP4073.JPG', 'IMGP4233.JPG'];
+  const artwork = sideProjects.locator('[data-gallery-item]');
+  expect((await artwork.evaluateAll((tiles) => tiles.map((tile) => tile.getAttribute('aria-label')))).slice(-5))
+    .toEqual(titles.map((title) => `View ${title}`));
+
+  const first = sideProjects.getByRole('link', { name: 'View Photography3', exact: true });
+  await first.scrollIntoViewIfNeeded();
+  await expect(sideProjects.locator('xpath=..')).not.toHaveAttribute('ssr');
+  await first.click();
+  const viewer = page.getByRole('dialog');
+  const settled = viewer.locator('[data-lightbox-frame="settled"]');
+  const next = viewer.getByRole('button', { name: 'Next', exact: true });
+  for (const title of titles.slice(1)) {
+    await next.click();
+    await expect(settled.getByRole('img', { name: title, exact: true })).toBeVisible();
+    await expect(viewer.getByRole('heading', { name: title, exact: true })).toBeVisible();
+  }
+  await expect(next).toBeDisabled();
+  await viewer.getByRole('button', { name: 'Previous', exact: true }).click();
+  await expect(settled.getByRole('img', { name: 'IMGP4073.JPG', exact: true })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(first).toBeFocused();
+});
+
+for (const width of [1024, 1280]) {
+  test(`mobile UI presentations fit at ${width}px without autoplay requests`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    const playback: string[] = [];
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (url.pathname.endsWith('.mp4') || /(^|\.)youtube(?:-nocookie)?\.com$/.test(url.hostname)) playback.push(url.href);
+    });
+    await page.goto('/ui-ux/');
+    const mobile = page.getByRole('region', { name: 'Mobile App UI' });
+    const game = page.getByRole('region', { name: 'Game UI' });
+    await expect(mobile.locator('[data-gallery-item]')).toHaveCount(2);
+    await expect(game.locator('[data-gallery-item]')).toHaveCount(16);
+    for (const tile of await mobile.locator('[data-gallery-item]').all()) {
+      const rect = (await tile.boundingBox())!;
+      expect(rect.x).toBeGreaterThanOrEqual(0);
+      expect(rect.x + rect.width).toBeLessThanOrEqual(width);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    expect(playback).toEqual([]);
+  });
+}
+
+test('About preserves public section labels and uses a native contact target', async ({ page }) => {
+  await page.goto('/about/#contact');
+  await expect(page.locator('#contact')).toBeFocused();
+  await expect(page.getByRole('link', { name: 'ABOUT', exact: true })).toHaveAttribute('aria-current', 'page');
+  for (const label of ['ABOUT ME', 'EDUCATION', 'WORK', 'SKILLS', 'GET IN TOUCH WITH ME!']) {
+    await expect(page.getByRole('heading', { name: label, exact: true })).toBeVisible();
+  }
+  await expect(page.locator('main form')).toHaveCount(0);
+  await expect(page.locator('main a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:ian980728@gmail.com');
+  await expect(page.getByText('+1(647)893-9024', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'BACK TO TOP' }).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+});
+
+test('About corrects company destinations and restores the experience and Contact hierarchy', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/about/');
+  const work = page.getByRole('region', { name: 'WORK', exact: true });
+  const oya = work.getByRole('link', { name: 'OYA Black Arts Coalition ↗' });
+  await expect(oya).toHaveAttribute('href', 'https://oyablackarts.org/');
+  await expect(oya).toHaveAttribute('target', '_blank');
+  await expect(oya).toHaveCSS('color', 'rgb(0, 150, 230)');
+  const taoyou = work.getByText('Taoyou Technology Co.,Ltd', { exact: true });
+  await expect(taoyou).toHaveCSS('color', 'rgb(204, 204, 204)');
+  await expect(taoyou).toHaveCSS('font-size', '16px');
+  await expect(work.getByRole('link', { name: /Taoyou/i })).toHaveCount(0);
+  await expect(page.locator('a[href*="taoyouwang.com"]')).toHaveCount(0);
+
+  const headings = page.getByRole('heading', { name: /^(EDUCATION|WORK|SKILLS)$/ });
+  const top = await headings.evaluateAll((items) => items.map((heading) => heading.getBoundingClientRect().top));
+  expect(new Set(top).size).toBe(1);
+  for (const heading of await headings.all()) await expect(heading).toHaveCSS('font-style', 'normal');
+  await expect(work.getByText('Tianjin, China', { exact: false })).toHaveCSS('color', 'rgb(165, 165, 189)');
+  const email = page.getByRole('link', { name: 'ian980728@gmail.com' });
+  await expect(email).toHaveAttribute('href', 'mailto:ian980728@gmail.com');
+  await expect(email).toHaveCSS('text-decoration-line', 'none');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1024);
+});
+
+test('published UI presentation preserves portrait playback and never preloads its MP4', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const playback: string[] = [];
+  page.on('request', (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.endsWith('.mp4')) playback.push(path);
+  });
+  await page.goto('/ui-ux/');
+  const apps = page.getByRole('region', { name: 'Mobile App UI', exact: true });
+  await apps.scrollIntoViewIfNeeded();
+  await expect(apps.locator('xpath=..')).not.toHaveAttribute('ssr');
+  await apps.getByRole('link', { name: 'View EasyLife' }).click();
+  const viewer = page.getByRole('dialog');
+  await expect(viewer.getByRole('heading', { name: 'EasyLife' })).toBeVisible();
+  expect(playback).toEqual([]);
+  await viewer.getByRole('button', { name: 'Play EasyLife' }).click();
+  const video = viewer.locator('video');
+  await expect.poll(() => video.evaluate((e: HTMLVideoElement) => [e.videoWidth, e.videoHeight])).toEqual([702, 1522]);
+  expect(playback.every((path) => path.endsWith('/ux-m-02.mp4'))).toBe(true);
+  await viewer.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(viewer.getByRole('heading', { name: 'Best Taste' })).toBeVisible();
+  await expect(viewer.locator('video')).toHaveCount(0);
+  expect(playback.some((path) => path.endsWith('/ux-m-04.mp4'))).toBe(false);
+  await viewer.getByRole('button', { name: 'Close' }).click();
+  await expect(apps.getByRole('link', { name: 'View EasyLife' })).toBeFocused();
+});
+
+test('the approved Maxverse embed preserves its start cue and waits for Play', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const embeds: string[] = [];
+  await page.route('https://www.youtube-nocookie.com/**', async (route) => {
+    embeds.push(route.request().url());
+    await route.fulfill({ contentType: 'text/html', body: '<title>Embedded player fixture</title>' });
+  });
+  await page.goto('/graphic/');
+  const carousel = page.getByRole('region', { name: '3D Animation and Procedural Art' });
+  await carousel.scrollIntoViewIfNeeded();
+  await expect(carousel.locator('xpath=..')).not.toHaveAttribute('ssr');
+  await carousel.getByRole('button', { name: /Show .*Maxverse/ }).click();
+  await carousel.getByRole('link', { name: /View .*Maxverse/ }).click();
+  const viewer = page.getByRole('dialog');
+  expect(embeds).toEqual([]);
+  await viewer.getByRole('button', { name: /Play .*Maxverse/ }).click();
+  await expect(viewer.locator('iframe')).toHaveAttribute('src', /VEuda9mUihQ.*start=48/);
+  await expect.poll(() => embeds.length).toBe(1);
+  await viewer.getByRole('button', { name: 'Close' }).click();
+  await expect(page.locator('iframe')).toHaveCount(0);
+});

@@ -25,6 +25,37 @@
   display: block;
 }
 
+.tileCaption {
+  display: block;
+  color: var(--color-text);
+  font: italic 700 clamp(20px, 3vw, 50px)/1.2 var(--font-body);
+  padding-bottom: 0.45em;
+}
+
+.homeMixed[data-captions] > a { text-decoration: none; }
+
+.mediaCarousel { display: grid; grid-template-columns: minmax(0, 1fr) clamp(94px, 7.8vw, 150px); gap: 12px; }
+.carouselTrack {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.carouselTrack a { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; text-decoration: none; }
+.carouselTrack img { display: block; width: 100%; aspect-ratio: 1670 / 687; object-fit: cover; }
+.carouselTrack span { display: block; margin-block: 0.4rem; }
+.carouselRail { display: grid; align-content: start; gap: 0.4rem; }
+:global(astro-island[ssr]) .carouselRail { visibility: hidden; }
+.carouselRail button { padding: 0.25rem; border: 1px solid #757584; background: var(--color-surface); color: var(--color-text); }
+.carouselRail button[aria-current] { border-color: var(--color-accent); }
+.carouselRail img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (width < 768px) {
+  .mediaCarousel { grid-template-columns: minmax(0, 1fr); }
+  .carouselRail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .carouselRail button:first-child, .carouselRail button:last-child { grid-column: span 2; }
+}
+
 .homeMixed img {
   width: 100%;
   height: auto;
@@ -50,6 +81,7 @@
     height: 100%;
     object-fit: cover;
   }
+  .homeMixed[data-captions] img { height: calc(100% - 1.65em); }
 }
 
 @container (width >= 1052px) {
@@ -117,6 +149,41 @@
 .frame[data-lightbox-frame="pending"] {
   opacity: 0;
 }
+
+.playbackPrompt, .playback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  color: var(--color-text);
+}
+
+.playbackPrompt { pointer-events: none; }
+.playbackPrompt button, .stopPlayback {
+  pointer-events: auto;
+  border: 1px solid currentColor;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.playback {
+  container-type: size;
+  place-items: center;
+  place-content: stretch;
+  background: var(--color-surface);
+}
+
+.playback :is(video, iframe) {
+  grid-area: 1 / 1;
+  max-height: 100%;
+  border: 0;
+}
+
+.playback [role="status"], .stopPlayback { position: absolute; }
+.stopPlayback { bottom: 0.5rem; right: 0.5rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Fade one complete stage over the solid outgoing stage. This keeps the

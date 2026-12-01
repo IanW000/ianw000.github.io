@@ -45,3 +45,24 @@ Use these audited Wix destinations in the Home preview. Replace them with local 
 | Dummy Insomnia | https://www.ianwang.info/dummy-insomnia |
 
 The Home artwork gallery uses the in-page lightbox. Legacy Wix `?pgid=` links are deferred.
+
+## Milestone 5 additional Game listing destinations
+
+The Wix widget and route model confirm ten Game destinations. Six match the Home list above. The four additions follow. Enter the explicit live Wix paths in the Game preview after approval. Replace all ten Game destinations and the Home occurrences during Milestone 6 before domain cutover. The label and unusual path for Other reflect the published Wix route and are flagged for owner confirmation.
+
+| Game listing | Temporary preview destination |
+| --- | --- |
+| Scotty | https://www.ianwang.info/scotty |
+| Toy Mania | https://www.ianwang.info/toy-mania |
+| Yell Out for Survival | https://www.ianwang.info/yell-out-for-survival |
+| Other | https://www.ianwang.info/copy-of-scotty |
+
+Chromium directly verified Other at `/copy-of-scotty` and Tigercat Simulator at `/tigercat-simulator`. Both returned HTTP 200 and identifiable page headings. Other is a collection of mini-projects. The planned Milestone 6 local route is `/other/`. Evaluate legacy Wix path compatibility with project-page reconstruction.
+
+Milestone 5 draft Contact keeps the accepted instant fragment navigation. A route-local history handler restores the Contact heading offset and focus after navigation back to the fragment when the browser restores a scroll position from a later focused control.
+
+The published Contact address and telephone have owner clearance and are restored exactly. Email uses its audited mailto link. The telephone remains text, matching Wix.
+
+### About external destinations
+
+OYA Black Arts Coalition opens `https://oyablackarts.org/` in a new tab. Taoyou Technology Co.,Ltd is plain employment text with no destination. Milestone 8 includes the broader external-link reliability and safety audit.

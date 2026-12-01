@@ -6,7 +6,7 @@ const routes = [
   ['/game/', 'Game Development', 'GAME'],
   ['/graphic/', 'Graphic Design', 'GRAPHIC'],
   ['/ui-ux/', 'UI/UX Design', 'UI/UX'],
-  ['/about/', 'About', 'ABOUT'],
+  ['/about/', 'Ian Wang', 'ABOUT'],
 ] as const;
 const destinations = ['/', '/game/', '/graphic/', '/ui-ux/', '/about/', '/about/#contact'];
 const viewports = [
@@ -19,7 +19,7 @@ const logo = (page: Page) => header(page).getByRole('link', { name: 'Ian Wang â€
 const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
 
 async function contactGap(page: Page) {
-  const contact = await page.getByRole('heading', { name: 'Contact' }).boundingBox();
+  const contact = await page.getByRole('heading', { name: 'GET IN TOUCH WITH ME!' }).boundingBox();
   const bar = await header(page).boundingBox();
   return contact && bar ? Math.round(contact.y - bar.y - bar.height) : null;
 }
@@ -27,7 +27,7 @@ async function contactGap(page: Page) {
 async function expectContact(page: Page) {
   await expect(page).toHaveURL(/\/about\/#contact$/);
   await expect.poll(() => contactGap(page)).toBe(90);
-  await expect(page.getByRole('heading', { name: 'Contact' })).toBeInViewport();
+  await expect(page.getByRole('heading', { name: 'GET IN TOUCH WITH ME!' })).toBeInViewport();
   await expect(link(page, 'ABOUT')).toHaveAttribute('aria-current', 'page');
   await expect(link(page, 'CONTACT')).not.toHaveAttribute('aria-current');
 }
@@ -53,7 +53,8 @@ test('static documents open directly, refresh and link back Home', async ({ page
     await expect(link(page, active)).toHaveAttribute('aria-current', 'page');
     expect(await nav(page).getByRole('link').evaluateAll((links) => links.map((item) => item.getAttribute('href'))))
       .toEqual(destinations);
-    await expect(page.locator('astro-island')).toHaveCount(path === '/' ? 1 : 0);
+    const islandCounts = { '/': 1, '/game/': 0, '/graphic/': 3, '/ui-ux/': 2, '/about/': 0 };
+    await expect(page.locator('astro-island')).toHaveCount(islandCounts[path]);
     await logo(page).click();
     await expect(page).toHaveURL('/');
     await expect.poll(() => scrollY(page)).toBe(0);
@@ -110,7 +111,7 @@ test('Contact works across documents, directly, after reload and returns to Abou
   await tab.close();
   await link(page, 'CONTACT').click();
   await expectContact(page);
-  await expect(page.getByRole('heading', { name: 'Contact' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'GET IN TOUCH WITH ME!' })).toBeFocused();
   await page.reload();
   await expectContact(page);
   await page.goto('/game/');
@@ -140,9 +141,10 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
     expect(await page.evaluate(() => [history.length, Reflect.get(window, 'contactNavigationMarker')]))
       .toEqual([start + 1, 'same document']);
-    await expect(page.getByRole('heading', { name: 'Contact' })).toBeFocused();
+    await expect(page.getByRole('heading', { name: 'GET IN TOUCH WITH ME!' })).toBeFocused();
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('main').getByRole('link', { name: 'Return to Home' })).toBeFocused();
+    const email = page.locator('main a[href^="mailto:"]');
+    await expect(await email.count() ? email : page.getByRole('contentinfo').getByRole('link', { name: 'HOME PAGE' })).toBeFocused();
     await page.goBack();
     await expect(page).toHaveURL('/about/');
     await expect.poll(() => scrollY(page)).toBe(60);
@@ -153,7 +155,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     await link(page, 'CONTACT').click();
     await expectContact(page);
     expect(await page.evaluate(() => history.length)).toBe(start + 1);
-    await expect(page.getByRole('heading', { name: 'Contact' })).toBeFocused();
+    await expect(page.getByRole('heading', { name: 'GET IN TOUCH WITH ME!' })).toBeFocused();
   });
 }
 
@@ -190,7 +192,7 @@ test.describe('without JavaScript', () => {
     await expect(header(page)).toHaveCSS('background-color', 'rgb(1, 1, 39)');
     await link(page, 'CONTACT').click();
     await expectContact(page);
-    await expect(page.getByRole('heading', { name: 'Contact' })).toBeFocused();
+    await expect(page.getByRole('heading', { name: 'GET IN TOUCH WITH ME!' })).toBeFocused();
     await link(page, 'ABOUT').click();
     await expect.poll(() => scrollY(page)).toBe(0);
   });
@@ -235,7 +237,7 @@ for (const [width, height] of viewports) {
       }
       await page.keyboard.press('Enter');
       await expect(page).toHaveURL('/about/#contact');
-      const contact = page.getByRole('heading', { name: 'Contact' });
+      const contact = page.getByRole('heading', { name: 'GET IN TOUCH WITH ME!' });
       await expect(contact).toBeFocused();
       await expect(contact).toBeInViewport();
       await expect.poll(async () => Math.round((await contact.boundingBox())?.y ?? -1)).toBe(16);

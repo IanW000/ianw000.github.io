@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GalleryIsland from '../../components/gallery/GalleryIsland';
+import { galleryCheckItems } from '../../data/galleryCheck';
+import type { GalleryItem } from '../../components/gallery/galleryTypes';
+
+const samples: GalleryItem[] = [
+  galleryCheckItems[0],
+  { ...galleryCheckItems[1], playback: { kind: 'mp4', src: '/videos/home-hero.mp4', width: 1920, height: 1080 } },
+  { ...galleryCheckItems[2], playback: { kind: 'youtube', id: 'testVideo01', start: 12, width: 1920, height: 1080 } },
+];
+---
+
+<BaseLayout title="Media gallery verification">
+  <main class="inline-gutter">
+    <h1>Media gallery verification</h1>
+    <GalleryIsland label="Mixed media fixture" items={samples} defaultContainerWidth={1200} client:load />
+  </main>
+</BaseLayout>

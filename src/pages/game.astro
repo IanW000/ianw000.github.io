@@ -1,9 +1,42 @@
----
+﻿---
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import PortfolioFooter from '../components/PortfolioFooter.astro';
+import GameListingCard from '../components/GameListingCard.astro';
+import { professionalGames, sideGames } from '../data/gameListing';
 ---
 
 <PortfolioLayout title="Game Development | Ian Wang" description="Ian Wang’s game development portfolio." activeItem="game">
-  <main class="inline-gutter">
-    <h1>Game Development</h1>
+  <main>
+    <h1 class="page-label">Game Development</h1>
+    <section aria-labelledby="professionals">
+      <h2 id="professionals">PROFESSIONAL PROJECTS</h2>
+      <div class="game-grid">{professionalGames.map((game) => <GameListingCard {game} eager />)}</div>
+    </section>
+    <section aria-labelledby="side-projects">
+      <h2 id="side-projects">SIDE PROJECTS</h2>
+      <div class="game-grid">{sideGames.map((game) => <GameListingCard {game} />)}</div>
+    </section>
   </main>
+  <PortfolioFooter />
 </PortfolioLayout>
+
+<style>
+  .page-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  h2 {
+    margin: 0;
+    padding: 21px clamp(18px, 4vw, 40px) 11px;
+    border-bottom: 1px solid var(--color-divider);
+    font: 700 italic clamp(30px, 7vw, 70px)/1.4 var(--font-body);
+  }
+  .game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 106px 40px;
+    padding: 70px clamp(18px, 4vw, 40px) 17px;
+  }
+  section:last-child .game-grid { padding-bottom: 106px; }
+  @media (width >= 1024px) { h2 { padding-inline-end: 4px; } }
+  @media (width < 760px) {
+    .game-grid { grid-template-columns: 1fr; gap: 44px; padding-block: 36px; }
+  }
+</style>

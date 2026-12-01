@@ -104,3 +104,22 @@ The video uses a stream-copy fast-start remux of the video-only 1920 × 1080, 60
 Sharp produced a 920px lossless DreadArmilla input and lossless gallery inputs capped at a 2560px long edge. The Traffic Jam and Dummy Insomnia private composition matches were cropped to the Wix source proportions. The hero poster and Wix project exports feed responsive Astro WebP generation. The transition is an independent alpha layer. Home gallery thumbnails use 480px, 960px and 1440px candidates capped to source width. Lightbox display images are requested on activation and retain PNG for artwork with dense typography, sharp edges or alpha. The original Wix-shaped crop is applied only to thumbnails where the Home composition requires it.
 
 The retained hero remux and original Wix playback export have identical SHA-256 hashes for their H.264 video packet stream.
+
+## Milestone 5 publication scope
+
+The owner explicitly approved all 70 previously held asset records and the audited public Contact email and telephone. All 70 are integrated. The Git-ignored `asset-library/milestone-5-review/integration-evidence.json` records the chosen Wix or private source, derivative and processing result by ID. Exact downloads and encoding samples stay in ignored staging. Game uses the exact distinct Neon Flash, Neon Break and Dummy Insomnia Wix listing exports. Mad Minutes uses the verified private image. About uses the exact higher-resolution brand asset and approved Contact graphics. Shared artwork is reused where appropriate.
+
+The five local videos use fast-start MP4 remuxes. SHA-256 stream hashes matched for video and any audio tracks. Fourteen-second CRF 18 comparison samples were larger by 28% for EasyLife and 27% for Best Taste, with SSIM 0.995335 and 0.996946 respectively. Retaining the original compressed streams preserves detail and audio without a generation loss. The five YouTube entries use their original IDs and the 48-second Maxverse cue. All video media is gated on explicit Play.
+
+The owner separately cleared four additional Graphic Side Projects photographs discovered during final comparison. No matching private originals were verified. The exact Wix JPEGs are stored in ignored staging. Lossless WebP build inputs in `src/assets/milestone-5/` preserve the source dimensions and feed the existing responsive thumbnail and on-demand display pipeline. The source hashes and four-width boxes are recorded in the ignored `asset-library/milestone-5-review/additional-photographs-integration.json` ledger.
+
+| ID | Title and source | Source dimensions | Source bytes | Build input |
+| --- | --- | --- | --- | --- |
+| GR-S-28 | [line1 after effect.jpg](https://static.wixstatic.com/media/83ccef_f3a3f30e19b44600b8ea82c721d108d4~mv2.jpg) | 1200 × 800 | 744,039 | `gr-s-28.webp` |
+| GR-S-29 | [color2.jpg](https://static.wixstatic.com/media/83ccef_396a750778f74d55a816b4b6ab114c71~mv2.jpg) | 800 × 1200 | 346,348 | `gr-s-29.webp` |
+| GR-S-30 | [IMGP4073.JPG](https://static.wixstatic.com/media/83ccef_181264fc56a446b8a86f1675eb6340bf~mv2.jpg) | 1200 × 795 | 575,906 | `gr-s-30.webp` |
+| GR-S-31 | [IMGP4233.JPG](https://static.wixstatic.com/media/83ccef_4f2b92c0ba52468b98a70df36b14877e~mv2.jpg) | 1200 × 795 | 227,723 | `gr-s-31.webp` |
+
+### About Contact font
+
+The focused Wix inspection identified TypeTogether Bree Thin Oblique through the `bree-w01-thin-oblique` and `bree-w05-thin-oblique` aliases. The owner approved Arial Italic as the final Contact typeface. The site uses the system font and Bree acquisition is closed.

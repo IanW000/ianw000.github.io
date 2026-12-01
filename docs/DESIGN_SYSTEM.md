@@ -57,3 +57,9 @@ Use original Wix pages and owner screenshots, capture computed styles and intera
 ## Gallery motion defaults
 
 The owner approved dedicated lightbox gutters, stationary opacity transitions, and per-image viewport-entry reveals. The PoC uses provisional 72px desktop gutters, 52px button bounds and 26px thin chevrons. The 70/30 split remains. Use the shared 300ms lightbox crossfade, 500ms reveal duration and ease-in-out tokens, with CSS overrides where justified. Prefer static visibility for already-visible SSR content, reduced motion and JavaScript-disabled rendering. Keyboard focus makes the focused image fully visible. Portfolio preview dimming will be measured and implemented separately in Milestone 4.
+
+## Milestone 5 About refinement
+
+The About experience grid uses one shared upright Montserrat 700 heading row, a continuous divider and two column rules. Titles and professional skills use the primary text color. Dates and project skills use `#A5A5BD`, programs and the unlinked Taoyou company name use `#CCCCCC`, and external links retain 16px type at `#0096E6` with 6.29:1 contrast against `#010127`. The 187px Skills pills use `#D1A451` and `#E7D5B4`, a 2px `#F6F4EE` outline and a 6px gap. Montserrat 700 is the local fallback for the Wix Proxima Nova legend.
+
+Contact cards use `#F6F3ED`, `#F7BEAD` and `#D9F0FF`. The existing vectors render at their own aspect ratios with a `#4F4F4F` fill. The phone icon is raised 8px within its card. All three labels use `#4F4F4F` and the owner-approved 16px Arial Italic with a 25.6px line height and 1.6px tracking.

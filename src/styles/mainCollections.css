@@ -1,0 +1,19 @@
+﻿.portfolio-page-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.collection-heading {
+  margin: 0;
+  padding: 0 clamp(18px, 4vw, 50px) 14px;
+  border-bottom: 1px solid var(--color-divider);
+  font: 700 italic clamp(27px, 5vw, 50px)/1.4 var(--font-body);
+}
+.primary-heading {
+  padding: 21px clamp(18px, 4vw, 40px) 11px;
+  font-size: clamp(32px, 7vw, 70px);
+}
+.collection-body { margin: 70px clamp(18px, 4vw, 50px) 0; }
+.next-collection { margin-top: 80px; }
+@media (width >= 1024px) {
+  .primary-heading { padding-inline-end: 4px; }
+}
+@media (width < 768px) {
+  .collection-body, .next-collection { margin-top: 36px; }
+}

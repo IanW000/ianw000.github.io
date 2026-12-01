@@ -39,3 +39,13 @@ The original hero frame composition is retained. Video snapshots can differ in e
 ### Owner-approved Hero departure from Wix
 
 The fixed-height crop and original featured placement above describe the reconstruction before final refinement. The refined desktop Hero uses the full-width 16:9 source and matching poster. The navy fade ends at the media boundary, with the featured group in normal flow. At 1024px the original introduction and RESUME position limit overlap to the thumbnail edge. Wider robustness captures show the taller uncropped media and the same featured relationship. Local before-and-after captures use the same approved poster and are under `asset-library/hero-refinement/`.
+
+## Milestone 5 main page audit
+
+Fresh 1920 × 1080, 1440 × 900, 1280 × 720 and 1024 × 768 captures of Game, Graphic, UI/UX and About are stored locally under `asset-library/milestone-5-review/`. The report distinguishes measured geometry and widget metadata from visual estimates and pending decisions. The audit verified ten Game cards, four Graphic groups with distinct interactions, two UI/UX mixed-media collections, and an About Contact section with no form. Review the local report before promoting asset candidates or beginning route implementation.
+
+### Milestone 5 local comparison
+
+The Git-ignored `asset-library/milestone-5-validation/` directory holds Wix and local side-by-side captures for each route at the four desktop reference sizes. Some Wix full-page captures omit virtualized items. The original row-specific captures and browser box measurements supplement those images. The Graphic Side Projects DOM contained four more photographs than the initial widget metadata. All 29 items are now integrated in the original DOM order. The refreshed Graphic captures include close-ups of the final seven photographs. Final visual acceptance remains open.
+
+The approved set is now integrated. The full-page Wix references sometimes reflow or omit lazy-rendered imagery. Use the original viewport and Game row captures to interpret those differences. Four distinct Graphic Side Projects images are present in the original DOM but absent from the initial approval inventory. Their measured slots and URLs are recorded privately for owner review. They have not been acquired or published.

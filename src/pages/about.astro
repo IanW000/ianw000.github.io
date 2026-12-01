@@ -1,37 +1,282 @@
 ---
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import PortfolioFooter from '../components/PortfolioFooter.astro';
+import { education, introduction, skills, work } from '../data/aboutContent';
+import { Image } from 'astro:assets';
+import brand from '../assets/milestone-5/ab-01.webp';
+import handshake from '../assets/milestone-5/ab-02.webp';
+import emailIcon from '../assets/milestone-5/ab-03.svg';
+import telephoneIcon from '../assets/milestone-5/ab-04.svg';
 ---
 
 <PortfolioLayout title="About | Ian Wang" description="About Ian Wang and how to get in touch." activeItem="about">
-  <main class="inline-gutter">
+  <main>
     <section class="introduction" aria-labelledby="about-heading">
-      <h1 id="about-heading">About</h1>
+      <h1 id="about-heading">Ian Wang</h1>
+      <div class="intro-grid">
+        <div class="bio">
+          <h2>ABOUT ME</h2>
+          <p class="greeting">{introduction[0]}</p>
+          {introduction.slice(1).map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div class="brand-panel">
+          <Image src={brand} alt="Ian Wang’s gold XW personal mark" widths={[480, 768, 1200]}
+            sizes="(min-width: 768px) 40vw, 100vw" format="webp" quality={91} loading="eager" />
+        </div>
+      </div>
     </section>
+    <div class="details">
+      <section aria-labelledby="education">
+        <div class="detail-heading"><h2 id="education">EDUCATION</h2></div>
+        <div class="detail-content">
+          {education.map(({ title, program, organization, dates, href }) => (
+            <article>
+              <h3>{title}</h3>
+              <p class="program">{program}</p>
+              <a {href} target="_blank" rel="noopener noreferrer">{organization}</a>
+              <p class="dates">{dates}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="work">
+        <div class="detail-heading"><h2 id="work">WORK</h2></div>
+        <div class="detail-content">
+          {work.map(({ title, organization, dates, href }) => (
+            <article>
+              <h3>{title}</h3>
+              {href
+                ? <a {href} target="_blank" rel="noopener noreferrer">{organization}</a>
+                : <span class="organization">{organization}</span>}
+              <p class="dates">{dates}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="skills">
+        <div class="detail-heading skill-heading">
+          <h2 id="skills">SKILLS</h2>
+          <div class="legend"><span>Professional Experience</span><span>Project-Based Experience</span></div>
+        </div>
+        <div class="detail-content">
+          {skills.map(({ title, lines, professionalLines }) => (
+            <article class="skill">
+              <h3>{title}</h3>
+              <p class="experience professional">{lines.slice(0, professionalLines).join(' ')}</p>
+              {lines.length > professionalLines && <p class="experience project">{lines.slice(professionalLines).join(' ')}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
     <section class="contact-section" aria-labelledby="contact">
-      <h2 id="contact" tabindex="-1">Contact</h2>
-      <a href="/">Return to Home</a>
+      <h2 id="contact" tabindex="-1">GET IN TOUCH WITH ME!</h2>
+      <p>FEEL FREE TO CONTACT ME FOR FUTURE WORK AND PARTNERSHIPS</p>
+      <div class="contact-options" style={`--plane-art: url("${emailIcon.src}"); --phone-art: url("${telephoneIcon.src}");`}>
+        <div>
+          <span class="contact-icon plane" aria-hidden="true"></span>
+          <a href="mailto:ian980728@gmail.com">ian980728@gmail.com</a>
+        </div>
+        <div>
+          <span class="contact-icon phone" aria-hidden="true"></span>
+          <span>+1(647)893-9024</span>
+        </div>
+        <div>
+          <Image class="contact-icon" src={handshake} alt="" width={61} height={61} />
+          <span>↓Find me on Social Media↓</span>
+        </div>
+      </div>
     </section>
   </main>
+  <PortfolioFooter />
 </PortfolioLayout>
 
+<script>
+  // Native fragment navigation owns history. Reapply the contact offset after
+  // same-document history restoration if focus moved toward the footer.
+  window.addEventListener('popstate', () => {
+    if (location.hash !== '#contact') return;
+    requestAnimationFrame(() => {
+      if (location.hash !== '#contact') return;
+      const contact = document.getElementById('contact');
+      contact?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      contact?.focus({ preventScroll: true });
+    });
+  });
+</script>
+
 <style>
-  .introduction {
-    min-block-size: 100vh;
-    display: flow-root;
+  .introduction { margin: 0 clamp(18px, 3vw, 40px); }
+  h1 {
+    margin: 0;
+    padding: 27px 16px 26px;
+    border-bottom: 1px solid var(--color-divider);
+    font: italic 700 clamp(52px, 9vw, 110px)/1.2 var(--font-display);
+    font-synthesis: style weight;
+    color: #d0a54c;
+    text-shadow: 1px 1px 1px rgb(255 255 255 / 60%), -1px -1px 1px rgb(0 0 0 / 60%);
+  }
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40.1%); align-items: start; gap: 32px; }
+  .bio { max-width: 743px; padding: 42px 20px 32px; }
+  .bio h2 { margin: 0 0 27px; font-size: clamp(28px, 4vw, 45px); line-height: 1.2; }
+  .bio p { margin: 0 0 30px; font-size: clamp(16px, 2vw, 23px); line-height: 1.6; }
+  .bio .greeting { font-size: clamp(19px, 2.4vw, 29px); font-weight: 700; }
+  .brand-panel {
+    position: relative;
+    height: 1069px;
+    margin-top: 6px;
+    background: #22222c;
+  }
+  .brand-panel img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .brand-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgb(182 203 255 / 16%);
+  }
+  .details {
+    --experience-secondary: #a5a5bd;
+    --experience-description: #ccc;
+    --experience-link: #0096e6;
+    --experience-gold: #d1a451;
+    --experience-cream: #e7d5b4;
+    display: grid;
+    grid-template-columns: calc(100% / 3 + 26px) calc(100% / 3 - 53px) minmax(0, 1fr);
+    grid-template-rows: minmax(82px, auto) 1fr;
+    margin-top: 145px;
+    min-height: 1304px;
+  }
+  .details::before {
+    content: '';
+    grid-area: 1 / 1 / 2 / -1;
+    align-self: end;
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .details section {
+    grid-row: 1 / span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    min-width: 0;
+    --detail-inset: 33px;
+    --detail-width: 406px;
+  }
+  .details section:first-of-type {
+    grid-column: 1;
+    --detail-inset: 90px;
+    --detail-width: 324px;
+  }
+  .details section:nth-of-type(2) { grid-column: 2; }
+  .details section:nth-of-type(3) {
+    grid-column: 3;
+    --detail-inset: 37px;
+    --detail-width: 329px;
+  }
+  .details section + section { border-left: 1px solid var(--color-divider); }
+  .detail-heading, .detail-content { padding-inline: var(--detail-inset) 16px; }
+  .detail-heading { display: flex; align-items: center; }
+  .details h2 { margin: 0; font: 700 30px/1.4 var(--font-body); }
+  .detail-content { padding-block: 29px 8px; }
+  .details article { max-width: var(--detail-width); padding-block: 9px 12px; }
+  .details article + article { border-top: 1px solid var(--color-divider); }
+  .details h3 { margin: 0 0 2px; font-size: 20px; line-height: 1.4; }
+  .details p { margin: 0; font-size: 15px; white-space: pre-wrap; }
+  .details .dates, .details .project { color: var(--experience-secondary); }
+  .details .program, .details .organization { color: var(--experience-description); }
+  .details a { color: var(--experience-link); overflow-wrap: anywhere; }
+  .details a:hover { text-decoration-thickness: 2px; }
+  .details a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .skill-heading { gap: clamp(12px, 2.5vw, 36px); }
+  .legend {
+    display: grid;
+    gap: 6px;
+    width: 187px;
+    min-width: 0;
+    font: 700 12px/1.4 var(--font-body);
+    color: #23232d;
+    text-align: center;
+  }
+  .legend span {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    min-height: 26px;
+    border: 2px solid #f6f4ee;
+    border-radius: 999px;
+    padding-inline: 4px;
+    background: var(--experience-gold);
+  }
+  .legend span:last-child { background: var(--experience-cream); color: #626262; }
+  .skill .experience { position: relative; padding-inline-start: 24px; white-space: normal; }
+  .experience::before {
+    content: '';
+    position: absolute;
+    inset: 0.2em auto auto 0;
+    width: 1em;
+    height: 1em;
+    background: var(--experience-gold);
+  }
+  .experience.project::before { background: var(--experience-cream); }
+  @media (width < 1150px) {
+    .details { grid-template-columns: 34% 32% minmax(0, 1fr); margin-top: 167px; }
+    .details section:first-of-type { --detail-inset: 32px; }
+    .skill-heading { gap: 10px; }
   }
 
   .contact-section {
-    min-block-size: 100vh;
+    box-sizing: border-box;
+    border-top: 1px solid var(--color-divider);
+    min-height: 758px;
+    padding: 73px clamp(18px, 5vw, 50px) 150px;
+    text-align: center;
   }
-
   #contact {
+    margin: 0;
+    font: italic 700 clamp(27px, 5vw, 50px)/1.2 var(--font-body);
     scroll-margin-block-start: calc(var(--header-height) + 90px);
   }
-
-  @media (width < 1024px) {
-    #contact {
-      scroll-margin-block-start: 1rem;
-    }
+  .contact-section > p { margin: 23px auto 55px; font-size: clamp(14px, 2vw, 20px); line-height: 1.2; }
+  .contact-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 980px; margin-inline: auto; }
+  .contact-options > div {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: 66px auto;
+    justify-items: center;
+    align-content: center;
+    gap: 28px;
+    min-height: 360px;
+    padding: 12px;
+    background: var(--color-text);
+    color: #4f4f4f;
+    font: italic 400 16px/25.6px Arial, sans-serif;
+    letter-spacing: 1.6px;
   }
-
+  .contact-icon { display: block; align-self: center; object-fit: contain; }
+  .plane, .phone { background-color: currentColor; }
+  .plane { width: 64px; height: 40px; mask: var(--plane-art) center / contain no-repeat; }
+  .phone { width: 48px; height: 66px; mask: var(--phone-art) center / contain no-repeat; translate: 0 -8px; }
+  .contact-options > div:nth-child(2) { background: #f7bead; }
+  .contact-options > div:nth-child(3) { background: #d9f0ff; }
+  .contact-options a { text-decoration: none; overflow-wrap: anywhere; }
+  .contact-options a:hover { text-decoration: underline; }
+  .contact-options a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (width >= 1024px) {
+    .contact-section { margin-top: 5px; padding-inline: 22px; }
+  }
+  @media (width < 1024px) {
+    #contact { scroll-margin-block-start: 1rem; }
+    .contact-section { min-height: 100vh; }
+    .details { grid-template-columns: 1fr; grid-template-rows: none; margin-top: 70px; min-height: 0; }
+    .details::before { display: none; }
+    .details section:nth-of-type(n) { grid-area: auto; grid-template-rows: auto auto; --detail-inset: 18px; }
+    .detail-heading { min-height: 82px; border-bottom: 1px solid var(--color-divider); }
+    .details section + section { border-left: 0; }
+  }
+  @media (width < 768px) {
+    .intro-grid { grid-template-columns: 1fr; }
+    .brand-panel { height: min(100vw, 450px); }
+    .contact-options { grid-template-columns: 1fr; }
+    .contact-options > div { min-height: 136px; }
+  }
 </style>
