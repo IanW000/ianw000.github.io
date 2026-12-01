@@ -53,3 +53,7 @@ The hamburger is a future design concept. Milestone 2.6 is optional for initial 
 ## Visual references
 
 Use original Wix pages and owner screenshots, capture computed styles and interactive states, and record any access limits. Proposed viewports are 1920 × 1080, 1440 × 900, 1280 × 720, 1024 × 768, 768 × 1024, 390 × 844, and 360 × 800. Stabilize the looping video for comparisons, and verify live playback separately. Record owner sign-off for visual fidelity.
+
+## Gallery motion defaults
+
+The owner approved dedicated lightbox gutters, stationary opacity transitions, and per-image viewport-entry reveals. The PoC uses provisional 72px desktop gutters, 52px button bounds and 26px thin chevrons. The 70/30 split remains. Use the shared 300ms lightbox crossfade, 500ms reveal duration and ease-in-out tokens, with CSS overrides where justified. Prefer static visibility for already-visible SSR content, reduced motion and JavaScript-disabled rendering. Keyboard focus makes the focused image fully visible. Portfolio preview dimming will be measured and implemented separately in Milestone 4.

@@ -1,0 +1,92 @@
+.gallery {
+  min-inline-size: 0;
+}
+
+.gallery img {
+  border-radius: var(--gallery-radius);
+}
+
+.gallery a:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.viewer {
+  --lightbox-nav-gutter: clamp(36px, 7vw, 72px);
+  --lightbox-hit-size: clamp(32px, 5vw, 52px);
+  --lightbox-button-inset: calc((var(--lightbox-nav-gutter) - var(--lightbox-hit-size)) / 2);
+  --yarl__button_filter: none;
+  outline: none;
+}
+
+.viewer button:focus-visible,
+.information:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+.information:focus-visible {
+  outline-offset: -3px;
+}
+
+.imageArea {
+  position: absolute;
+  inset: 0 calc(30% + var(--lightbox-nav-gutter)) 0 var(--lightbox-nav-gutter);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: var(--color-surface);
+}
+
+.frame[data-lightbox-frame="pending"] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Fade one complete stage over the solid outgoing stage. This keeps the
+     combined coverage opaque, even with transparent or differently sized art. */
+  .frame[data-lightbox-frame="incoming"] {
+    animation: artwork-in var(--lightbox-crossfade-duration) var(--gallery-motion-easing) both;
+  }
+
+  .gallery a[data-gallery-reveal="waiting"] img {
+    opacity: 0;
+  }
+
+  .gallery a[data-gallery-reveal="entering"] img {
+    animation: artwork-in var(--gallery-reveal-duration) var(--gallery-motion-easing) both;
+  }
+
+  .gallery a[data-gallery-reveal]:focus img {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@keyframes artwork-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.information {
+  position: absolute;
+  inset: clamp(4.5rem, 12vh, 8.125rem) 0 0 70%;
+  overflow: auto;
+  padding-inline: 4px clamp(1rem, 6.25vw, 7.5rem);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.information h2 {
+  margin-block: 0 1rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.25rem, 3.125vw, 3.75rem);
+  line-height: 1.35;
+  font-style: italic;
+  font-weight: 700;
+}

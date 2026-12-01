@@ -1,5 +1,11 @@
 # Wix visual and functional audit
 
+## Milestone 3 gallery observations
+
+**Browser-measured.** On Graphic Design, the Commercial Artworks collection was 1840, 1360, 1200 and 944 px wide at the four desktop references. The first group contained three posters at each width, at about 806, 593, 522 and 408 px tall respectively. Its horizontal gaps were 20 px and inspected image and item corner radii were 0 px. At 1920 the next full group had five items. At 1024 the second group had two. Later groups include stacked tiles and items occupying part of the container. For example, later brochure items measured 626 px wide within the 1360 px gallery. A single universal final-row rule was not established. The synthetic PoC uses ordered justified Rows throughout, with 20 px spacing, square corners and a provisional 260 px target height. These choices do not reproduce the mixed later groups.
+
+**Browser-measured at 1920 × 1080.** The lightbox title wrapper began at x=1348, y=130. It retained those coordinates across the sampled transitions. Previous and next control boxes were 50 × 50 px at x=20 and x=1274, y=515. The previous control was absent on the first image. The close control was at x=1852, y=30, with a 38 × 44 px box. The sampled frame showed a navy surface and white bold italic title. Exact title font metrics, image fit for that frame, and last-item behavior remain unverified. The original did not reliably load its opened image during the capture. Local evidence is in `%TEMP%/ianwang-wix-gallery-3/`.
+
 ## 1. Scope and methodology
 
 Milestone 2.1, 2026-11-30. Read-only inspection of public Home, Game, Graphic, UI/UX and About pages. Individual game pages, full gallery behavior and production implementation are outside this audit.
@@ -161,3 +167,7 @@ Use semantic stacking levels and reserve space for future overlays. Keep page-sp
 **OWNER-CONFIRMED.** The owner visually accepted the technical logo and type specimens for Milestone 2.2. Exact Wix visual parity will be assessed during the relevant page reconstruction milestones.
 
 **VISUALLY-ESTIMATED.** Compared the 155 px local synthetic bold italic specimen with the 1920 × 1080 Wix Home screenshot. The letterforms, slant, stroke treatment and layered gray shadow look close in the two crops. They use different backgrounds and placements. Exact parity remains unverified. Local comparison evidence is at `%TEMP%/ianwang-font-2.2/kelly-slab-comparison.png`. **BROWSER-MEASURED.** Chromium verified the local Kelly Slab face renders the glyphs in both specimens, with computed 400 normal and 700 italic respectively. The only declared Kelly Slab face is 400 normal.
+
+### Gallery motion review
+
+The saved 1920px Wix frame shows the title region at x=1348 and y=130, a bold italic title, and thin side chevrons. Its artwork did not load reliably, so the frame cannot establish exact artwork-to-control clearance or transition timing. The owner requested an overlapping crossfade after reviewing the sequential trial. The owner also confirmed repeated per-image entry reveal and continuous Home preview dimming. The 72px gutters, 52px hit targets, 26px chevrons, 300ms lightbox crossfade and 500ms reveal are PoC tuning values. The corrected preview keeps the title region position, uses Montserrat 700 italic with a 60px maximum and 1.35 line height, and suppresses focus outlines on the full-window shell while preserving visible outlines on keyboard targets. The recording and the two new comparison images were not available in the workspace during this correction. Wix motion timing and same-image title parity remain unverified.

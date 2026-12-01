@@ -17,6 +17,9 @@
   --nav-rule-width: 1px;
   --header-transition: 300ms ease;
   --nav-color-transition: 400ms ease;
+  --lightbox-crossfade-duration: 300ms;
+  --gallery-reveal-duration: 500ms;
+  --gallery-motion-easing: ease-in-out;
 
   --focus-color: var(--color-accent);
 }

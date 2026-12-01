@@ -1,0 +1,39 @@
+---
+import { getImage } from 'astro:assets';
+import GalleryIsland from './GalleryIsland';
+import type { GalleryImage, GalleryItem, GallerySource } from './galleryTypes';
+
+interface Props {
+  label: string;
+  sources: readonly GallerySource[];
+  defaultContainerWidth: number;
+  ssrWidths?: number[];
+  spacing?: number;
+  radius?: number;
+  targetRowHeight?: number;
+  reveal?: boolean;
+}
+
+const { sources, ...gallery } = Astro.props;
+const items: GalleryItem[] = await Promise.all(sources.map(async ({ image, displayFormat, displayLongEdge = 2048, ...item }) => {
+  const render = async (width: number, format: 'png' | 'webp', quality?: number): Promise<GalleryImage> => {
+    const result = await getImage({ src: image, width, format, quality });
+    return { src: result.src, width, height: Math.round(image.height * width / image.width) };
+  };
+  const thumbnailWidths = [...new Set([480, 960].map((width) => Math.min(width, image.width)))];
+  const displayWidth = Math.max(1, Math.round(image.width * Math.min(1, displayLongEdge / Math.max(image.width, image.height))));
+  const [variants, display] = await Promise.all([
+    Promise.all(thumbnailWidths.map((width) => render(width, 'webp', 80))),
+    render(displayWidth, displayFormat ?? 'webp', displayFormat === 'png' ? undefined : 90),
+  ]);
+  return {
+    ...item,
+    thumbnail: variants[0],
+    thumbnailVariants: variants,
+    display,
+    sourceDimensions: { width: image.width, height: image.height },
+  };
+}));
+---
+
+<GalleryIsland {...gallery} {items} client:visible />

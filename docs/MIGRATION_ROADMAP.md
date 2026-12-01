@@ -7,8 +7,8 @@
 | 2 — Design System and Navigation | Build on the accepted Wix audit, asset and type foundation, desktop header and route integration (2.1–2.5). | Desktop-first Foundation complete and accepted through 2.7. |
 | 2.6 — Responsive Navigation | Dedicated mobile navigation and hamburger. May follow the initial release. | Deferred / Optional |
 | 2.7 — Visual & Automated Verification | Verify the desktop design system, navigation, routing, accessibility and foundation from 2.1–2.5. Keep narrow regression checks. | Complete and owner-accepted |
-| 3 — Gallery Proof of Concept | Requires the verified desktop foundation, Wix gallery observations and approved sample imagery. Evaluate justified reflow and fullscreen lightbox across desktop container widths, keyboard interaction and typed metadata. Dedicated touch UX is deferred. | Next active milestone, pending start |
-| 4 — Home | Requires verified section inventory, hero assets and approved applicable gallery solution. Rebuild hero, PDF, featured links and lower sections. | Pending |
+| 3 — Gallery Proof of Concept | Requires the verified desktop foundation, Wix gallery observations and approved sample imagery. Verify justified reflow, fullscreen lightbox with dedicated gutters and a stationary crossfade, repeatable gallery reveals, keyboard interaction and typed metadata. Dedicated touch UX is deferred. | Complete. Owner accepted on December 1, 2026. |
+| 4 — Home Page Reconstruction | Requires verified section inventory, hero assets and approved applicable gallery solution. Rebuild hero, PDF, featured links and lower sections. Measure and reproduce continuous scroll-driven game preview dimming. | Next. Implementation has not started. |
 | 5 — Main pages | Requires route and content inventory and shared gallery/nav. Rebuild Game, Graphic, UI/UX, About and Contact. | Pending |
 | 6 — Project pages | Requires verified complete project inventory and approved media. Compose modules per project. | Pending |
 | 7 — Mobile & Responsive Design | Refine mobile and tablet layouts and obtain owner review of dedicated adaptations. May follow the initial release. | Deferred / Optional |

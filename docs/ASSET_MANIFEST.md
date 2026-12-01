@@ -38,3 +38,23 @@ Use Astro Image and Sharp for responsive outputs, thumbnails, quality lightbox v
 Optimize selected publication inputs while preserving originals permanently. Check UI details, type, transparency and sharp edges at the display and lightbox sizes. Generate only useful variants and preserve meaningful animation. Use the private inventory and Wix observations to match assets, and escalate ambiguous matches and publication rights to the owner.
 
 Measure the generated deployment directory independently of Git and source size. Provisional budgets are below 300 MB preferred, 300–500 MB acceptable, above 500 MB optimization warning, above 750 MB mandatory asset review, and at or above 1 GB block deployment. Consider external object storage only if measured need warrants review.
+## Milestone 3 approved gallery artwork
+
+The owner approved optimized publication derivatives for these ten images. Inputs under `src/assets/gallery-check/` are resized lossless WebP, with one input reused wherever the image appears. Sharp matched each original SHA-256 against the private inventory before deriving the input. Originals remain in the private library. The titles use source labels or names visible in the artwork. No artwork descriptions were added. The synthetic fixture supplies the test-only description.
+
+Astro emits two WebP thumbnails at quality 80 and a display image at a 2048px long-edge target, capped at source dimensions. Display WebP uses quality 90. PNG retains text and sharp edges for Cairdrop, the Customer and Deliverer wireframe, the dense EasyLife overview and the DreadArmilla loading screen. The EasyLife original is 1908px wide and is kept at its full pixel dimensions. The pepper retains its alpha channel. The lossless intermediate avoids a second lossy encoding pass on newly processed inputs. The two JPEG sources decode to larger lossless inputs, a source-tree size trade-off for reproducible encoding.
+
+| Input name | Source filename | Original pixels, format, bytes | Input pixels, bytes (WebP) | Generated pixels, format, bytes (two thumbnails, then display) |
+| --- | --- | --- | --- | --- |
+| gradient-mesh-pepper.webp | AI-Gradient Mesh-Pepper.png | 2094 × 2791 png 1150388 | 1537 × 2048 481884 | 480 × 640 webp 15250<br>960 × 1279 webp 39064<br>1537 × 2048 webp 95586 |
+| caridrop.webp | Caridrop.png | 2818 × 1246 png 1149180 | 2048 × 906 440680 | 480 × 212 webp 8410<br>960 × 425 webp 19024<br>2048 × 906 png 755730 |
+| railway-photograph.webp | photographing3.jpg | 795 × 1200 jpeg 364232 | 795 × 1200 1149924 | 480 × 725 webp 74048<br>795 × 1200 webp 190176<br>795 × 1200 webp 287096 |
+| procedural-modern-art.webp | procedural_modern_art_04.jpg | 2048 × 2048 jpeg 282909 | 2048 × 2048 629506 | 480 × 480 webp 9214<br>960 × 960 webp 18008<br>2048 × 2048 webp 88220 |
+| traffic-jam.webp | traffic jam screenshot.png | 1732 × 842 png 1451702 | 1732 × 842 708568 | 480 × 233 webp 18824<br>960 × 467 webp 49280<br>1732 × 842 webp 200576 |
+| mobile-app-wireframe.webp | Mobile App Wireframe.png | 1954 × 1068 png 244517 | 1954 × 1068 119178 | 480 × 262 webp 7142<br>960 × 525 webp 16074<br>1954 × 1068 png 247223 |
+| mobile-app-mockup.webp | Mobile App Wireframe3.png | 5472 × 3648 png 18928684 | 2048 × 1365 2038048 | 480 × 320 webp 9046<br>960 × 640 webp 21808<br>2048 × 1365 webp 133352 |
+| ui-wireframe-overview.webp | page1image66438576.png | 1908 × 1040 png 844348 | 1908 × 1040 548168 | 480 × 262 webp 21896<br>960 × 523 webp 60672<br>1908 × 1040 png 868991 |
+| dreadarmilla-level-2.webp | DreadArmilla Level2.png | 1418 × 796 png 2211344 | 1418 × 796 1440186 | 480 × 269 webp 26488<br>960 × 539 webp 82076<br>1418 × 796 webp 302178 |
+| dreadarmilla-loading.webp | DreadArmilla Screenshot10 Loading Page.png | 2880 × 1800 png 129070 | 2048 × 1280 8836 | 480 × 300 webp 1528<br>960 × 600 webp 2998<br>2048 × 1280 png 24138 |
+
+Totals for the ten selected files are 26,756,374 original bytes, 7,564,978 approved build-input bytes, and 3,694,116 generated asset bytes across 30 files. The combined collection shares the same asset URLs as the standalone collections.
