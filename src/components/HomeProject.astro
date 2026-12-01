@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import type { HomeProject } from '../data/homeProjects';
+
+interface Props { project: HomeProject }
+const { project } = Astro.props;
+const { id, title, href, number, genre, role, quote, paragraphs, image, alt } = project;
+---
+
+<section aria-labelledby={id}>
+  <div class="preview" data-home-section={`${id}-preview`}
+    style={`--top:${project.previewTop}px;--bottom:${project.previewBottom}px;--genre:${project.genreCenter}px;--crop:${project.crop}`}>
+    <div class="label">
+      <span class="number">{number}</span>
+      <span class="genre">{genre}</span>
+    </div>
+    <Image src={image} {alt} widths={[640, 1024, 1536, 2048].filter((width) => width < image.width).concat(image.width)}
+      sizes="80vw" format="webp" quality={87} loading="lazy" data-project-fade />
+  </div>
+  <div class="details" data-home-section={`${id}-details`}
+    style={`--detail-height:${project.detailHeight}px;--role-gap:${project.roleGap}px;--copy-gap:${project.copyGap}px;--action-gap:${project.actionGap}px;--arrow-gap:${project.titleArrowGap}px;--copy-width:${project.textWidth}px;--copy-line:${project.lineHeight}px`}>
+    {project.ruleTop !== undefined && <span class="rule" style={`--rule-top:${project.ruleTop}px`} aria-hidden="true"></span>}
+    <div class="title-row">
+      <h3 id={id}><a href={href}>{title}</a></h3>
+      <a class="home-arrow" href={href} aria-label={`View ${title}`}><span aria-hidden="true"></span></a>
+    </div>
+    <p class="role">{role}</p>
+    <div class="description">
+      {quote && <p>{quote}</p>}
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <a class="home-button game-link" href={href}>View Game</a>
+  </div>
+</section>
+
+<style>
+  .preview { display: grid; grid-template-columns: 20% 80%; padding-block: var(--top) var(--bottom); }
+  .preview img {
+    display: block;
+    width: 100%;
+    height: 660px;
+    border-radius: 12px 0 0 12px;
+    object-fit: cover;
+    object-position: var(--crop);
+    opacity: var(--preview-opacity, 1);
+  }
+  .label { position: relative; }
+  .number, h3 { font: italic 700 50px/61px var(--font-body); }
+  .number { position: absolute; top: 39px; left: clamp(14px, 4.65vw, 48px); }
+  .genre {
+    position: absolute;
+    top: var(--genre);
+    left: clamp(23px, 8vw, 85px);
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    translate: 0 -50%;
+    font-size: 15px;
+    white-space: pre;
+  }
+  .details { position: relative; box-sizing: border-box; min-height: var(--detail-height); padding: 46px 22px 54px calc(20% + 27px); }
+  .rule { position: absolute; inset: var(--rule-top) 0 auto; border-top: 1px solid var(--color-divider); }
+  .title-row { display: flex; align-items: center; gap: var(--arrow-gap); }
+  h3, .role, .description p { margin: 0; }
+  .role { font-size: 20px; line-height: 24px; margin-top: var(--role-gap); }
+  .description { max-width: var(--copy-width); font-size: 15px; line-height: var(--copy-line); margin-top: var(--copy-gap); }
+  .description p + p { margin-top: var(--copy-line); }
+  .game-link {
+    box-sizing: border-box;
+    width: 192px;
+    min-height: 50px;
+    margin-top: var(--action-gap);
+    border-radius: 25px;
+    font-weight: 400;
+  }
+  @media (width < 768px) {
+    .preview img { height: clamp(260px, 80vw, 530px); }
+    .genre { left: max(7px, 5vw); top: 58%; font-size: 11px; }
+    .number { left: max(7px, 4vw); font-size: 30px; line-height: 36px; top: 21px; }
+    .details { min-height: 0; padding: 34px 20px 60px; }
+    .rule { top: 100%; }
+    .title-row { gap: 16px; }
+    .title-row .home-arrow { width: 46px; height: 38px; }
+    h3 { font-size: clamp(26px, 6vw, 42px); line-height: 1.15; }
+    .role { margin-top: 22px; }
+    .description { margin-top: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .preview img { opacity: 1; } }
+</style>

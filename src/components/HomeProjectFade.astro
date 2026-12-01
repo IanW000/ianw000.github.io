@@ -1,0 +1,48 @@
+<script>
+  const previews = [...document.querySelectorAll<HTMLElement>('[data-project-fade]')];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+
+  function cubic(t: number, p1: number, p2: number) {
+    const inverse = 1 - t;
+    return 3 * inverse * inverse * t * p1 + 3 * inverse * t * t * p2 + t * t * t;
+  }
+
+  function opacity(progress: number) {
+    if (progress <= 0) return 1;
+    if (progress >= 1) return 0;
+    let low = 0;
+    let high = 1;
+    for (let iteration = 0; iteration < 16; iteration++) {
+      const mid = (low + high) / 2;
+      if (cubic(mid, 0.39, 0.565) < progress) low = mid;
+      else high = mid;
+    }
+    return 1 - cubic((low + high) / 2, 0.575, 1);
+  }
+
+  function update() {
+    frame = 0;
+    const values = previews.map((image) => {
+      if (motion.matches) return 1;
+      const { top, height } = image.getBoundingClientRect();
+      return opacity(-top / height);
+    });
+    previews.forEach((image, index) => {
+      const value = values[index].toFixed(5);
+      if (image.style.getPropertyValue('--preview-opacity') !== value) {
+        image.style.setProperty('--preview-opacity', value);
+      }
+    });
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  update();
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  addEventListener('pageshow', schedule);
+  motion.addEventListener('change', schedule);
+</script>

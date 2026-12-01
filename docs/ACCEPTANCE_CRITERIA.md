@@ -144,7 +144,7 @@ Milestone 2.7 and the desktop-first Foundation phase are complete and accepted. 
 - Verify each gallery item fades in over 500ms on viewport entry, remains visible during partial exit, and resets only after completely leaving the viewport. Verify re-entry, reduced motion, visible keyboard focus and fully visible static artwork. Visible artwork at hydration stays visible to avoid a flash.
 - Strict checking, production build and all 53 Chromium checks passed. The private-library-independent build also passed. Local checks confirmed existing portfolio routes preserved their island counts and made zero gallery requests. Captures and the motion recording are outside Git at `%TEMP%/ianwang-gallery-3-motion/`.
 - Startup CLS was 0 in all 12 fresh Chromium runs across the four desktop viewports. Thumbnail counts and response-body bytes matched the real-artwork baseline. The first slide still made a single 95,586-byte display request after zero display requests during startup. Gallery-specific payloads were 15,158 bytes gzip for JavaScript and 2,237 bytes gzip for CSS, excluding shared chunks.
-- Milestone 4 will verify continuous Home game-preview dimming in both scroll directions, its stable appearance while stopped, restoration at full visibility, and unchanged artwork bounds. Measure the gradient, mapping and thresholds against Wix during reconstruction.
+- Milestone 4 will verify continuous Home game-preview dimming in both scroll directions, its stable appearance while stopped, restoration at full visibility, and unchanged artwork bounds. Compare the fade over navy against the recorded Traffic Jam samples and easing. Check initial and restored scroll, resize, reduced motion and JavaScript-disabled rendering.
 
 ### Final crossfade validation
 
@@ -191,3 +191,51 @@ Milestone 2.7 and the desktop-first Foundation phase are complete and accepted. 
 - Record baselines and measurable performance targets after inventory. Check lazy assets, dimensions, deferred media, necessary client scripts, loading and responsive sizing. Check semantics, alternative text, visible focus, keyboard, menu/dialog accessibility and reduced motion.
 - Run Playwright navigation, media, gallery and interaction tests and check for missing local assets, broken links and browser errors. Capture Wix and migrated responsive references and control dynamic video during screenshots. Obtain owner visual sign-off.
 - Review Git history and diff for unauthorized actions, secrets, generated output and assets. Verify approval records for design decisions, Git publication, deployment, DNS and Wix cancellation.
+
+## Milestone 4.1 Home publication checkpoint
+
+- [x] Record the eight owner-approved technical decisions and locate the saved four-width Wix audit.
+- [x] Reconcile the proposed Home source list and prepare the private review package under `asset-library/home-asset-review/`.
+- [x] Receive explicit publication approval for the proposed assets and authorization to begin Gate B.
+- [x] Complete Home integration, automated checks, performance measurements, and visual comparison captures.
+- [x] Complete final manual Home visual and functional acceptance.
+
+### Milestone 4 manual review
+
+1. Check Home against the four Wix reference widths. Confirm hero crop, title, intro, résumé appearance, featured tile order, game section spacing, preview crops and footer composition.
+2. Confirm autoplay, loop, reduced-motion poster, the unchanged résumé PDF in a separate tab, and retained playback when HOME or the logo is activated from Home.
+3. Confirm all featured and game links, both local index controls, the reversible navy opacity fade and keyboard Back to Top.
+4. Check the 15 gallery artworks in order, stacked groups, repeatable reveal, crossfade, keyboard navigation, focus return and edge controls.
+5. Review the reported crop, typography and control differences and give final visual and functional acceptance.
+
+### Milestone 4.6 automated and performance evidence
+
+Strict Astro and TypeScript checks passed. The full Chromium suite exited 0 with 69 passing tests, comprising the 55 baseline tests and 14 Home tests. The seven desktop and narrow regression viewports have no horizontal overflow. The new tests verify video and poster fallbacks, the résumé response and new-tab request, same-document video continuity, all project destinations, in-bounds featured tiles, scroll samples and restored opacity, mixed layouts, one 15-item lightbox, responsive thumbnails, footer links, keyboard Back to Top and no-script behavior. Full Chromium separately committed the new résumé tab to `/resume.pdf` using its PDF viewer.
+
+| Viewport | Startup CLS | Poster B | Other initial image requests / B | Initial video body B | Later image requests / B |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1920 × 1080 | 0.000535 | 259,328 | 7 / 531,372 | 11,599,872 | 21 / 1,190,251 |
+| 1440 × 900 | 0.000842 | 175,654 | 6 / 345,230 | 11,403,264 | 21 / 1,062,099 |
+| 1280 × 720 | 0.001175 | 175,654 | 6 / 229,686 | 10,813,440 | 21 / 905,795 |
+| 1024 × 768 | 0.001351 | 99,924 | 6 / 229,686 | 10,813,440 | 21 / 794,089 |
+
+One fresh Chromium context per size was measured against local production preview. Startup was sampled one second after playback and font readiness. Body-byte counts omit HTTP overhead. Video bytes are the bytes received by that point on localhost, measured independently via the DevTools network events. The full video is 21,614,261 B. The other initial image totals can include lazy game previews the browser prefetched. Later image data were sampled after scrolling the full page without opening the lightbox.
+
+The uncompressed Home HTML is 91,542 B. The gallery island SSR markup and serialized props account for 60,276 B. Inline scripts account for 7,718 B across the document. Initial external CSS bodies total 4,966 B and fonts total 95,868 B. External JavaScript first loaded near the gallery and totaled 85,766 B on scroll. Home has one gallery hydration boundary. Other Home interactions use native scripts. A fresh Game preview requested its shared logo and fonts and reported zero islands. The secondary build files have no Home media references.
+
+Startup CLS remained below 0.002 at every size and below the 0.1 reference. The accepted Milestone 3 gallery baseline measured zero CLS in its separate fixture. The Home build emitted 185 files totaling 54,096,433 B, up 97 files and 49,529,837 B from the accepted Milestone 3 output. The source snapshot with linked installed dependencies and no private library emitted 185 files totaling 54,096,430 B. The three-byte difference is in generated build output. The local comparison and measurement artifacts are under `asset-library/home-validation/`.
+
+### Final Hero refinement verification
+
+Strict checks and production build passed. The focused Home suite passed 21 tests and the full Chromium suite passed 76 tests, preserving the 69 prior tests. The production build emitted 185 files and 54,097,030 bytes. The deployed-output MP4 matches the approved input byte-for-byte.
+
+| Viewport | Video height | Hero height | Change from 1140px | Thumbnail overlap |
+| --- | ---: | ---: | ---: | ---: |
+| 1920 × 1080 | 1080px | 1110px | −30px | 112px |
+| 1440 × 900 | 810px | 840px | −300px | 112px |
+| 1280 × 720 | 720px | 726px | −414px | 136px |
+| 1024 × 768 | 576px | 717px | −423px | 1px |
+| 2560 × 1440 | 1440px | 1470px | +330px | 112px |
+| 3440 × 1440 | 1935px | 1965px | +825px | 112px |
+
+Measurements are rounded to the nearest CSS pixel. The Hero height excludes the 109px header. At 1280px the extra overlap accommodates the wrapped Tigercat title. At 1024px the featured group clears RESUME by 20px and the titles and controls sit below the video. At the other checked widths, the project titles end 7–31px above the media boundary and the controls begin 17–41px below it. Subsequent sections retain their dimensions and spacing relative to Game Development. Browser checks cover the matching video and poster geometry, link containment, no horizontal overflow and stable placement through playback startup. The owner completed final visual and functional acceptance of Milestones 4.1–4.6. Acceptance includes the uncropped 16:9 video and poster, featured overlap, the 1024px layout exception, the taller Hero at wider viewports, game sections and scroll-linked navy fade, the mixed gallery and lightbox, and the footer and navigation.

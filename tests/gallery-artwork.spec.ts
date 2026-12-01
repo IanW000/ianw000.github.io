@@ -18,7 +18,7 @@ for (const [width, height] of widths) {
     await expect(region.locator('xpath=..')).not.toHaveAttribute('ssr');
     const links = region.getByRole('link');
     await expect(links).toHaveCount(10);
-    const rows = region.locator('[data-gallery-row]');
+    const rows = region.locator('[data-gallery-row]:visible');
     const composition = () => rows.evaluateAll((elements) => elements.map((row) =>
       [...row.querySelectorAll<HTMLAnchorElement>('a')].map((link) => {
         const image = link.querySelector('img')!;

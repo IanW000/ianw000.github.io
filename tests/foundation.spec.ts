@@ -7,7 +7,7 @@ test('hydrates the counter and navigates without browser errors', async ({ page 
     if (message.type() === 'error') errors.push(message.text());
   });
 
-  expect((await page.goto('/'))?.ok()).toBe(true);
+  expect((await page.goto('/foundation-state-check/'))?.ok()).toBe(true);
   await expect(page.getByRole('heading', { name: 'Portfolio foundation' })).toBeVisible();
   await expect(page.getByText('Static React rendering is available.')).toBeVisible();
 
@@ -33,7 +33,7 @@ test.describe('static HTML with JavaScript disabled', () => {
   test.use({ javaScriptEnabled: false });
 
   test('renders Astro and React content and follows a regular link', async ({ page }) => {
-    expect((await page.goto('/'))?.ok()).toBe(true);
+    expect((await page.goto('/foundation-state-check/'))?.ok()).toBe(true);
     await expect(page.getByRole('heading', { name: 'Portfolio foundation' })).toBeVisible();
     await expect(page.getByText('Static React rendering is available.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Count: 0' })).toBeVisible();

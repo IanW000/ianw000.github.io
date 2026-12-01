@@ -58,3 +58,49 @@ Astro emits two WebP thumbnails at quality 80 and a display image at a 2048px lo
 | dreadarmilla-loading.webp | DreadArmilla Screenshot10 Loading Page.png | 2880 × 1800 png 129070 | 2048 × 1280 8836 | 480 × 300 webp 1528<br>960 × 600 webp 2998<br>2048 × 1280 png 24138 |
 
 Totals for the ten selected files are 26,756,374 original bytes, 7,564,978 approved build-input bytes, and 3,694,116 generated asset bytes across 30 files. The combined collection shares the same asset URLs as the standalone collections.
+
+## Milestone 4.1 Home publication review
+
+The local-only Asset Preparation and Publication Approval Report and ordered contact sheet are under the ignored `asset-library/home-asset-review/` directory. The report identifies the exact Wix sources, private candidates, known response and source metadata, proposed website inputs, and publication approval status. Home artwork approvals are separate from the ten approved Milestone 3 samples. The previously approved shared logo and fonts are available for reuse. The owner subsequently approved all proposed Home sources and their listed usage.
+
+## Milestone 4 Home production inputs
+
+The owner accepted Milestone 4.1, approved the 29 listed assets for public GitHub and website use, confirmed the relevant rights, and authorized Gate B. Approval explicitly includes the unchanged Wix résumé PDF, Creative Resume 2018 artwork, the exact Neon Break export, and DMSA Workshop.png. The local source and rights review remains in the ignored asset review package. The production input inventory follows.
+
+| ID | Home use | Selected source | Production input | Input dimensions and bytes |
+| --- | --- | --- | --- | --- |
+| H01 | Hero background playback | [Wix export](https://video.wixstatic.com/video/83ccef_324671a7340a4acf8934a1b1cd24ba26/1080p/mp4/file.mp4) | `public/videos/home-hero.mp4` | 1920 × 1080, 60 fps, 28.533 s · 21,614,261 B |
+| H02 | Hero poster frame | [Wix export](https://static.wixstatic.com/media/83ccef_324671a7340a4acf8934a1b1cd24ba26f000.jpg) | `src/assets/home/hero-poster.jpg` | 1920 × 1080 · 492,017 B |
+| H03 | Hero lower transition artwork | [Wix export](https://static.wixstatic.com/media/c837a6_6a4404bdeeac41c2bf76d3925efd9fb8~mv2.png) | `src/assets/home/hero-transition.png` | 1920 × 1080 · 17,796 B |
+| H04 | RESUME button · Ian Wang Resume.pdf | [Wix export](https://www.ianwang.info/_files/ugd/83ccef_2a1d477011b4405490bb75f1e85341a7.pdf) | `public/resume.pdf` | PDF · 136,867 B |
+| F01 | DreadArmilla featured thumbnail — TEST300.jpg | `TEST300.jpg` | `src/assets/home/dreadarmilla-feature.webp` | 920 × 518 · 384,480 B |
+| F02 | Tigercat Simulator featured thumbnail — Tigercat Simulator2.jpg | [Wix export](https://static.wixstatic.com/media/83ccef_9f99030985214d2b8e883678e7c4c195~mv2.jpg) | `src/assets/home/tigercat-feature.jpg` | 1280 × 720 · 300,166 B |
+| P01 | Neon Flash preview | [Wix export](https://static.wixstatic.com/media/83ccef_3f66a12b3c524fb3926abb4d2be5e813~mv2.jpg) | `src/assets/home/neon-flash-preview.jpg` | 1538 × 922 · 331,568 B |
+| P02 | Traffic Jam preview | `Loading2.jpg` | `src/assets/home/traffic-jam-preview.webp` | 2304 × 1262 · 365,344 B |
+| P03 | Neon Break preview | [Wix export](https://static.wixstatic.com/media/83ccef_95da9f49da01417380722cf809eaa101~mv2.jpg) | `src/assets/home/neon-break-preview.jpg` | 2051 × 1154 · 538,584 B |
+| P04 | Dummy Insomnia preview | `Dummy Insomnia Screenshot2 Opening.jpg` | `src/assets/home/dummy-insomnia-preview.webp` | 2304 × 1296 · 1,202,652 B |
+| G01 | DMSA Design Campaign Poster1.png | `DMSA Design Campaign Poster1.png` | `src/assets/home/dmsa-design-campaign.webp` | 1923 × 2560 · 1,123,740 B |
+| G02 | Projjam 2021.png | `Projjam 2021.png` | `src/assets/home/projjam-2021.webp` | 1587 × 2245 · 304,444 B |
+| G03 | DMSA Game Night Event Poster2.png | `DMSA Game Night Event Poster2.png` | `src/assets/home/dmsa-game-night-2.webp` | 1977 × 2560 · 2,064,536 B |
+| G04 | DMSA Workshop.png | [Wix export](https://static.wixstatic.com/media/83ccef_1173c654ec7948479122c65719241e88~mv2.png) | `src/assets/home/dmsa-workshop.webp` | 1728 × 2304 · 127,516 B |
+| G05 | DMSA Game Night Event Poster1.png | `DMSA Game Night Event Poster1.png` | `src/assets/home/dmsa-game-night-1.webp` | 600 × 900 · 476,456 B |
+| G06 | DMSA Workshop Poster.jpg | `DMSA Workshop Poster.jpg` | `src/assets/home/dmsa-workshop-poster.webp` | 2266 × 2560 · 1,414,696 B |
+| G07 | Commercial Poster6.png | `Commercial Poster6.png` | `src/assets/home/commercial-poster-6.webp` | 1138 × 2560 · 485,422 B |
+| G08 | Commercial Poster2.png | `Commercial Poster2.png` | `src/assets/home/commercial-poster-2.webp` | 1080 × 1440 · 1,509,686 B |
+| G09 | Commercial Poster1.png | `Commercial Poster1.png` | `src/assets/home/commercial-poster-1.webp` | 1080 × 1440 · 584,190 B |
+| G10 | Creative Resume 2018.png | `Creative Resume 2018.png` | `src/assets/home/creative-resume-2018.webp` | 1801 × 2560 · 2,377,020 B |
+| G11 | DMSA Logo 2021.png | `DMSA Logo.png` | `src/assets/home/dmsa-logo-2021.webp` | 2560 × 1238 · 172,534 B |
+| G12 | Business Brand Brochure2.png | `Business Brand Brochure2.png` | `src/assets/home/business-brand-brochure-2.webp` | 2400 × 1400 · 2,079,406 B |
+| G13 | Business Brand Brochure3.png | `Business Brand Brochure3.png` | `src/assets/home/business-brand-brochure-3.webp` | 2400 × 1800 · 4,622,920 B |
+| G14 | Business Brand Brochure1.png | `Business Brand Brochure1.png` | `src/assets/home/business-brand-brochure-1.webp` | 2400 × 1400 · 2,692,136 B |
+| G15 | Business Brochure1.png | `Business Brochure1.png` | `src/assets/home/business-brochure-1.webp` | 2560 × 1138 · 1,239,104 B |
+| S01 | LinkedIn footer icon | [Wix export](https://static.wixstatic.com/media/48a2a42b19814efaa824450f23e8a253.png) | `public/images/social/linkedin.png` | 200 × 200 · 2,018 B |
+| S02 | GitHub footer icon | [Wix export](https://static.wixstatic.com/media/83ccef_7b3a7293383b478a916cb0d0b35ac0d4~mv2.png) · exact byte match to local white github_1.png | `public/images/social/github.png` | 87 × 87 · 1,648 B |
+| S03 | itch.io footer icon | [Wix export](https://static.wixstatic.com/media/83ccef_841dcecdfd8b4e4283a29e5a1c78cf40~mv2.png) | `public/images/social/itch-io.png` | 73 × 65 · 2,244 B |
+| S04 | YouTube footer icon | [Wix export](https://static.wixstatic.com/media/a1b09fe8b7f04378a9fe076748ad4a6a.png) | `public/images/social/youtube.png` | 200 × 200 · 2,977 B |
+
+The video uses a stream-copy fast-start remux of the video-only 1920 × 1080, 60 fps H.264 source. The tested CRF 19 re-encode was 26,096,824 B (20.7% larger than the remux) and scored 0.991051 SSIM against the source across 1,712 frames. The retained remux preserves the original frames. The 136,867 B résumé matches the approved Wix PDF byte-for-byte. The four small social PNGs preserve their original alpha and artwork.
+
+Sharp produced a 920px lossless DreadArmilla input and lossless gallery inputs capped at a 2560px long edge. The Traffic Jam and Dummy Insomnia private composition matches were cropped to the Wix source proportions. The hero poster and Wix project exports feed responsive Astro WebP generation. The transition is an independent alpha layer. Home gallery thumbnails use 480px, 960px and 1440px candidates capped to source width. Lightbox display images are requested on activation and retain PNG for artwork with dense typography, sharp edges or alpha. The original Wix-shaped crop is applied only to thumbnails where the Home composition requires it.
+
+The retained hero remux and original Wix playback export have identical SHA-256 hashes for their H.264 video packet stream.

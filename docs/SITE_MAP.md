@@ -30,3 +30,18 @@ Astro generates an `index.html` for each of the five primary routes. The interna
 | Reload or use Back and Forward | Leave native restoration enabled. The desktop header resynchronizes on scroll and `pageshow`. |
 
 The Contact offset uses a 90 px desktop gap below the sticky header and a 1 rem offset from the viewport top on narrow shells. The heading has `tabindex="-1"` and subsequent keyboard navigation continues into the Contact section. The click-scoped smooth scroll trial did not animate reliably in Chromium. The implementation retains native instant behavior at either motion preference rather than replacing history or focus handling.
+
+## Milestone 4 temporary Home project destinations
+
+Use these audited Wix destinations in the Home preview. Replace them with local project routes during Milestone 6, before domain cutover.
+
+| Home placement | Preview destination |
+| --- | --- |
+| Recommended | https://www.ianwang.info/dreadarmilla |
+| Latest Work | https://www.ianwang.info/tigercat-simulator |
+| Neon Flash | https://www.ianwang.info/neon-flash |
+| Traffic Jam | https://www.ianwang.info/traffic-jam |
+| Neon Break | https://www.ianwang.info/neon-break |
+| Dummy Insomnia | https://www.ianwang.info/dummy-insomnia |
+
+The Home artwork gallery uses the in-page lightbox. Legacy Wix `?pgid=` links are deferred.

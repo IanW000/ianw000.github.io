@@ -1,35 +1,72 @@
 ---
-import FoundationCounter from '../components/FoundationCounter';
-import FoundationStatus from '../components/FoundationStatus';
+import Gallery from '../components/gallery/Gallery.astro';
+import HomeHero from '../components/HomeHero.astro';
+import HomeProject from '../components/HomeProject.astro';
+import HomeProjectFade from '../components/HomeProjectFade.astro';
+import HomeReturn from '../components/HomeReturn.astro';
+import PortfolioFooter from '../components/PortfolioFooter.astro';
+import { homeArtwork } from '../data/homeArtwork';
+import { homeProjects } from '../data/homeProjects';
+import { introduction } from '../data/homeIntroduction';
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import '../styles/home.css';
 ---
 
-<PortfolioLayout title="Portfolio foundation" activeItem="home">
-  <main class="inline-gutter">
-    <h1>Portfolio foundation</h1>
-    <FoundationStatus />
-    <FoundationCounter client:load />
-    <p><a href="/foundation-check/">Open the foundation check</a></p>
+<PortfolioLayout title="Gameplay Programmer | Ian Wang" description={introduction} activeItem="home">
+  <main tabindex="-1" data-home-document="/">
+    <HomeHero />
+    <section aria-labelledby="games-title">
+      <h2 id="games-title" class="section-heading games-heading" data-home-section="games-heading">GAME DEVELOPMENT</h2>
+      {homeProjects.map((project) => <HomeProject {project} />)}
+      <div class="all-link all-games" data-home-section="all-games">
+        <a href="/game/">VIEW ALL GAMES <span class="home-arrow" aria-hidden="true"><span></span></span></a>
+      </div>
+    </section>
+    <section aria-labelledby="graphic-title">
+      <div class="graphic" data-home-section="graphic">
+        <h2 id="graphic-title" class="section-heading">GRAPHIC DESIGN</h2>
+        <div class="graphic-artwork">
+          <Gallery label="Graphic Design artwork" sources={homeArtwork} defaultContainerWidth={924} radius={20} homeMixed />
+        </div>
+      </div>
+      <div class="all-link all-graphic" data-home-section="all-graphic">
+        <a href="/graphic/">VIEW ALL GRAPHIC WORKS <span class="home-arrow" aria-hidden="true"><span></span></span></a>
+      </div>
+    </section>
   </main>
+  <PortfolioFooter />
+  <HomeProjectFade />
+  <HomeReturn />
 </PortfolioLayout>
 
-<script>
-  const header = document.querySelector('.portfolio-header[data-site-header]');
-  header?.addEventListener('click', (event) => {
-    if (!(event instanceof MouseEvent) || event.defaultPrevented || event.button !== 0
-      || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    const link = event.target instanceof Element ? event.target.closest('a') : null;
-    if (!link || link.getAttribute('href') !== '/' || link.hasAttribute('download')
-      || (link.target && link.target !== '_self') || window.location.pathname !== '/') return;
-
-    event.preventDefault();
-    if (window.scrollY !== 0) window.scrollTo({ top: 0, behavior: 'instant' });
-  });
-</script>
-
 <style>
-  main {
-    min-block-size: 200vh;
+  .section-heading, .all-link a { font: italic 700 50px/61px var(--font-body); }
+  .section-heading {
+    position: relative;
+    margin: 0;
+    padding-inline: clamp(20px, 5.15vw, 53px);
+  }
+  .section-heading::after, .all-games::before {
+    content: '';
+    position: absolute;
+    inset: var(--rule-top) 0 auto;
+    border-top: 1px solid var(--color-divider);
+  }
+  .games-heading { --rule-top: 127px; padding-block: 31px 71px; }
+  .graphic .section-heading { --rule-top: 164px; padding-block: 75px 35px; }
+  .graphic-artwork { margin: 59px 50px 0; padding-bottom: 14px; }
+  .all-link { box-sizing: border-box; display: flex; justify-content: end; padding-inline: clamp(20px, 4.9vw, 50px); }
+  .all-games { --rule-top: 31px; position: relative; min-height: 188px; padding-top: 65px; }
+  .all-graphic { min-height: 195px; padding-top: 62px; }
+  .all-link a { display: inline-flex; align-items: center; align-self: start; gap: 19px; min-height: 70px; }
+  @media (width < 768px) {
+    .section-heading, .all-link a { font-size: clamp(22px, 5.5vw, 40px); line-height: 1.2; }
+    .games-heading, .graphic .section-heading { padding-block: 31px; }
+    .section-heading::after { top: 100%; }
+    .graphic-artwork { margin: 30px 16px 0; }
+    .all-link { min-height: 120px; padding-top: 24px; }
+    .all-games::before { top: 0; }
+    .all-link a { gap: 10px; }
+    .all-link .home-arrow { width: 42px; height: 36px; }
   }
 </style>

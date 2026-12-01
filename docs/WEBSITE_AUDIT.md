@@ -23,3 +23,19 @@ Keyboard and touch controls, reduced motion, responsive layouts, a hamburger men
 ## Open audit work
 
 Inventory the complete project routes, page order, visual layouts, footer, external links, and per-gallery metadata. Extend the browser audit to hero media cropping, featured link hit areas, gallery spacing and last rows, and lightbox edges and focus behavior. Record access limitations and obtain clearance before committing public references.
+
+## Milestone 4 Home audit evidence
+
+Saved Chromium captures and raw measurements from December 1, 2026 are under `%TEMP%/ianwang-wix-home-4/`. Start with `HOME-AUDIT.md`, the four desktop viewport and detail JSON pairs, `gallery-meta.json`, `wix-media-metadata.json`, and `dim-dense.json`. The local publication review package under `asset-library/home-asset-review/` consolidates the asset findings. The audits remain outside Git.
+
+### Reconstructed Home comparison
+
+The local 4.6 evidence is under the ignored `asset-library/home-validation/` directory. It includes four full reconstructed pages, individual section captures, comparison montages with Wix on the left, and the first two Home lightbox states. The saved Wix evidence contains section and viewport screenshots. Its late-gallery screenshots sometimes show an intermediate reveal state. The local comparison uses the approved video poster and settled artwork, with playback verified separately in Chromium.
+
+At 1920 × 1080, 1440 × 900, 1280 × 720 and 1024 × 768, the hero, game heading, each game preview and detail section, and the View All Games section match the audited top positions and section heights. Home gallery artwork dimensions and positions are within about 1px of the measured boxes. The gallery bottom and View All Graphic Works start differ by up to 2px. The four layouts retain the 20px gaps, 20px radii and desktop side insets. The saved narrow captures show Wix featured-tile overflow. The local tiles fit the viewport.
+
+The original hero frame composition is retained. Video snapshots can differ in exact phase. The Traffic Jam private source retains a small orange edge that is absent from the Wix preview, and the game arrows and footer text show minor stroke and typography differences. Footer text uses the approved Montserrat fallback. The accepted Foundation header retains its local logo treatment. The original lower-artwork motion and lightbox are represented by the shared accepted gallery behavior. The owner completed final visual and functional review and accepted the reconstructed Home, including the final Hero refinement below.
+
+### Owner-approved Hero departure from Wix
+
+The fixed-height crop and original featured placement above describe the reconstruction before final refinement. The refined desktop Hero uses the full-width 16:9 source and matching poster. The navy fade ends at the media boundary, with the featured group in normal flow. At 1024px the original introduction and RESUME position limit overlap to the thumbnail edge. Wider robustness captures show the taller uncropped media and the same featured relationship. Local before-and-after captures use the same approved poster and are under `asset-library/hero-refinement/`.

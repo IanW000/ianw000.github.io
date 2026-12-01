@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 const routes = [
-  ['/', 'Portfolio foundation', 'HOME'],
+  ['/', 'Ian Wang', 'HOME'],
   ['/game/', 'Game Development', 'GAME'],
   ['/graphic/', 'Graphic Design', 'GRAPHIC'],
   ['/ui-ux/', 'UI/UX Design', 'UI/UX'],
@@ -72,7 +72,7 @@ test('all five destinations can be reached using the production navigation', asy
 });
 
 test('same-page Home preserves the document and leaves modified activation native', async ({ page, context }) => {
-  await page.goto('/?navigation-check=1#sample');
+  await page.goto('/foundation-state-check/?navigation-check=1#sample');
   await expect(page.locator('astro-island')).not.toHaveAttribute('ssr', '');
   await page.getByRole('button', { name: 'Count: 0' }).click();
   const stamp = await page.evaluate(() => {
@@ -93,7 +93,7 @@ test('same-page Home preserves the document and leaves modified activation nativ
   }
 
   const [tab] = await Promise.all([context.waitForEvent('page'), link(page, 'HOME').click({ modifiers: ['ControlOrMeta'] })]);
-  await expect(tab).toHaveURL(new URL('/', page.url()).href);
+  await expect(tab).toHaveURL(new URL('/foundation-state-check/', page.url()).href);
   expect(await page.evaluate(() => [location.href, history.length, Reflect.get(window, 'homeNavigationMarker')]))
     .toEqual([...stamp, 'original document']);
   await tab.close();

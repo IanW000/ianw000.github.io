@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import GalleryIsland from './GalleryIsland';
 import type { GalleryImage, GalleryItem, GallerySource } from './galleryTypes';
+import { getHomeGalleryLayout } from './homeGalleryLayout';
 
 interface Props {
   label: string;
@@ -12,15 +13,21 @@ interface Props {
   radius?: number;
   targetRowHeight?: number;
   reveal?: boolean;
+  homeMixed?: boolean;
 }
 
-const { sources, ...gallery } = Astro.props;
+const { sources, homeMixed, ...gallery } = Astro.props;
+const homeLayout = homeMixed ? getHomeGalleryLayout() : undefined;
+if (homeLayout && sources.length !== homeLayout.items.length) {
+  throw new Error('The Home gallery requires its 15 audited artworks.');
+}
 const items: GalleryItem[] = await Promise.all(sources.map(async ({ image, displayFormat, displayLongEdge = 2048, ...item }) => {
   const render = async (width: number, format: 'png' | 'webp', quality?: number): Promise<GalleryImage> => {
     const result = await getImage({ src: image, width, format, quality });
     return { src: result.src, width, height: Math.round(image.height * width / image.width) };
   };
-  const thumbnailWidths = [...new Set([480, 960].map((width) => Math.min(width, image.width)))];
+  const thumbnailWidths = [...new Set((homeMixed ? [480, 960, 1440] : [480, 960])
+    .map((width) => Math.min(width, image.width)))];
   const displayWidth = Math.max(1, Math.round(image.width * Math.min(1, displayLongEdge / Math.max(image.width, image.height))));
   const [variants, display] = await Promise.all([
     Promise.all(thumbnailWidths.map((width) => render(width, 'webp', 80))),
@@ -36,4 +43,4 @@ const items: GalleryItem[] = await Promise.all(sources.map(async ({ image, displ
 }));
 ---
 
-<GalleryIsland {...gallery} {items} client:visible />
+<GalleryIsland {...gallery} {items} {homeLayout} client:visible />

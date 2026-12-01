@@ -1,0 +1,191 @@
+---
+import { Image } from 'astro:assets';
+import poster from '../assets/home/hero-poster.jpg';
+import transition from '../assets/home/hero-transition.png';
+import { featuredProjects } from '../data/homeProjects';
+import { introduction } from '../data/homeIntroduction';
+
+---
+
+<section class="hero" aria-labelledby="home-title" data-home-section="hero">
+  <div class="backdrop" aria-hidden="true">
+    <Image src={poster} alt="" widths={[1024, 1440, 1920]} sizes="100vw"
+      format="webp" quality={86} loading="eager" fetchpriority="high" class="poster" data-hero-poster />
+    <video data-hero-video data-source="/videos/home-hero.mp4"
+      muted loop playsinline preload="none" tabindex="-1"></video>
+    <Image src={transition} alt="" format="png" class="transition" loading="eager" />
+  </div>
+  <div class="introduction">
+    <h1 id="home-title">Ian Wang</h1>
+    <div class="intro-copy">
+      <p>{introduction}</p>
+      <a class="home-button resume" href="/resume.pdf" target="_blank" rel="noopener">RESUME<span aria-hidden="true"></span></a>
+    </div>
+  </div>
+  <div class="featured">
+    {featuredProjects.map(({ title, year, category, href, image, alt }) => (
+      <article class="featured-tile">
+        <a class="thumbnail" href={href} aria-label={`View ${title} thumbnail`}>
+          <Image src={image} {alt} widths={[340, 680, 920]} sizes="(min-width: 1280px) 340px, (min-width: 768px) 28vw, 100vw"
+            format="webp" quality={86} />
+        </a>
+        <div class="tile-copy">
+          <h2>{category}</h2>
+          <p>{title} | {year}</p>
+          <div class="tile-actions">
+            <a class="tile-text-link" href={href}>View game</a>
+            <a class="home-arrow" href={href} aria-label={`View ${title}`}><span aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  if (video) {
+    const poster = document.querySelector<HTMLImageElement>('[data-hero-poster]');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let request = 0;
+    const hide = () => video.removeAttribute('data-playing');
+    const syncPoster = () => {
+      if (poster?.currentSrc) video.poster = poster.currentSrc;
+    };
+    poster?.addEventListener('load', syncPoster);
+    syncPoster();
+    video.addEventListener('error', hide);
+    video.addEventListener('playing', () => {
+      if (!motion.matches) video.setAttribute('data-playing', '');
+    });
+    function syncPlayback() {
+      if (!video) return;
+      const current = ++request;
+      if (motion.matches) {
+        hide();
+        video.autoplay = false;
+        if (video.hasAttribute('src')) {
+          video.pause();
+          video.removeAttribute('src');
+          video.load();
+        }
+        return;
+      }
+      video.muted = true;
+      video.autoplay = true;
+      video.src = video.dataset.source ?? '';
+      void video.play().catch(() => {
+        if (current === request) hide();
+      });
+    }
+    motion.addEventListener('change', syncPlayback);
+    syncPlayback();
+  }
+</script>
+
+<style>
+  .hero {
+    --hero-inset: clamp(20px, 4.8vw, 61px);
+    box-sizing: border-box;
+    position: relative;
+    isolation: isolate;
+    min-height: 1140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 118px var(--hero-inset) 57px;
+  }
+  .backdrop, .transition {
+    position: absolute;
+    inset-inline: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+  .backdrop { top: 0; height: 988px; z-index: -1; }
+  .backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(1 1 39 / 20%);
+  }
+  .poster, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  video { opacity: 0; }
+  video[data-playing] { opacity: 1; }
+  .transition { top: 828px; height: 312px; object-fit: cover; object-position: bottom; z-index: 1; }
+  .introduction h1 {
+    margin: 0 0 35px -13px;
+    color: var(--color-accent);
+    font: italic 700 clamp(65px, 15.2vw, 155px)/.9 var(--font-display);
+    font-synthesis: weight style;
+    text-shadow: 1px 1px #c8c8c8, 0 2px #b4b4b4, 0 3px #a0a0a0, 0 4px rgb(140 140 140 / 50%),
+      0 0 #787878, 0 5px 10px rgb(0 0 0 / 50%);
+  }
+  .intro-copy { max-width: 554px; }
+  .intro-copy p { margin: 0; font: 700 18px/25.2px var(--font-body); }
+  .resume {
+    box-sizing: border-box;
+    width: 142px;
+    min-height: 40px;
+    margin: 38px 0 0 auto;
+    gap: 9px;
+    border: 0;
+    border-radius: 2px;
+    background: var(--color-accent);
+    box-shadow: 2px 2px 1px rgb(246 243 237 / 80%);
+    letter-spacing: .8px;
+  }
+  .resume span {
+    width: 6px;
+    height: 6px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    rotate: 45deg;
+  }
+  .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1248px; }
+  .featured-tile { display: grid; grid-template-columns: minmax(0, 340px) minmax(170px, 1fr); gap: 19px; }
+  .thumbnail { display: block; height: 219px; }
+  .thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tile-copy { padding-top: 29px; }
+  .tile-copy h2, .tile-copy p { margin: 0; font-size: 20px; line-height: 24px; }
+  .tile-copy p { margin-top: 28px; }
+  .tile-actions { display: flex; align-items: center; gap: 12px; margin-top: 48px; }
+  .tile-text-link { display: inline-flex; align-items: center; min-height: 40px; min-width: 119px; font-size: 20px; }
+  .tile-actions .home-arrow { width: 39px; height: 32px; }
+  @media (width >= 1024px) {
+    .hero {
+      --hero-inset: 61px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      padding: 0 0 32px;
+    }
+    .backdrop, .introduction { grid-area: 1 / 1; align-self: start; }
+    .backdrop {
+      position: relative;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      margin-top: calc(-1 * var(--header-height));
+      /* Allow another line of title at narrower desktop widths. The intro
+         remains the minimum track height so the thumbnails clear RESUME. */
+      margin-bottom: calc(-1 * clamp(112px, 602px - 34vw, 136px));
+    }
+    .poster, video { object-fit: contain; }
+    .transition { top: auto; bottom: 0; height: max(312px, 28.89%); }
+    .introduction { margin: 118px var(--hero-inset) 20px; }
+    .featured { grid-row: 2; margin-inline: var(--hero-inset); }
+  }
+  @media (width < 768px) {
+    .hero { min-height: 0; gap: 245px; padding-block: 78px 50px; }
+    .introduction h1 { margin-inline-start: 0; }
+    .backdrop { height: 700px; }
+    .transition { top: 420px; }
+    .featured { grid-template-columns: 1fr; gap: 30px; }
+    .featured-tile { grid-template-columns: minmax(0, 1fr) minmax(122px, 1fr); gap: 12px; }
+    .thumbnail { height: 155px; }
+    .tile-copy { padding-top: 0; }
+    .tile-copy h2, .tile-copy p, .tile-text-link { font-size: 15px; }
+    .tile-copy p, .tile-actions { margin-top: 10px; }
+    .tile-text-link { min-width: 0; }
+    .tile-actions .home-arrow { flex: none; }
+  }
+</style>

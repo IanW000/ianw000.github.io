@@ -1,0 +1,25 @@
+﻿---
+import FoundationCounter from '../components/FoundationCounter';
+import FoundationStatus from '../components/FoundationStatus';
+import HomeReturn from '../components/HomeReturn.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { siteDestinations } from '../data/siteNavigation';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const home = '/foundation-state-check/';
+---
+
+<BaseLayout title="Portfolio foundation">
+  <SiteHeader slot="header" destinations={{ ...siteDestinations, home }} activeItem="home" />
+  <main class="inline-gutter" data-home-document={home}>
+    <h1>Portfolio foundation</h1>
+    <FoundationStatus />
+    <FoundationCounter client:load />
+    <p><a href="/foundation-check/">Open the foundation check</a></p>
+  </main>
+  <HomeReturn />
+</BaseLayout>
+
+<style>
+  main { min-block-size: 200vh; }
+</style>

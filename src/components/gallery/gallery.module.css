@@ -11,6 +11,77 @@
   z-index: 1;
 }
 
+.homeContainer {
+  container-type: inline-size;
+}
+
+.homeMixed {
+  display: grid;
+  gap: 20px;
+}
+
+.homeMixed > a,
+.homeMixed img {
+  display: block;
+}
+
+.homeMixed img {
+  width: 100%;
+  height: auto;
+}
+
+@container (width >= 668px) {
+  .homeMixed {
+    display: block;
+    position: relative;
+    height: var(--compact-height);
+  }
+
+  .homeMixed > a,
+  .homeMixed > a:focus-visible {
+    position: absolute;
+    left: var(--compact-x);
+    top: var(--compact-y);
+    width: var(--compact-width);
+    height: var(--compact-height);
+  }
+
+  .homeMixed img {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@container (width >= 1052px) {
+  .homeMixed { height: var(--medium-height); }
+  .homeMixed > a, .homeMixed > a:focus-visible {
+    left: var(--medium-x);
+    top: var(--medium-y);
+    width: var(--medium-width);
+    height: var(--medium-height);
+  }
+}
+
+@container (width >= 1260px) {
+  .homeMixed { height: var(--large-height); }
+  .homeMixed > a, .homeMixed > a:focus-visible {
+    left: var(--large-x);
+    top: var(--large-y);
+    width: var(--large-width);
+    height: var(--large-height);
+  }
+}
+
+@container (width >= 1580px) {
+  .homeMixed { height: var(--wide-height); }
+  .homeMixed > a, .homeMixed > a:focus-visible {
+    left: var(--wide-x);
+    top: var(--wide-y);
+    width: var(--wide-width);
+    height: var(--wide-height);
+  }
+}
+
 .viewer {
   --lightbox-nav-gutter: clamp(36px, 7vw, 72px);
   --lightbox-hit-size: clamp(32px, 5vw, 52px);

@@ -8,8 +8,8 @@
 | 2.6 — Responsive Navigation | Dedicated mobile navigation and hamburger. May follow the initial release. | Deferred / Optional |
 | 2.7 — Visual & Automated Verification | Verify the desktop design system, navigation, routing, accessibility and foundation from 2.1–2.5. Keep narrow regression checks. | Complete and owner-accepted |
 | 3 — Gallery Proof of Concept | Requires the verified desktop foundation, Wix gallery observations and approved sample imagery. Verify justified reflow, fullscreen lightbox with dedicated gutters and a stationary crossfade, repeatable gallery reveals, keyboard interaction and typed metadata. Dedicated touch UX is deferred. | Complete. Owner accepted on December 1, 2026. |
-| 4 — Home Page Reconstruction | Requires verified section inventory, hero assets and approved applicable gallery solution. Rebuild hero, PDF, featured links and lower sections. Measure and reproduce continuous scroll-driven game preview dimming. | Next. Implementation has not started. |
-| 5 — Main pages | Requires route and content inventory and shared gallery/nav. Rebuild Game, Graphic, UI/UX, About and Contact. | Pending |
+| 4 — Home Page Reconstruction | Requires verified section inventory, hero assets and approved applicable gallery solution. Rebuild hero, PDF, featured links and lower sections. Measure and reproduce continuous scroll-driven game preview dimming. | Complete. The owner accepted Milestones 4.1–4.6, including the final Hero refinement. |
+| 5 — Main Page Reconstruction | Requires route and content inventory and shared gallery/nav. Rebuild Game, Graphic, UI/UX, About and Contact. | Next. Work has not started. |
 | 6 — Project pages | Requires verified complete project inventory and approved media. Compose modules per project. | Pending |
 | 7 — Mobile & Responsive Design | Refine mobile and tablet layouts and obtain owner review of dedicated adaptations. May follow the initial release. | Deferred / Optional |
 | 8 — Quality and optimization | Test, compare references, optimize assets, measure size and performance, and verify accessibility, SEO and links. | Pending |

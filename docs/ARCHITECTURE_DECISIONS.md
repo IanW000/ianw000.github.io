@@ -20,3 +20,28 @@
 | Desktop header | Owner approved static Astro and a passive native scroll listener. Sticky preserves in-flow height while pages can paint a backdrop behind the bar. BaseLayout exposes an optional header slot, with fixture data owned by the preview. A solid static surface preserves no-JavaScript contrast. Routing and responsive behavior remain separate milestones. |
 | Portfolio navigation | Owner approved directory-format routes and trailing-slash internal links. A typed navigation module owns the destinations and item definitions. PortfolioLayout uses the existing header slot as a direct body child. Pages set exact active IDs at build time. Future category highlighting is separate from current-page semantics. Home enhances only ordinary activation of its own Home links. Contact uses a native fragment with native focus and history. Narrow shells temporarily wrap the same links without hiding desktop destinations. |
 | Desktop-first release | Owner approved. Prioritize desktop fidelity and deployment. Preserve existing narrow wrapping navigation, flexible media, accessibility and regression coverage. Milestone 2.7 depends on the accepted desktop foundation through 2.5. Dedicated mobile navigation (2.6) and page adaptations (7) are optional follow-up work. Gallery reflow remains based on container width. |
+
+## Milestone 4 owner decisions
+
+The owner approved the Home reconstruction technical direction on December 1, 2026. Each newly proposed asset requires explicit Home publication approval at the end of Milestone 4.1.
+
+1. Prefer a confirmed private original. Acquire the exact existing Wix media after publication rights are confirmed when the private original is unavailable or its identity remains uncertain.
+2. Reuse the existing Wix résumé PDF unchanged after explicit approval. Serve it from a stable local URL and open it in a new tab.
+3. Reproduce the measured scroll-linked opacity fade over navy using `cubic-bezier(0.39, 0.575, 0.565, 1)`. The Traffic Jam preview samples at viewport top positions 0, −80, −240, −360, −480, −600 and −660 px are 1.000, 0.817, 0.445, 0.214, 0.068, 0.007 and 0.000. This decision supersedes the earlier gradient specification.
+4. Preserve the mixed Home gallery composition at the four desktop widths. Keep the accepted shared gallery interaction and lightbox.
+5. Use the six audited Wix project URLs on the preview until their local detail routes are implemented in Milestone 6. Replace each external destination before domain cutover.
+6. Preserve the original featured tile arrangement where practical. Fit or wrap at narrower desktop widths and retain access to every thumbnail, link and arrow.
+7. Defer legacy Wix `?pgid=` URLs. Use the accepted in-page lightbox behavior.
+8. Use the existing local Montserrat for the footer and calibrate the typography against the Wix captures.
+
+### Home implementation
+
+At the audited widths, uniform Rows could produce justified first rows but could not represent the split and stacked lower Wix groups as one collection. The Home-only renderer uses four measured mixed arrangements. Each recursively composed row or stack solves its artwork dimensions as a function of the container width with constant 20px gaps. CSS container queries select those layouts from one server-rendered sequence of 15 links. The shared React lightbox and reveal observer still own gallery interaction. Both existing gallery fixtures retain their Rows rendering and independent collections.
+
+The Home has one visible-on-intersection gallery island. Native scripts control hero playback, shared scroll-linked game artwork opacity and same-document return links. The former proof counter and its navigation state check moved to `/foundation-state-check/`. Existing Foundation and Gallery verification routes remain available during development.
+
+### Final Hero layout refinement
+
+The owner accepted the full-width uncropped desktop video and poster and the higher featured group as intentional improvements over the Wix design. Final acceptance includes the 1024px layout exception and increased Hero height at wider viewports. From 1024px, the 16:9 backdrop and the introduction share the first Hero grid row. The backdrop extends behind the sticky header. Its negative bottom margin advances the featured row by 112–136px, and the introduction provides a 20px minimum gap after RESUME. The responsive poster shares the video geometry, and the approved navy transition ends at the media boundary. The featured row stays in flow with 32px before Game Development.
+
+At 1024px the 576px frame ends about 21px after RESUME. The featured row clears RESUME and begins at the media boundary, with its text below the frame. This preserves the full frame and the accepted introduction position at that width. At the other five checked widths the project titles end above the media boundary and the actions start below it. Narrower viewports retain the existing tile fit or wrap.

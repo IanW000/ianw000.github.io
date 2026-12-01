@@ -9,7 +9,7 @@ for (const [width, height] of viewports) {
     const region = page.getByRole('region', { name: 'Combined collection' });
     await region.scrollIntoViewIfNeeded();
     await expect(region.locator('xpath=..')).not.toHaveAttribute('ssr');
-    const rows = region.locator('[data-gallery-row]');
+    const rows = region.locator('[data-gallery-row]:visible');
     const links = region.getByRole('link');
     await expect(links).toHaveCount(10);
     const validate = async () => {

@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { introduction } from '../src/data/homeIntroduction';
 
 const routes = [
-  { path: '/', title: 'Portfolio foundation', description: null, islands: 1 },
+  { path: '/', title: 'Gameplay Programmer | Ian Wang', description: introduction, islands: 1 },
   {
     path: '/foundation-check/',
     title: 'Foundation route check',
