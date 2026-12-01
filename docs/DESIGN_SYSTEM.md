@@ -44,7 +44,11 @@ The 109 px header is sticky and reserves its normal document flow space. The pre
 
 The header remains transparent at scrollY 0 and 1 and becomes opaque navy at 2. The native script synchronizes on initialization, passive scroll and `pageshow`, and updates the state attribute only when it changes. The initial sync runs without transitions. The static no-JavaScript surface is solid navy. Reduced motion suppresses only the header and item transitions. Global offset keyboard focus remains visible above adjacent items.
 
-The verification preview retains its independent 1024 px visibility rule. The five production shells use the same header through PortfolioLayout. At the four desktop reference widths it retains the accepted baseline. Below that verified desktop range the shells temporarily use one wrapping, in-flow, navy navigation list. The 1024 px boundary is interim. Final responsive navigation and the mobile breakpoint remain separate decisions. Exact Home video compositing will be verified during Home reconstruction.
+The verification preview retains its independent 1024 px visibility rule. The five production shells use the same header through PortfolioLayout. Preserve the accepted desktop baseline at 1920, 1440, 1280 and 1024 px. Below the verified desktop range the shells use one wrapping, in-flow, navy navigation list for the initial release. The 1024 px boundary is interim. Preserve flexible media, keyboard access and practical overflow prevention. Exact Home video compositing will be verified during Home reconstruction.
+
+### Deferred hamburger reference
+
+The hamburger is a future design concept. Milestone 2.6 is optional for initial release, and the implemented narrow navigation remains the wrapping list. Preserve any owner-approved mobile geometry, palette, typography, breakpoint and opening and closing direction when the source specification is available. The repository records the desktop measurements, shared palette and fonts, and interim wrapping boundary. It does not contain a separately approved hamburger specification for those fields. The interim 1024 px boundary and desktop dimensions do not establish future hamburger measurements.
 
 ## Visual references
 

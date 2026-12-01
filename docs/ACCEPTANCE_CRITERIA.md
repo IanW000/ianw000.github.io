@@ -11,7 +11,7 @@ Record date, command or review method, result and evidence. Use the [requirement
 | 4 | Pass HERO-001 through HERO-004 and HOME-001 against the audit and owner references. |
 | 5 | Pass PAGE-001 through PAGE-004 and confirm anchor and related links. |
 | 6 | Verify each inventoried route and pass PROJECT-001 per project against its own reference. |
-| 7 | Pass RESPONSIVE-001 across target viewports and receive owner approval. |
+| 7 | Deferred / Optional. Verify dedicated mobile and tablet layouts and receive owner approval if resumed. |
 | 8 | Complete link, console, media, performance, SEO, accessibility, budget and visual checks. |
 | 9 | Obtain deployment and domain approvals. Verify Actions artifact, hosted URLs, refresh and HTTPS. Obtain final acceptance and separate authorization before canceling Wix. |
 
@@ -92,6 +92,12 @@ The owner reported all 19 manual checks passed on the actual portfolio routes. T
 During review, the owner observed HOME remained highlighted on `/foundation-check/`. That preview intentionally passes a fixed HOME active value while its fixture links change query parameters. The owner then tested from `/`, confirmed the expected route-specific active states and navigation behavior, and accepted Milestone 2.5 without requesting changes.
 
 Contact retains instant native fragment navigation. Smooth scrolling can be reconsidered during About reconstruction. The narrow wrapping layout remains temporary. Deployed GitHub Pages routing and cross-browser behavior remain to be verified.
+
+## Desktop-first initial release
+
+- Milestone 2.7 verifies the accepted desktop foundation, navigation, routing, keyboard accessibility and reduced motion at 1920, 1440, 1280 and 1024 px. Retain the existing seven-viewport regressions, including narrow checks for wrapping navigation and overflow.
+- For initial release, verify reconstructed desktop content, justified gallery reflow with preserved image proportions, fullscreen lightbox functionality, optimized assets, and production reliability. Complete the approved GitHub Pages and domain checks in Milestone 9.
+- Dedicated mobile navigation (2.6), mobile and tablet design (7), and mobile-specific visual parity and UX checks are deferred and do not gate the initial release. This applies to mobile-only portions of NAV-004, HERO-004, GAL-002 and RESPONSIVE-001 below.
 
 ## Named requirements
 

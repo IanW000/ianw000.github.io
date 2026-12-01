@@ -1,6 +1,12 @@
 # ianw000.github.io
 Personal portfolio website showcasing my game development, software engineering, graphic design, and UI/UX projects.
 
+The initial migration targets high-fidelity desktop reconstruction and GitHub
+Pages deployment. Validate at 1920, 1440, 1280 and 1024 px. The existing
+wrapping navigation and basic narrow-width safeguards remain part of the
+foundation. Dedicated mobile navigation and page design are deferred.
+See the [migration roadmap](docs/MIGRATION_ROADMAP.md).
+
 ## Development
 
 The foundation uses static Astro with strict TypeScript and React. The temporary
