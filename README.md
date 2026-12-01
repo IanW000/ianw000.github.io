@@ -36,3 +36,16 @@ the browser once and run the suite. The suite builds and starts its own preview.
 npx.cmd playwright install chromium
 npm.cmd run test:e2e
 ```
+
+## Assets and fonts
+
+`asset-library/` is the Git-ignored location for private originals and
+`asset-inventory.csv`. A fresh checkout has no private library. Maintain an
+independent backup and confirm it before relocating originals. Production
+builds use selected imports in `src/assets/` and approved stable files in
+`public/`. Astro writes deployable output to the ignored `dist/` directory.
+
+The temporary `/foundation-check/` route includes the logo and font specimens.
+The site uses local WOFF2 files with bundled licenses. See the
+[asset manifest](docs/ASSET_MANIFEST.md) for sources and the
+[project status](docs/PROJECT_STATUS.md) for validation and remaining work.

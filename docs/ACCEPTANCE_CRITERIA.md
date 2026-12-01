@@ -25,6 +25,15 @@ On 2026-11-30, the owner reported the following manual verification results and 
 | React counter increments | Passed | Passed |
 | Navigation between foundation pages works | Passed | Passed |
 
+## Milestone 2.2 asset and font checks
+
+- Confirm an independent backup before relocation. Verify all 179 original paths, 670,927,574 source bytes and all SHA-256 hashes against the private CSV. Account for the CSV separately and verify Git ignores the entire library.
+- Verify the approved 338 × 338 production PNG is byte-identical to the original. Inspect the logo and font specimens in Chromium. Check computed family, weight and style, actual rendered fonts, same-origin font responses and browser errors.
+- Run type checks and existing and focused browser tests. Build without the private library present, check deployment output for raw source files and report its byte size separately.
+- Review the synthetic display specimen against the Wix reference. Record remaining fidelity questions and leave production navigation, Contact and mobile navigation for later approval.
+
+Milestone 2.2 passed. The owner confirmed an independent backup and accepted the logo and font specimens, including synthetic Kelly Slab. All 179 original hashes and 670,927,574 source bytes matched after relocation. The permanent logo matched its source, and the private inventory and originals are ignored. The default build, library-free snapshot build, type checks, and all four Chromium tests passed. The default output measured 486,718 bytes across 17 files and contained only the approved logo from the original collection. Exact Wix parity remains part of page reconstruction.
+
 ## Named requirements
 
 | ID | Observable evidence |

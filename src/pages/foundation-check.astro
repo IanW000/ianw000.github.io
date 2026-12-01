@@ -1,3 +1,7 @@
+---
+import '../styles/fonts.css';
+---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -9,6 +13,66 @@
     <main>
       <h1>Foundation route check</h1>
       <p><a href="/">Return to the foundation</a></p>
+      <section aria-labelledby="asset-preview">
+        <h2 id="asset-preview">Asset and typography preview</h2>
+        <img src="/images/branding/personal-logo.png" alt="Ian Wang’s gold personal logo on black" width="79" height="79" />
+        <p class="display regular">Ian Wang</p>
+        <p class="display synthetic">Ian Wang</p>
+        <p class="nav-sample">HOME · GAME · GRAPHIC · UI/UX · ABOUT · CONTACT</p>
+        <p class="body-sample">Montserrat regular — Hello! Salut! Café, Łódź. <span lang="zh">你好!</span> <span lang="ja">こんにちは!</span></p>
+        <p class="body-sample bold">Montserrat bold — Game Development</p>
+        <p class="body-sample italic">Montserrat bold italic — Game Development</p>
+      </section>
     </main>
   </body>
 </html>
+
+<style>
+  section {
+    background: #010127;
+    color: #f6f3ed;
+    padding: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  img {
+    border-radius: 10px;
+  }
+
+  .display {
+    color: #fa4ed0;
+    font-family: 'Kelly Slab', Georgia, serif;
+    font-size: clamp(2.5rem, 13vw, 155px);
+    line-height: 0.9;
+    margin-block: 0.35em;
+  }
+
+  .regular {
+    font-synthesis: none;
+  }
+
+  .synthetic {
+    font-weight: 700;
+    font-style: italic;
+    font-synthesis: weight style;
+    text-shadow: 1px 1px #c8c8c8, 0 2px #b4b4b4, 0 3px #a0a0a0,
+      0 4px rgb(140 140 140 / 49.8%), 0 0 #787878, 0 5px 10px rgb(0 0 0 / 49.8%);
+  }
+
+  .nav-sample {
+    color: #fff;
+    font: 400 16px / 37px Mitr, system-ui, sans-serif;
+  }
+
+  .body-sample {
+    font-family: Montserrat, system-ui, sans-serif;
+    font-synthesis: none;
+  }
+
+  .bold, .italic {
+    font-weight: 700;
+  }
+
+  .italic {
+    font-style: italic;
+  }
+</style>

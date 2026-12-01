@@ -1,5 +1,9 @@
 # Website audit
 
+## Milestone 2.1 browser audit
+
+Chromium reached all five primary routes with HTTP 200. The shared header is sticky and transitions from transparent to opaque navy. CONTACT animates to the About page's contact section without a URL fragment. See the [visual audit](VISUAL_AUDIT.md) for measured values, responsive behavior, screenshots and evidence limits.
+
 ## Direct observations from text extraction
 
 On 2026-11-30, read-only text inspection returned the following. Text extraction establishes visible text and extracted links at inspection time. Layout, event handling, timing, and computed styles require a browser audit.
@@ -18,4 +22,4 @@ Keyboard and touch controls, reduced motion, responsive layouts, a hamburger men
 
 ## Open audit work
 
-Inventory the complete site, project routes, page order, visual layouts, footer, external links, and per-gallery metadata. Use an interactive browser to inspect logo behavior, non-home navigation, scroll thresholds and timing, the exact contact destination, hero media cropping, featured link hit areas, gallery spacing and last rows, lightbox edges and focus behavior. Capture representative screenshots and computed styles at desktop, tablet, and mobile sizes where possible. Record access limitations and obtain clearance before committing public references.
+Inventory the complete project routes, page order, visual layouts, footer, external links, and per-gallery metadata. Extend the browser audit to hero media cropping, featured link hit areas, gallery spacing and last rows, and lightbox edges and focus behavior. Record access limitations and obtain clearance before committing public references.

@@ -152,6 +152,9 @@ vite.config.ts.timestamp-*
 /playwright-report/
 /test-results/
 
+# Private original assets and local inventory
+/asset-library/
+
 # Turbo Repo (https://turborepo.dev/)
 .turbo
 
