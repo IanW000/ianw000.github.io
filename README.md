@@ -45,7 +45,12 @@ independent backup and confirm it before relocating originals. Production
 builds use selected imports in `src/assets/` and approved stable files in
 `public/`. Astro writes deployable output to the ignored `dist/` directory.
 
-The temporary `/foundation-check/` route includes the logo and font specimens.
+The temporary `/foundation-check/` route includes the global palette, logo,
+font specimens, full-width and constrained sections, and a local color
+override. Tab through the links to inspect keyboard focus. Use the browser's
+reduced-motion emulation to compare the alternate section's link treatment.
+Both foundation routes use `BaseLayout.astro`. See the
+[design system](docs/DESIGN_SYSTEM.md) for style and layout conventions.
 The site uses local WOFF2 files with bundled licenses. See the
 [asset manifest](docs/ASSET_MANIFEST.md) for sources and the
 [project status](docs/PROJECT_STATUS.md) for validation and remaining work.

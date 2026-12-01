@@ -1,0 +1,37 @@
+:where(html) {
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+}
+
+:where(*, *::before, *::after) {
+  box-sizing: inherit;
+}
+
+:where(body) {
+  margin: 0;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: 400 1rem / 1.5 var(--font-body);
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+
+:where(img, video) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(a:any-link) {
+  color: inherit;
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+:where(.inline-gutter) {
+  padding-inline: clamp(1rem, 4vw, var(--desktop-gutter));
+}

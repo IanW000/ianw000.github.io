@@ -1,0 +1,22 @@
+:root {
+  --color-surface: #010127;
+  --color-accent: #fa4ed0;
+  --color-text: #f6f3ed;
+  --color-divider: var(--color-text);
+  --color-nav-text: #fff;
+  --font-display: 'Kelly Slab', Georgia, serif;
+  --font-nav: Mitr, system-ui, sans-serif;
+  --font-body: Montserrat, system-ui, sans-serif;
+
+  --desktop-gutter: 40px;
+  --header-height: 109px;
+  --logo-size: 79px;
+  --logo-radius: 10px;
+  --nav-font-size: 16px;
+  --nav-line-height: 37px;
+  --nav-rule-width: 1px;
+  --header-transition: 300ms ease;
+  --nav-color-transition: 400ms ease;
+
+  --focus-color: var(--color-accent);
+}

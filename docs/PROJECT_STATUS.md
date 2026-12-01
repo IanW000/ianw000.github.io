@@ -1,8 +1,8 @@
 # Project status
 
-Milestone 2.2 — Asset Management Foundation and Font Integration is complete and accepted. The owner confirmed an independent backup of the complete original collection outside the repository and accepted the technical logo and typography preview. The development branch remains `feature/website-foundation`. Milestone 1 was accepted and committed as `a86dc71`.
+Milestone 2.3 — Global Design System is complete and accepted. The development branch is `feature/website-foundation`. Milestones 2.1 and 2.2 are included in `da62e88`. The owner confirmed the independent asset backup and accepted the Milestone 2.2 logo and typography preview.
 
-The owner accepted Milestone 1 after verifying site load, React counter increments, and foundation navigation in both development and production preview. The current audit changed documentation only. See the [visual audit](VISUAL_AUDIT.md) for palette, fonts, header states, contact behavior, responsive measurements and local screenshot evidence.
+The owner accepted Milestone 1 after verifying site load, React counter increments, and foundation navigation in both development and production preview. See the [visual audit](VISUAL_AUDIT.md) for Wix measurements and the [design system](DESIGN_SYSTEM.md) for the approved shared CSS and layout.
 
 ## Latest validation
 
@@ -15,9 +15,11 @@ The owner accepted Milestone 1 after verifying site load, React counter incremen
 - Milestone 2.1 used installed Chromium against all five public Wix routes. All returned HTTP 200. Captured 18 local screenshots and checked their dimensions. The audit identifies unresolved font, mobile and contact decisions.
 - Milestone 2.2 verified 179 originals, 670,927,574 bytes and all SHA-256 hashes before and after relocation to `asset-library/images/`. Git ignores all 179 originals and the separate 32,603-byte inventory CSV. The permanent production logo matches the original hash.
 - Astro and TypeScript checks passed with zero diagnostics. The standard Astro build and all four Chromium tests passed against the production output. That output contains 17 files totaling 486,718 bytes. The only match to an original asset hash is the approved logo. The build also succeeded in a source snapshot with no private library and with the installed dependencies linked into the snapshot. Temporary isolated public staging was retired.
+- Milestone 2.3 type checking, the standard build and all 14 Chromium tests passed. Both routes passed metadata, landmark, font registration, hydration count and responsive geometry checks at their applicable test sizes. The preview passed local override, keyboard focus, reduced motion and rendered font checks. The default build and a library-free source snapshot with linked installed dependencies each emitted 17 files totaling 494,075 bytes. The default output's only match to the private inventory was the approved logo.
+- The owner accepted the desktop preview after reviewing the palette, logo, typography, local token overrides, and full-width and constrained layouts. Manual checks also confirmed visible keyboard focus on both surfaces, counter increments, and navigation between the foundation routes. Responsive acceptance for this milestone uses the seven automated viewport checks. Detailed manual mobile review remains deferred.
 
 ## Pending work
 
 The sandbox blocks Astro’s default telemetry configuration directory. Use `$env:ASTRO_TELEMETRY_DISABLED = '1'` for sandboxed foundation verification. The complete project route inventory, gallery proof, mobile design, media inventory and live Pages checks remain pending. The temporary foundation pages and components should be retired during reconstruction.
 
-Next action is the owner's manual commit in GitHub Desktop. Milestone 2.3 has not started. Contact hash navigation and the mobile hamburger remain pending owner review. Exact Wix parity will be evaluated during page reconstruction. Commits, pushes, merges, deployment, DNS updates, and Wix cancellation remain subject to explicit approval.
+Next action is the owner's manual commit in GitHub Desktop. Milestone 2.4 has not started. Contact hash navigation and the mobile menu and breakpoint remain pending owner review. Detailed mobile visual verification and exact Wix parity will be evaluated during the relevant navigation and reconstruction milestones. Commits, pushes, merges, deployment, DNS updates, and Wix cancellation remain subject to explicit approval.

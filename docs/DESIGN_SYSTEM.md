@@ -1,5 +1,23 @@
 # Design system
 
+## Shared CSS and document layout
+
+`BaseLayout.astro` imports `fonts.css`, `tokens.css`, then `global.css`. Pages use the layout with a required title and optional description and language. The layout supplies document structure and a default slot. Each page owns its main landmark and visual composition. Shared font declarations have one import path. Extract additional shared typography only when production pages establish reuse.
+
+| Approved browser-measured values | Tokens |
+|---|---|
+| Navy `#010127`, pink `#FA4ED0`, warm text and rules `#F6F3ED`, idle navigation white `#FFFFFF` | `--color-surface`, `--color-accent`, `--color-text`, `--color-divider`, `--color-nav-text` |
+| Kelly Slab, Mitr, Montserrat | `--font-display`, `--font-nav`, `--font-body` |
+| 40 px desktop gutter, 109 px header, 79 px logo, 10 px logo radius | `--desktop-gutter`, `--header-height`, `--logo-size`, `--logo-radius` |
+| 16 px label size, 37 px label line height, 1 px separator | `--nav-font-size`, `--nav-line-height`, `--nav-rule-width` |
+| 300 ms ease header and 400 ms ease navigation color | `--header-transition`, `--nav-color-transition` |
+
+Header geometry and motion are reference tokens for later work. The foundation reserves no header space. The measured Home and About title treatments, heading sizes, gradients and local spacing belong in the relevant page or component.
+
+Approved implementation defaults are inherited border-box sizing, zero body margin, Montserrat at `1rem` with a unitless `1.5` line height, inherited control typography, flexible images and video, and underlined links that inherit the local text color. Keyboard focus uses a 2 px outline with 3 px offset. Override `--focus-color` for surfaces that need a different contrast treatment. Respect reduced motion within the component declaring motion. Native zoom, document font preferences and selection remain available.
+
+Apply `.inline-gutter` where desired. It uses `clamp(1rem, 4vw, var(--desktop-gutter))`. Full-width sections can contain their own reading measure or media layout. Use scoped selectors to redeclare surface and text tokens on a page section and apply those tokens on that section. This keeps ancestor and sibling colors intact regardless of whether the root declaration appears before or after the scoped rule. Resolve local overflow through wrapping and sizing. Contact hash behavior and the mobile menu and breakpoint remain pending.
+
 ## Owner-confirmed typography
 
 | Font | Usage |

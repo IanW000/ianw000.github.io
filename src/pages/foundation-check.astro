@@ -1,49 +1,102 @@
 ---
-import '../styles/fonts.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const swatches = [
+  ['Surface', '--color-surface', '#010127'],
+  ['Accent', '--color-accent', '#FA4ED0'],
+  ['Text and dividers', '--color-text', '#F6F3ED'],
+  ['Idle navigation text', '--color-nav-text', '#FFFFFF'],
+];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Foundation route check</title>
-  </head>
-  <body>
-    <main>
+<BaseLayout title="Foundation route check" description="Technical preview of the portfolio design system.">
+  <main>
+    <div class="inline-gutter">
       <h1>Foundation route check</h1>
       <p><a href="/">Return to the foundation</a></p>
-      <section aria-labelledby="asset-preview">
-        <h2 id="asset-preview">Asset and typography preview</h2>
-        <img src="/images/branding/personal-logo.png" alt="Ian Wang’s gold personal logo on black" width="79" height="79" />
+    </div>
+
+    <section class="palette inline-gutter" aria-labelledby="palette-heading">
+      <h2 id="palette-heading">Palette</h2>
+      <ul>
+        {swatches.map(([label, token, hex]) => (
+          <li>
+            <span class="swatch" style={`--swatch: var(${token})`} aria-hidden="true"></span>
+            {label} <code>{hex}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="inline-gutter" aria-labelledby="asset-preview">
+      <h2 id="asset-preview">Asset and typography preview</h2>
+      <img class="logo" src="/images/branding/personal-logo.png" alt="Ian Wang’s gold personal logo on black" width="79" height="79" />
+      <div class="display-specimens">
         <p class="display regular">Ian Wang</p>
         <p class="display synthetic">Ian Wang</p>
-        <p class="nav-sample">HOME · GAME · GRAPHIC · UI/UX · ABOUT · CONTACT</p>
-        <p class="body-sample">Montserrat regular — Hello! Salut! Café, Łódź. <span lang="zh">你好!</span> <span lang="ja">こんにちは!</span></p>
-        <p class="body-sample bold">Montserrat bold — Game Development</p>
-        <p class="body-sample italic">Montserrat bold italic — Game Development</p>
-      </section>
-    </main>
-  </body>
-</html>
+      </div>
+      <p class="nav-sample">HOME · GAME · GRAPHIC · UI/UX · ABOUT · CONTACT</p>
+      <p class="body-sample">Montserrat regular — Hello! Salut! Café, Łódź. <span lang="zh">你好!</span> <span lang="ja">こんにちは!</span></p>
+      <p class="body-sample bold">Montserrat bold — Game Development</p>
+      <p class="body-sample italic">Montserrat bold italic — Game Development</p>
+    </section>
+
+    <section class="alternate inline-gutter" aria-labelledby="override-heading">
+      <div class="reading-sample">
+        <h2 id="override-heading">Local surface and text override</h2>
+        <p>This reading sample uses the same palette with a light surface and dark text.</p>
+        <a class="focus-sample" href="#palette-heading">Back to the palette</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
 
 <style>
-  section {
-    background: #010127;
-    color: #f6f3ed;
-    padding: clamp(1rem, 4vw, 2.5rem);
+  main {
+    padding-block: 1rem;
   }
 
-  img {
-    border-radius: 10px;
+  section {
+    padding-block: 1rem;
+  }
+
+  .palette {
+    border-block: var(--nav-rule-width) solid var(--color-divider);
+  }
+
+  .palette ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .swatch {
+    display: block;
+    inline-size: 3rem;
+    block-size: 1.5rem;
+    margin-block-end: 0.25rem;
+    border: 1px solid var(--color-divider);
+    background-color: var(--swatch);
+  }
+
+  .logo {
+    inline-size: var(--logo-size);
+    border-radius: var(--logo-radius);
+  }
+
+  .display-specimens {
+    container-type: inline-size;
   }
 
   .display {
-    color: #fa4ed0;
-    font-family: 'Kelly Slab', Georgia, serif;
-    font-size: clamp(2.5rem, 13vw, 155px);
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 21cqi, 155px);
     line-height: 0.9;
     margin-block: 0.35em;
+    overflow-wrap: anywhere;
   }
 
   .regular {
@@ -59,12 +112,11 @@ import '../styles/fonts.css';
   }
 
   .nav-sample {
-    color: #fff;
-    font: 400 16px / 37px Mitr, system-ui, sans-serif;
+    color: var(--color-nav-text);
+    font: 400 var(--nav-font-size) / var(--nav-line-height) var(--font-nav);
   }
 
   .body-sample {
-    font-family: Montserrat, system-ui, sans-serif;
     font-synthesis: none;
   }
 
@@ -74,5 +126,33 @@ import '../styles/fonts.css';
 
   .italic {
     font-style: italic;
+  }
+
+  .alternate {
+    --color-surface: #f6f3ed;
+    --color-text: #010127;
+    --focus-color: var(--color-text);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .reading-sample {
+    max-inline-size: 60ch;
+    margin-inline: auto;
+  }
+
+  .focus-sample {
+    transition: background-color var(--nav-color-transition);
+  }
+
+  .focus-sample:hover,
+  .focus-sample:focus-visible {
+    background-color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .focus-sample {
+      transition: none;
+    }
   }
 </style>

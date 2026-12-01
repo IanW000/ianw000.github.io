@@ -34,6 +34,21 @@ On 2026-11-30, the owner reported the following manual verification results and 
 
 Milestone 2.2 passed. The owner confirmed an independent backup and accepted the logo and font specimens, including synthetic Kelly Slab. All 179 original hashes and 670,927,574 source bytes matched after relocation. The permanent logo matched its source, and the private inventory and originals are ignored. The default build, library-free snapshot build, type checks, and all four Chromium tests passed. The default output measured 486,718 bytes across 17 files and contained only the approved logo from the original collection. Exact Wix parity remains part of page reconstruction.
 
+## Milestone 2.3 global design system checks
+
+### Automated validation
+
+- Both foundation routes render through BaseLayout with valid metadata and one main landmark each. The root route retains one hydrated island and the preview has zero. Each route exposes exactly eight font-face rules.
+- The computed palette, desktop reference tokens, and local override passed. Adding root declarations later in the cascade leaves the section override intact. Keyboard focus is visible and the sample transition respects reduced motion.
+- Chromium verified both routes at 1920 × 1080, 1440 × 900, 1280 × 720, 1024 × 768, 768 × 1024, 390 × 844 and 360 × 800. Document and body widths matched the viewport and the measured content remained within the horizontal bounds.
+- Type checking, standard static build and all 14 Chromium tests passed. The default and library-free snapshot builds each produced 17 files totaling 494,075 bytes. The approved logo is the only default output matching an original source hash.
+
+### Owner verification and acceptance
+
+The owner accepted Milestone 2.3 after reviewing the desktop preview. The global surface and palette, approved logo, Kelly Slab regular and synthetic bold italic, Mitr and Montserrat samples, local token overrides, and full-width and constrained layouts were satisfactory. The light full-width section was accepted as an intentional demonstration of the local surface and text overrides.
+
+Manual keyboard checks confirmed clearly distinguishable focus outlines on dark and light surfaces. The owner verified that the React counter increments and navigation works between both foundation routes. Technical responsive acceptance relies on the seven automated viewport checks above. Detailed manual mobile visual review remains deferred to the responsive navigation and page reconstruction milestones.
+
 ## Named requirements
 
 | ID | Observable evidence |
