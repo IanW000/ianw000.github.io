@@ -1,0 +1,59 @@
+# Acceptance criteria
+
+Record date, command or review method, result and evidence. Use the [requirements](FUNCTIONAL_REQUIREMENTS.md) for exact scope and [project status](PROJECT_STATUS.md) for current evidence.
+
+| Milestone | Acceptance check |
+|---|---|
+| 0 | Confirm goals, scope, technology, fonts and behavior with the owner. Track unresolved observations. |
+| 1 | Verify the feature branch baseline, dependency install and clean lockfile install, Node baseline, dev server, type checking, static build, preview, two generated HTML documents and Chromium suite. Verify hydration, static React and Astro with JavaScript disabled, direct nested access, refresh and browser errors. Review docs, full traceability and Git changes. |
+| 2 | Load approved font files and notices. Verify reusable CSS and shared layout. Pass NAV-001 through NAV-004 within the milestone scope. |
+| 3 | Pass GAL-001 through GAL-003 with approved samples. Record library suitability, interaction, layout and cost evidence before adoption. |
+| 4 | Pass HERO-001 through HERO-004 and HOME-001 against the audit and owner references. |
+| 5 | Pass PAGE-001 through PAGE-004 and confirm anchor and related links. |
+| 6 | Verify each inventoried route and pass PROJECT-001 per project against its own reference. |
+| 7 | Pass RESPONSIVE-001 across target viewports and receive owner approval. |
+| 8 | Complete link, console, media, performance, SEO, accessibility, budget and visual checks. |
+| 9 | Obtain deployment and domain approvals. Verify Actions artifact, hosted URLs, refresh and HTTPS. Obtain final acceptance and separate authorization before canceling Wix. |
+
+## Milestone 1 owner verification
+
+On 2026-11-30, the owner reported the following manual verification results and accepted Milestone 1 alongside the previously recorded automated validation.
+
+| Check | Astro development server | Production preview |
+|---|---|---|
+| Foundation site loads | Passed | Passed |
+| React counter increments | Passed | Passed |
+| Navigation between foundation pages works | Passed | Passed |
+
+## Named requirements
+
+| ID | Observable evidence |
+|---|---|
+| NAV-001 | Capture top, scrolled and returned Home states, internal-page states, active styles and fixed visibility. Compare computed colors, stacking and transitions with audit evidence. |
+| NAV-002 | Click logo from another page, from scrolled Home, and at Home top. Assert scroll position and exercise Back and Forward. |
+| NAV-003 | Open About and Contact from multiple pages, including direct contact fragment. Confirm heading visibility below nav and exact approved destination. |
+| NAV-004 | Obtain approval for mobile design. Open, navigate and close by pointer and keyboard and verify menu fits. |
+| HERO-001 | Compare copy, title styling, layering, readability and composition with desktop reference. |
+| HERO-002 | Observe a new tab and direct PDF response, no forced attachment and original tab intact. Review link attributes and stable path. |
+| HERO-003 | Verify both project cards and follow each of their three independent targets. Change data in a local check to demonstrate component reuse. |
+| HERO-004 | Verify source provenance, poster before playback, desktop loop, mute, inline attributes, reduced-motion behavior, and mobile crop and loading. |
+| HOME-001 | Compare all audited sections, ordering, links, content, animations and footer with evidence. |
+| GAL-001 | At several widths observe changing rows, aspect ratios and order. Compare measured spacing, corners and final rows and open an item in each independent gallery. |
+| GAL-002 | Compare desktop split with reference and validate mobile stacking, image fit, correct index, metadata changes, no-description state, boundaries, controls, keyboard, focus trap, swipe, scroll lock, and scroll/focus restoration. |
+| GAL-003 | Check typed metadata, ID uniqueness within collections, optional descriptions, meaningful alt text, dimensions and shared sources. |
+| PAGE-001 | Compare ordered project inventory and categories with Wix and visit every detail link. |
+| PAGE-002 | Compare both artwork groups, metadata, order and usable image detail. Exercise shared gallery. |
+| PAGE-003 | Compare mobile app and game UI sections and validate gallery and related destination links. |
+| PAGE-004 | Compare About and Contact text with approved source and verify navigation and section placement. |
+| PROJECT-001 | Open each audited detail route directly and compare its sections, media, links and individual composition with the reference. |
+| RESPONSIVE-001 | At all proposed design viewports check horizontal overflow, menu, hero, gallery, touch controls and project layouts. Record owner approval. |
+
+## Cross-cutting checks
+
+- Compare all original and migrated paths and external URLs against the site map. Test deployed direct requests, refresh, slash behavior, browser history and fragments. Obtain approval for compatibility exceptions.
+- Verify self-hosted WOFF2 where practical, approved font families and license notices. Inspect computed typography, palette and layout tokens against visual references.
+- Reconcile published files with the approved asset manifest. Check derivatives for image quality and correct dimensions, duplicate use, stable names, representative responsive requests, approved posters and absence of raw or confidential files. Verify responsive YouTube embeds, aspect ratio, playback and deferred loading behavior.
+- Measure deployment output independently of Git and source sizes. Apply the preferred and acceptable budgets, optimization warning and mandatory review thresholds. Block deployment at or above 1 GB.
+- Record baselines and measurable performance targets after inventory. Check lazy assets, dimensions, deferred media, necessary client scripts, loading and responsive sizing. Check semantics, alternative text, visible focus, keyboard, menu/dialog accessibility and reduced motion.
+- Run Playwright navigation, media, gallery and interaction tests and check for missing local assets, broken links and browser errors. Capture Wix and migrated responsive references and control dynamic video during screenshots. Obtain owner visual sign-off.
+- Review Git history and diff for unauthorized actions, secrets, generated output and assets. Verify approval records for design decisions, Git publication, deployment, DNS and Wix cancellation.
