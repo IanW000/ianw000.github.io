@@ -56,6 +56,13 @@ At widths of 1024 px or more, `/foundation-check/` also shows the desktop
 header over a contrasting backdrop. Scroll and return to the top to check
 the background, hover GAME, and Tab through the logo and links to check
 focus. The menu links use technical preview destinations.
+
+The portfolio shells at `/`, `/game/`, `/graphic/`, `/ui-ux/` and `/about/`
+use the shared production destination map. On Home, increment the counter,
+scroll down, and activate either the logo or HOME. The document and counter
+state are preserved. Try CONTACT from a different route and from About,
+reload `/about/#contact`, then use ABOUT and browser history to check the
+destinations. Narrow widths show an interim wrapping navigation list.
 The site uses local WOFF2 files with bundled licenses. See the
 [asset manifest](docs/ASSET_MANIFEST.md) for sources and the
 [project status](docs/PROJECT_STATUS.md) for validation and remaining work.

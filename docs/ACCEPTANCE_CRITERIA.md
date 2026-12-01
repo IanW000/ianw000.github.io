@@ -75,6 +75,24 @@ The owner accepted all 14 desktop checks.
 
 The owner supplied three screenshots covering the transparent top state, opaque scrolled state and a narrower desktop width of about 1024 px. The accepted geometry, typography, colors, spacing, rules and transitions are the baseline for subsequent changes at supported desktop widths. Production route bindings, same-page Home, Contact anchor and history, and responsive navigation including the hamburger and its breakpoint remain pending.
 
+## Milestone 2.5 navigation checks
+
+### Automated validation
+
+- Standard build and type checks passed. All 38 Chromium tests passed, including the 23 prior regressions. Verified five emitted HTML documents, direct access, refresh, matching destinations, active states, modifier-click and JavaScript-disabled behavior. The original Home counter remains the only hydrated island.
+- Same-page Home preserved a document marker, URL, history length and counter state. Verified native Contact fragment focus, subsequent keyboard traversal, repeated activation, modified activation, reload and ABOUT at page top. Contact cleared the desktop header by 90 px and used 16 px viewport offset in the narrow fixture at the tested default font size.
+- Native restoration recovered Home at 620 px and About at 440 px in cross-document tests. The fragment history test recovered the earlier 60 px About position and restored the nonzero Contact position. Native instant Contact behavior passed both motion modes.
+- All five production shells passed bounds checks at all seven reference sizes. Scrolled Home header captures were pixel-identical to the accepted fixture at all four desktop reference widths on the test host. Local evidence is in `%TEMP%/ianwang-routing-2.5/`.
+- The standard build produced 22 files and 508,495 bytes. The library-free snapshot build with linked installed dependencies produced 22 files and 508,496 bytes. GitHub Pages slash and fragment behavior still requires deployed verification.
+
+### Owner manual verification and acceptance
+
+The owner reported all 19 manual checks passed on the actual portfolio routes. The reported coverage included primary navigation and active labels, logo navigation, same-page HOME and logo activation with counter preservation, ABOUT and CONTACT navigation, Contact deep-link access and refresh, Back and Forward, and the temporary narrow wrapping navigation.
+
+During review, the owner observed HOME remained highlighted on `/foundation-check/`. That preview intentionally passes a fixed HOME active value while its fixture links change query parameters. The owner then tested from `/`, confirmed the expected route-specific active states and navigation behavior, and accepted Milestone 2.5 without requesting changes.
+
+Contact retains instant native fragment navigation. Smooth scrolling can be reconsidered during About reconstruction. The narrow wrapping layout remains temporary. Deployed GitHub Pages routing and cross-browser behavior remain to be verified.
+
 ## Named requirements
 
 | ID | Observable evidence |

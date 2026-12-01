@@ -1,0 +1,56 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import { siteDestinations, type PageNavigationId } from '../data/siteNavigation';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeItem: PageNavigationId;
+}
+
+const { title, description, activeItem } = Astro.props;
+---
+
+<BaseLayout {title} {description}>
+  <SiteHeader slot="header" class="portfolio-header" destinations={siteDestinations} {activeItem} />
+  <slot />
+</BaseLayout>
+
+<style>
+  /* Interim wrapping navigation for the page shells pending Milestone 2.6. */
+  @media (width < 1024px) {
+    :global(.portfolio-header[data-site-header]) {
+      position: relative;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.75rem 1.5rem;
+      block-size: auto;
+      padding: 1rem;
+      background-color: var(--color-surface);
+    }
+
+    :global(.portfolio-header[data-site-header] > a),
+    :global(.portfolio-header[data-site-header] nav) {
+      margin-block-start: 0;
+    }
+
+    :global(.portfolio-header[data-site-header] nav) {
+      justify-content: flex-start;
+      inline-size: auto;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      block-size: auto;
+    }
+
+    :global(.portfolio-header[data-site-header] ul) {
+      flex-wrap: wrap;
+      row-gap: 0.5rem;
+    }
+
+    :global(.portfolio-header[data-site-header] nav a) {
+      inline-size: auto;
+    }
+  }
+</style>

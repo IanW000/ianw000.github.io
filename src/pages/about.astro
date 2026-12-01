@@ -1,0 +1,37 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+---
+
+<PortfolioLayout title="About | Ian Wang" description="About Ian Wang and how to get in touch." activeItem="about">
+  <main class="inline-gutter">
+    <section class="introduction" aria-labelledby="about-heading">
+      <h1 id="about-heading">About</h1>
+    </section>
+    <section class="contact-section" aria-labelledby="contact">
+      <h2 id="contact" tabindex="-1">Contact</h2>
+      <a href="/">Return to Home</a>
+    </section>
+  </main>
+</PortfolioLayout>
+
+<style>
+  .introduction {
+    min-block-size: 100vh;
+    display: flow-root;
+  }
+
+  .contact-section {
+    min-block-size: 100vh;
+  }
+
+  #contact {
+    scroll-margin-block-start: calc(var(--header-height) + 90px);
+  }
+
+  @media (width < 1024px) {
+    #contact {
+      scroll-margin-block-start: 1rem;
+    }
+  }
+
+</style>

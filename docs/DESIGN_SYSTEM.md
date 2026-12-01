@@ -44,7 +44,7 @@ The 109 px header is sticky and reserves its normal document flow space. The pre
 
 The header remains transparent at scrollY 0 and 1 and becomes opaque navy at 2. The native script synchronizes on initialization, passive scroll and `pageshow`, and updates the state attribute only when it changes. The initial sync runs without transitions. The static no-JavaScript surface is solid navy. Reduced motion suppresses only the header and item transitions. Global offset keyboard focus remains visible above adjacent items.
 
-The preview hides its header below 1024 px with a preview-only rule. Production route bindings, Contact behavior, the mobile breakpoint and mobile menu remain separate decisions. Exact Home video compositing will be verified during Home reconstruction.
+The verification preview retains its independent 1024 px visibility rule. The five production shells use the same header through PortfolioLayout. At the four desktop reference widths it retains the accepted baseline. Below that verified desktop range the shells temporarily use one wrapping, in-flow, navy navigation list. The 1024 px boundary is interim. Final responsive navigation and the mobile breakpoint remain separate decisions. Exact Home video compositing will be verified during Home reconstruction.
 
 ## Visual references
 

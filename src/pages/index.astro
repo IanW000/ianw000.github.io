@@ -1,14 +1,35 @@
 ---
 import FoundationCounter from '../components/FoundationCounter';
 import FoundationStatus from '../components/FoundationStatus';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 ---
 
-<BaseLayout title="Portfolio foundation">
+<PortfolioLayout title="Portfolio foundation" activeItem="home">
   <main class="inline-gutter">
     <h1>Portfolio foundation</h1>
     <FoundationStatus />
     <FoundationCounter client:load />
     <p><a href="/foundation-check/">Open the foundation check</a></p>
   </main>
-</BaseLayout>
+</PortfolioLayout>
+
+<script>
+  const header = document.querySelector('.portfolio-header[data-site-header]');
+  header?.addEventListener('click', (event) => {
+    if (!(event instanceof MouseEvent) || event.defaultPrevented || event.button !== 0
+      || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (!link || link.getAttribute('href') !== '/' || link.hasAttribute('download')
+      || (link.target && link.target !== '_self') || window.location.pathname !== '/') return;
+
+    event.preventDefault();
+    if (window.scrollY !== 0) window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+</script>
+
+<style>
+  main {
+    min-block-size: 200vh;
+  }
+</style>

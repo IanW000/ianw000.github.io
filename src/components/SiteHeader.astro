@@ -1,18 +1,9 @@
 ---
-const items = [
-  { id: 'home', label: 'HOME', width: 76 },
-  { id: 'game', label: 'GAME', width: 75 },
-  { id: 'graphic', label: 'GRAPHIC', width: 99 },
-  { id: 'ui-ux', label: 'UI/UX', width: 76 },
-  { id: 'about', label: 'ABOUT', width: 86 },
-  { id: 'contact', label: 'CONTACT', width: 103 },
-] as const;
-
-type NavigationItemId = (typeof items)[number]['id'];
+import { navigationItems, type NavigationItemId, type PageNavigationId } from '../data/siteNavigation';
 
 interface Props {
   destinations: Readonly<Record<NavigationItemId, string>>;
-  activeItem?: Exclude<NavigationItemId, 'contact'>;
+  activeItem?: PageNavigationId;
   class?: string;
 }
 
@@ -26,7 +17,7 @@ const { destinations, activeItem, class: className } = Astro.props;
 
   <nav aria-label="Primary">
     <ul>
-      {items.map(({ id, label, width }) => (
+      {navigationItems.map(({ id, label, width }) => (
         <li>
           <a
             href={destinations[id]}

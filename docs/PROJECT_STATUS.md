@@ -1,6 +1,6 @@
 # Project status
 
-Milestone 2.4 — Desktop Navigation Bar is complete and owner-accepted. The development branch is `feature/website-foundation`. Milestone 2.3 was accepted and committed as `6b09b2b`.
+Milestone 2.5 — Navigation and Routing Behavior is complete and owner-accepted. The development branch is `feature/website-foundation`. Milestone 2.4 was accepted and committed as `281f4e7`.
 
 The owner accepted Milestone 1 after verifying site load, React counter increments, and foundation navigation in both development and production preview. See the [visual audit](VISUAL_AUDIT.md) for Wix measurements and the [design system](DESIGN_SYSTEM.md) for the approved shared CSS and layout.
 
@@ -19,9 +19,11 @@ The owner accepted Milestone 1 after verifying site load, React counter incremen
 - The owner accepted the desktop preview after reviewing the palette, logo, typography, local token overrides, and full-width and constrained layouts. Manual checks also confirmed visible keyboard focus on both surfaces, counter increments, and navigation between the foundation routes. Responsive acceptance for this milestone uses the seven automated viewport checks. Detailed manual mobile review remains deferred.
 - Milestone 2.4 type checking, the standard build and all 23 Chromium tests passed, including the 14 existing regressions. Geometry matched at four desktop sizes, and native reload, Back and Forward restored verified nonzero scroll positions. The desktop fixture caused no narrow-width overflow or tab stops. The default build was 18 files and 498,268 bytes. The library-free snapshot also built successfully, producing 18 files and 498,270 bytes. The approved logo was the default build's only original asset hash match.
 - The owner passed all 14 manual desktop checks and approved the header as the visual baseline at supported desktop widths. See the [acceptance criteria](ACCEPTANCE_CRITERIA.md#owner-manual-verification-and-acceptance) for the checklist and owner screenshot descriptions.
+- Milestone 2.5 type checking, standard build and all 38 Chromium tests passed, including all 23 prior tests. The standard output is 22 files and 508,495 bytes, up four files and 10,227 bytes from Milestone 2.4. The library-free snapshot built 22 files and 508,496 bytes. The logo remains the standard build's only file matching a private original hash. Both local Astro servers returned HTTP 200 for both slash forms of all four secondary paths.
+- The owner passed all 19 manual navigation checks on the production routes. The owner confirmed that HOME stays highlighted intentionally on the separate `/foundation-check/` fixture and verified route-specific highlighting on the actual portfolio routes.
 
 ## Pending work
 
 The sandbox blocks Astro’s default telemetry configuration directory. Use `$env:ASTRO_TELEMETRY_DISABLED = '1'` for sandboxed foundation verification. The complete project route inventory, gallery proof, mobile design, media inventory and live Pages checks remain pending. The temporary foundation pages and components should be retired during reconstruction.
 
-Next action is the owner's manual commit in GitHub Desktop. Milestone 2.5 has not started. Production route bindings, same-page Home behavior, Contact anchor and history, and responsive navigation including the menu and breakpoint remain pending. Exact Home video compositing remains for reconstruction. Delayed JavaScript may briefly show the static navy fallback. Commits, pushes, merges, deployment, DNS updates, and Wix cancellation remain subject to explicit approval.
+Next action is the owner's manual commit in GitHub Desktop. Milestone 2.6 has not started. Contact retains the accepted native instant-scroll fallback. Reconsider smooth scrolling during About reconstruction. The narrow wrapping list remains temporary, and final responsive navigation, cross-browser verification and deployed GitHub Pages routing remain pending. Exact Home video compositing remains for reconstruction. Delayed JavaScript may briefly show the static navy fallback. Commits, pushes, merges, deployment, DNS updates, and Wix cancellation remain subject to explicit approval.
