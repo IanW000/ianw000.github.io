@@ -87,7 +87,8 @@ test('keyboard focus is visible and preview motion respects user preferences', a
   await page.goto('/foundation-check/');
   const returnLink = page.getByRole('link', { name: 'Return to the foundation' });
   const sample = page.getByRole('link', { name: 'Back to the palette' });
-  await page.keyboard.press('Tab');
+  const headerLinks = await page.getByRole('banner').getByRole('link').count();
+  for (let index = 0; index <= headerLinks; index++) await page.keyboard.press('Tab');
   await expect(returnLink).toBeFocused();
   await expect(returnLink).toHaveCSS('outline-color', 'rgb(250, 78, 208)');
   await page.keyboard.press('Tab');

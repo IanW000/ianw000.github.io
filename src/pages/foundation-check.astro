@@ -1,5 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+
+const previewDestinations = {
+  home: '/foundation-check/',
+  game: '/foundation-check/?item=game',
+  graphic: '/foundation-check/?item=graphic',
+  'ui-ux': '/foundation-check/?item=ui-ux',
+  about: '/foundation-check/?item=about',
+  contact: '/foundation-check/?item=contact',
+};
 
 const swatches = [
   ['Surface', '--color-surface', '#010127'],
@@ -10,6 +20,7 @@ const swatches = [
 ---
 
 <BaseLayout title="Foundation route check" description="Technical preview of the portfolio design system.">
+  <SiteHeader slot="header" class="preview-header" destinations={previewDestinations} activeItem="home" />
   <main>
     <div class="inline-gutter">
       <h1>Foundation route check</h1>
@@ -41,7 +52,7 @@ const swatches = [
       <p class="body-sample italic">Montserrat bold italic — Game Development</p>
     </section>
 
-    <section class="alternate inline-gutter" aria-labelledby="override-heading">
+    <section id="scroll-sample" class="alternate inline-gutter" aria-labelledby="override-heading">
       <div class="reading-sample">
         <h2 id="override-heading">Local surface and text override</h2>
         <p>This reading sample uses the same palette with a light surface and dark text.</p>
@@ -53,7 +64,28 @@ const swatches = [
 
 <style>
   main {
+    position: relative;
+    isolation: isolate;
     padding-block: 1rem;
+  }
+
+  main::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--header-height)) 0 auto;
+    block-size: calc(var(--header-height) + 15rem);
+    z-index: -1;
+    background: linear-gradient(120deg, #183156, #40194e 65%, #141a42);
+  }
+
+  @media (width < 1024px) {
+    :global(.preview-header[data-site-header]) {
+      display: none;
+    }
+
+    main::before {
+      inset-block-start: 0;
+    }
   }
 
   section {
@@ -134,6 +166,8 @@ const swatches = [
     --focus-color: var(--color-text);
     background-color: var(--color-surface);
     color: var(--color-text);
+    min-block-size: 115vh;
+    scroll-margin-block-start: var(--header-height);
   }
 
   .reading-sample {

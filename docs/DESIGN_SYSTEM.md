@@ -36,6 +36,16 @@ Dark navy, bright pink, near-white, gray shadows, overlays, and gradients charac
 
 Centralize color, type families and scales, weights, spacing, radii, nav height, transitions, and stacking levels in CSS custom properties. Maintain named breakpoint values together, with compatible CSS media-query literals where custom properties cannot be evaluated. Preserve distinct project compositions. Mobile adaptations require owner review.
 
+## Desktop header
+
+`SiteHeader.astro` renders a header landmark, named primary navigation, native links, and CSS separators. A typed destination record supplies all six URLs. The optional active item sets one `aria-current="page"`; Contact is excluded from the page-active type. BaseLayout offers an optional header slot outside main. Only the foundation preview mounts it in Milestone 2.4.
+
+The 109 px header is sticky and reserves its normal document flow space. The preview supplies a separate decorative backdrop behind the header. The derived desktop inset `clamp(0px, (100% - 980px) / 2, var(--desktop-gutter))` gives the measured 40 px insets at 1920, 1440 and 1280 and 22 px at 1024. It models measured geometry and does not reproduce a Wix declaration or define a mobile breakpoint. A local stacking level keeps it above ordinary content. Future modal and lightbox layers must appear above it.
+
+The header remains transparent at scrollY 0 and 1 and becomes opaque navy at 2. The native script synchronizes on initialization, passive scroll and `pageshow`, and updates the state attribute only when it changes. The initial sync runs without transitions. The static no-JavaScript surface is solid navy. Reduced motion suppresses only the header and item transitions. Global offset keyboard focus remains visible above adjacent items.
+
+The preview hides its header below 1024 px with a preview-only rule. Production route bindings, Contact behavior, the mobile breakpoint and mobile menu remain separate decisions. Exact Home video compositing will be verified during Home reconstruction.
+
 ## Visual references
 
 Use original Wix pages and owner screenshots, capture computed styles and interactive states, and record any access limits. Proposed viewports are 1920 × 1080, 1440 × 900, 1280 × 720, 1024 × 768, 768 × 1024, 390 × 844, and 360 × 800. Stabilize the looping video for comparisons, and verify live playback separately. Record owner sign-off for visual fidelity.

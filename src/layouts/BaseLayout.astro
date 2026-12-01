@@ -21,6 +21,7 @@ const { title, description, lang = 'en' } = Astro.props;
     {description && <meta name="description" content={description} />}
   </head>
   <body>
+    <slot name="header" />
     <slot />
   </body>
 </html>

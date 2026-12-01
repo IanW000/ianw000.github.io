@@ -1,0 +1,147 @@
+---
+const items = [
+  { id: 'home', label: 'HOME', width: 76 },
+  { id: 'game', label: 'GAME', width: 75 },
+  { id: 'graphic', label: 'GRAPHIC', width: 99 },
+  { id: 'ui-ux', label: 'UI/UX', width: 76 },
+  { id: 'about', label: 'ABOUT', width: 86 },
+  { id: 'contact', label: 'CONTACT', width: 103 },
+] as const;
+
+type NavigationItemId = (typeof items)[number]['id'];
+
+interface Props {
+  destinations: Readonly<Record<NavigationItemId, string>>;
+  activeItem?: Exclude<NavigationItemId, 'contact'>;
+  class?: string;
+}
+
+const { destinations, activeItem, class: className } = Astro.props;
+---
+
+<header class:list={['site-header', className]} data-site-header>
+  <a class="brand" href={destinations.home} aria-label="Ian Wang — Home">
+    <img src="/images/branding/personal-logo.png" alt="" width="79" height="79" />
+  </a>
+
+  <nav aria-label="Primary">
+    <ul>
+      {items.map(({ id, label, width }) => (
+        <li>
+          <a
+            href={destinations[id]}
+            aria-current={activeItem === id ? 'page' : undefined}
+            style={`--item-width: ${width}px`}
+          >{label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  for (const header of document.querySelectorAll<HTMLElement>('[data-site-header]')) {
+    if (header.hasAttribute('data-scroll-initialized')) continue;
+
+    const syncScrollState = () => {
+      const atTop = window.scrollY < 2;
+      if (header.hasAttribute('data-at-top') !== atTop) {
+        header.toggleAttribute('data-at-top', atTop);
+      }
+    };
+
+    header.setAttribute('data-scroll-initialized', '');
+    syncScrollState();
+    window.addEventListener('scroll', syncScrollState, { passive: true });
+    window.addEventListener('pageshow', syncScrollState);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => header.setAttribute('data-scroll-ready', ''));
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    box-sizing: border-box;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    block-size: var(--header-height);
+    padding-inline: clamp(0px, (100% - 980px) / 2, var(--desktop-gutter));
+    border-block-end: var(--nav-rule-width) solid var(--color-divider);
+    background-color: var(--color-surface);
+  }
+
+  .site-header[data-at-top] {
+    background-color: transparent;
+  }
+
+  .site-header[data-scroll-ready] {
+    transition: background-color var(--header-transition);
+  }
+
+  .brand {
+    display: block;
+    flex: none;
+    inline-size: var(--logo-size);
+    block-size: var(--logo-size);
+    margin-block-start: 13px;
+    border-radius: var(--logo-radius);
+  }
+
+  .brand img {
+    display: block;
+    inline-size: 100%;
+    border-radius: inherit;
+  }
+
+  nav {
+    display: flex;
+    justify-content: flex-end;
+    inline-size: 631px;
+    block-size: var(--nav-line-height);
+    margin-block-start: 36px;
+  }
+
+  ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    box-sizing: border-box;
+    display: block;
+    inline-size: var(--item-width);
+    padding-inline: 10px;
+    border-inline-start: var(--nav-rule-width) solid var(--color-divider);
+    color: var(--color-nav-text);
+    font: 400 var(--nav-font-size) / var(--nav-line-height) var(--font-nav);
+    text-align: center;
+    text-decoration: none;
+    transition:
+      color var(--nav-color-transition),
+      background-color var(--nav-color-transition);
+  }
+
+  li a[aria-current='page'],
+  li a:hover {
+    color: var(--color-accent);
+    background-color: var(--color-surface);
+  }
+
+  li a:focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header[data-scroll-ready],
+    li a {
+      transition: none;
+    }
+  }
+</style>

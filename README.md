@@ -51,6 +51,11 @@ override. Tab through the links to inspect keyboard focus. Use the browser's
 reduced-motion emulation to compare the alternate section's link treatment.
 Both foundation routes use `BaseLayout.astro`. See the
 [design system](docs/DESIGN_SYSTEM.md) for style and layout conventions.
+
+At widths of 1024 px or more, `/foundation-check/` also shows the desktop
+header over a contrasting backdrop. Scroll and return to the top to check
+the background, hover GAME, and Tab through the logo and links to check
+focus. The menu links use technical preview destinations.
 The site uses local WOFF2 files with bundled licenses. See the
 [asset manifest](docs/ASSET_MANIFEST.md) for sources and the
 [project status](docs/PROJECT_STATUS.md) for validation and remaining work.

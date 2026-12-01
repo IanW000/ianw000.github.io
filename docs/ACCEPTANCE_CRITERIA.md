@@ -49,6 +49,32 @@ The owner accepted Milestone 2.3 after reviewing the desktop preview. The global
 
 Manual keyboard checks confirmed clearly distinguishable focus outlines on dark and light surfaces. The owner verified that the React counter increments and navigation works between both foundation routes. Technical responsive acceptance relies on the seven automated viewport checks above. Detailed manual mobile visual review remains deferred to the responsive navigation and page reconstruction milestones.
 
+## Milestone 2.4 desktop header checks
+
+### Automated validation and comparison evidence
+
+- The standard build and type checks passed. All 23 Chromium tests passed, including all 14 existing tests and geometry at 1920 × 1080, 1440 × 900, 1280 × 720 and 1024 × 768. Verified the approved logo hash, link bounds, Mitr styles, rules, active and hover states, keyboard focus and reduced motion.
+- Verified the header remains pinned through 800 px of scrolling while main retains its normal-flow offset. Backgrounds at scrollY 0, 1 and 2 and on return matched the requirements. Direct fragment loading, reload, Back and Forward were checked at nonzero scroll positions. With JavaScript disabled, keyboard links worked and the header remained navy.
+- All seven previous viewport checks passed. At 768, 390 and 360 px the preview fixture contributes no space, overflow or keyboard stops. The root retained one React island and the preview retained zero.
+- The library-free snapshot build passed. Default output contains 18 files and 498,268 bytes, with the approved logo as the sole original hash match.
+- The local evidence in `%TEMP%/ianwang-desktop-header-2.4/` includes full screenshots, paired Wix comparisons and sampled initial frame states. Wix uses moving video behind the header and a gray-backed logo derivative. The preview uses a CSS backdrop and the approved black-backed logo PNG. Exact Home video compositing remains for reconstruction. Delayed JavaScript may briefly show the static navy fallback.
+
+### Owner manual verification and acceptance
+
+The owner accepted all 14 desktop checks.
+
+| Desktop appearance | Desktop interaction |
+|---|---|
+| Logo size, position and corner radius | Transparent header at the top |
+| Header height and bottom rule | Sticky positioning during scrolling |
+| Navigation typography, size and spacing | Smooth transition to opaque navy |
+| Vertical separators | Transparency restored at the top |
+| Right alignment | GAME hover transitions to pink |
+| Pink HOME active state | Idle white text restored after hover |
+| Overall desktop proportions | Visible keyboard focus on logo and links |
+
+The owner supplied three screenshots covering the transparent top state, opaque scrolled state and a narrower desktop width of about 1024 px. The accepted geometry, typography, colors, spacing, rules and transitions are the baseline for subsequent changes at supported desktop widths. Production route bindings, same-page Home, Contact anchor and history, and responsive navigation including the hamburger and its breakpoint remain pending.
+
 ## Named requirements
 
 | ID | Observable evidence |
