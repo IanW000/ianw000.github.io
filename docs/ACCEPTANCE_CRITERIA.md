@@ -93,6 +93,22 @@ During review, the owner observed HOME remained highlighted on `/foundation-chec
 
 Contact retains instant native fragment navigation. Smooth scrolling can be reconsidered during About reconstruction. The narrow wrapping layout remains temporary. Deployed GitHub Pages routing and cross-browser behavior remain to be verified.
 
+## Milestone 2.7 final foundation verification
+
+### Automated validation and evidence
+
+- `npm.cmd run check` and `npm.cmd run build` passed. `npm.cmd run test:e2e` passed all 38 existing Chromium tests. The Home counter is the only hydrated React island.
+- Current scrolled Home header captures matched the accepted 2.5 captures pixel-for-pixel at 1920 × 1080, 1440 × 900, 1280 × 720 and 1024 × 768. All five portfolio routes showed the correct current item, a transparent header at the top over the shared navy surface, and no horizontal overflow. Local fonts and logo loaded without request errors. The technical preview retains its fixed HOME fixture state. Local evidence is in `%TEMP%/ianwang-foundation-2.7/`.
+- The existing narrow checks passed at 768 × 1024, 390 × 844 and 360 × 800, including keyboard traversal of the wrapping primary navigation. Routing regressions passed for direct access, refresh, logo and HOME activation, preserved counter state, native Contact focus and history, modified clicks and restoration of nonzero scroll.
+- The standard build and the source snapshot without the private library each produced 22 files and 508,495 bytes. The snapshot reused the installed dependencies. The standard output matched the prior file count and byte total, and its sole match to a private original hash was the approved logo.
+- No blocking defects were found in the tested environment. Dedicated mobile work, Contact animation, cross-browser and physical-device checks, deployed GitHub Pages and domain checks, and portfolio reconstruction remain outside this acceptance.
+
+### Owner manual verification and accepted baseline
+
+The owner passed all 17 manual checks. Reported coverage includes desktop header appearance at all four reference viewports, scroll-dependent transparency, primary links and route-specific active states, same-page HOME and logo activation with counter preservation, Contact fragment navigation and heading visibility, refresh and browser history, and narrow navigation and keyboard accessibility.
+
+Milestone 2.7 and the desktop-first Foundation phase are complete and accepted. The baseline is 1920 × 1080, 1440 × 900, 1280 × 720 and 1024 × 768, with 38 passing Chromium regressions, 22 production output files totaling 508,495 bytes, a successful build without the private library, and no known blocking defects. Milestones 2.6 and 7 remain Deferred / Optional. Milestone 3 — Gallery Proof of Concept is next and has not started.
+
 ## Desktop-first initial release
 
 - Milestone 2.7 verifies the accepted desktop foundation, navigation, routing, keyboard accessibility and reduced motion at 1920, 1440, 1280 and 1024 px. Retain the existing seven-viewport regressions, including narrow checks for wrapping navigation and overflow.

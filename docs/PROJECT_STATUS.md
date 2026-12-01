@@ -1,6 +1,6 @@
 # Project status
 
-Milestone 2.5 — Navigation and Routing Behavior is complete and owner-accepted. The development branch is `feature/website-foundation`. Milestone 2.4 was accepted and committed as `281f4e7`.
+Milestone 2.7 — Final Foundation Verification is complete and owner-accepted. The desktop-first Foundation phase is complete. The development branch is `feature/website-foundation`, with the desktop-first scope committed as `7131d8b`. Milestones 2.1 through 2.5 remain complete and accepted.
 
 The owner accepted Milestone 1 after verifying site load, React counter increments, and foundation navigation in both development and production preview. See the [visual audit](VISUAL_AUDIT.md) for Wix measurements and the [design system](DESIGN_SYSTEM.md) for the approved shared CSS and layout.
 
@@ -21,11 +21,13 @@ The owner accepted Milestone 1 after verifying site load, React counter incremen
 - The owner passed all 14 manual desktop checks and approved the header as the visual baseline at supported desktop widths. See the [acceptance criteria](ACCEPTANCE_CRITERIA.md#owner-manual-verification-and-acceptance) for the checklist and owner screenshot descriptions.
 - Milestone 2.5 type checking, standard build and all 38 Chromium tests passed, including all 23 prior tests. The standard output is 22 files and 508,495 bytes, up four files and 10,227 bytes from Milestone 2.4. The library-free snapshot built 22 files and 508,496 bytes. The logo remains the standard build's only file matching a private original hash. Both local Astro servers returned HTTP 200 for both slash forms of all four secondary paths.
 - The owner passed all 19 manual navigation checks on the production routes. The owner confirmed that HOME stays highlighted intentionally on the separate `/foundation-check/` fixture and verified route-specific highlighting on the actual portfolio routes.
+- Milestone 2.7 type checking, standard build and all 38 existing Chromium tests passed. Desktop scroll-state captures matched the accepted scrolled Home header pixel-for-pixel at all four desktop reference widths. Narrow navigation and routing regressions passed. Standard and library-free snapshot builds each produced 22 files and 508,495 bytes, matching the Milestone 2.5 standard baseline. No implementation or test changes were needed.
+- The owner passed all 17 manual checks, covering the desktop header and its scroll states, navigation and active labels, Home state preservation, Contact, browser history and narrow keyboard access. No known blocking defects remain in the accepted foundation.
 
 ## Pending work
 
 The sandbox blocks Astro’s default telemetry configuration directory. Use `$env:ASTRO_TELEMETRY_DISABLED = '1'` for sandboxed foundation verification. The complete project route inventory, gallery proof, mobile design, media inventory and live Pages checks remain pending. The temporary foundation pages and components should be retired during reconstruction.
 
-Milestone 2.5 is committed as `5fe684c`. The owner approved a desktop-first initial release. Milestones 2.6 and 7 are Deferred / Optional and do not block verification, reconstruction or deployment. Milestone 2.7 — Visual & Automated Verification is next and has not started. It will verify the accepted desktop design system, navigation, routing, accessibility and foundation while preserving existing narrow regressions.
+Milestone 2.5 is committed as `5fe684c`. The owner approved a desktop-first initial release. Milestones 2.6 and 7 are Deferred / Optional and do not block reconstruction or deployment. Next action is the owner's manual commit in GitHub Desktop. Milestone 3 — Gallery Proof of Concept is the next active milestone and has not started.
 
-Contact retains the accepted native instant-scroll fallback. Reconsider smooth scrolling during About reconstruction. The narrow wrapping list remains in place. Cross-browser verification and deployed GitHub Pages routing remain pending. Exact Home video compositing remains for reconstruction. Delayed JavaScript may briefly show the static navy fallback. Commits, pushes, merges, deployment, DNS updates, and Wix cancellation remain subject to explicit approval.
+Contact retains the accepted native instant-scroll fallback. Reconsider smooth scrolling during About reconstruction. The narrow wrapping list remains in place. Cross-browser and physical-device verification, deployed GitHub Pages routing and production domain checks remain pending. Portfolio content is still represented by temporary shells, and exact Home video compositing remains for reconstruction. Delayed JavaScript may briefly show the static navy fallback. Commits, pushes, merges, deployment, DNS updates, and Wix cancellation remain subject to explicit approval.
