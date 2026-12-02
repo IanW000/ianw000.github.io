@@ -3,8 +3,21 @@ import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import PortfolioFooter from '../components/PortfolioFooter.astro';
 import Gallery from '../components/gallery/Gallery.astro';
 import { measuredGalleryLayout } from '../components/gallery/measuredGalleryLayout';
-import { mobileApp, mobileAppGeometry, gameUI, gameUIGeometry } from '../data/mainGalleryArtwork';
+import { mixedGalleryBand, row, stack } from '../components/gallery/mixedGalleryLayout';
+import { mobileApp, gameUI, gameUIGeometry } from '../data/mainGalleryArtwork';
 import '../styles/mainCollections.css';
+
+const gameLayout = measuredGalleryLayout(gameUIGeometry.slice(0, 3), 80);
+const wide = mixedGalleryBand('wide', stack(
+  row(stack(row(0, 1), 2), stack(3, 4)),
+  row(stack(5, 6), stack(7, row(8, 9))),
+  row(stack(10, row(11, 12)), stack(row(13, 14), 15)),
+), gameUIGeometry[3].boxes.map(([, , width, height]) => [width, height]), 80);
+gameLayout.heights['--wide-height'] = wide.height;
+for (const [index, item] of gameLayout.items.entries()) {
+  Object.assign(item.lengths, wide.items[index].lengths);
+  item.sizes = `${wide.items[index].sizes}, ${item.sizes}`;
+}
 ---
 
 <PortfolioLayout title="UI/UX Design | Ian Wang" description="Ian Wang’s interface and experience design portfolio." activeItem="ui-ux">
@@ -14,7 +27,7 @@ import '../styles/mainCollections.css';
       <h2 id="mobile-ui" class="collection-heading primary-heading">MOBILE APP UI</h2>
       <div class="ui-body mobile-body">
         <Gallery label="Mobile App UI" sources={mobileApp} defaultContainerWidth={1360}
-          measuredLayout={measuredGalleryLayout(mobileAppGeometry, 80)} radius={20} captions />
+          radius={20} captionedColumns />
       </div>
     </section>
     <section class="game-ui" aria-labelledby="game-ui">
@@ -25,7 +38,7 @@ import '../styles/mainCollections.css';
       </p>
       <div class="ui-body">
         <Gallery label="Game UI" sources={gameUI} defaultContainerWidth={1360}
-          measuredLayout={measuredGalleryLayout(gameUIGeometry, 80)} radius={20} />
+          measuredLayout={gameLayout} radius={20} />
       </div>
     </section>
   </main>
@@ -34,10 +47,8 @@ import '../styles/mainCollections.css';
 
 <style>
   .ui-body { margin-inline: clamp(18px, 4vw, 40px); }
-  .mobile-body { margin-block: 53px 28px; }
-  .mobile-ui { display: flow-root; }
-  .notes { margin-block: 48px 55px; font-size: clamp(15px, 2vw, 19px); line-height: 1.7; }
+  .mobile-body { margin-block: var(--space-heading-content) 0; }
+  .mobile-ui { --showcase-gutter: 40px; padding-bottom: 48px; }
+  .notes { margin-block: var(--space-heading-content) 55px; font-size: clamp(15px, 2vw, 19px); line-height: 1.7; }
   .notes a { color: var(--color-accent); }
-  .game-ui { padding-bottom: 52px; }
-  @media (width >= 1024px) { .mobile-ui { min-height: 844.8px; } }
 </style>

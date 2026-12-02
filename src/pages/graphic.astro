@@ -2,6 +2,7 @@
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import PortfolioFooter from '../components/PortfolioFooter.astro';
 import Gallery from '../components/gallery/Gallery.astro';
+import VideoGallery from '../components/projects/VideoGallery.astro';
 import { measuredGalleryLayout } from '../components/gallery/measuredGalleryLayout';
 import { animation, commercial, commercialGeometry, graphicSide, graphicSideGeometry, webDesign } from '../data/mainGalleryArtwork';
 import { Image } from 'astro:assets';
@@ -31,7 +32,7 @@ const bannerWidths = (max: number) => [...new Set([480, 960, 1440, 1820].map((wi
     <section class="next-collection" aria-labelledby="animation">
       <h2 id="animation" class="collection-heading">3D ANIMATION &amp; PROCEDURAL ART</h2>
       <div class="collection-body">
-        <Gallery label="3D Animation and Procedural Art" sources={animation} defaultContainerWidth={1340} radius={20} carousel />
+        <VideoGallery label="3D Animation and Procedural Art" items={animation} />
       </div>
     </section>
     <section class="next-collection web-design" aria-labelledby="web-design">
@@ -54,7 +55,7 @@ const bannerWidths = (max: number) => [...new Set([480, 960, 1440, 1820].map((wi
   @media (width >= 1024px) {
     .side-projects { margin-inline: 50px; }
   }
-  .banners { display: grid; gap: 31px; padding-bottom: 104px; }
+  .banners { display: grid; gap: 31px; }
   .banner {
     display: grid;
     place-items: center;

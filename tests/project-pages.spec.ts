@@ -30,7 +30,15 @@ test('Other renders its corrected repository, canonical alias, and exclusive off
   await page.goto('/other/');
   const name = 'https://github.com/IanW000/UbisoftNEXT2023';
   await expect(page.getByRole('link', { name })).toHaveAttribute('href', name);
-  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(4);
+  expect(await page.getByRole('heading', { level: 2 }).allTextContents()).toEqual([
+    'C++ Bomberman-like Game', 'UE4 Local Multiplayer Pong-like Game',
+    'Unity VR Injecton Simulator', 'Unity 2D Open-ended Puzzle Game',
+  ]);
+  expect(await page.locator('main a[href^="https://github.com/"]').evaluateAll((links) =>
+    links.map((link) => link.getAttribute('href')))).toEqual([
+      name, 'https://github.com/IanW000/UE4MultiplayerGamePong-',
+      'https://github.com/IanW000/UnityVRInjectionSimulator', 'https://github.com/IanW000/UnityOpenEndedKidGame',
+    ]);
   const demos = page.locator('.project-video-gallery');
   await demos.first().scrollIntoViewIfNeeded();
   await demos.first().getByRole('button', { name: /^Play/ }).click();

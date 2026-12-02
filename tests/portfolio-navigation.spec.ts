@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { expectContactPosition } from './contact-position';
 
 const routes = [
   ['/', 'Ian Wang', 'HOME'],
@@ -18,15 +19,9 @@ const link = (page: Page, name: string) => nav(page).getByRole('link', { name, e
 const logo = (page: Page) => header(page).getByRole('link', { name: 'Ian Wang — Home' });
 const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
 
-async function contactGap(page: Page) {
-  const contact = await page.getByRole('heading', { name: 'GET IN TOUCH WITH ME!' }).boundingBox();
-  const bar = await header(page).boundingBox();
-  return contact && bar ? Math.round(contact.y - bar.y - bar.height) : null;
-}
-
 async function expectContact(page: Page) {
   await expect(page).toHaveURL(/\/about\/#contact$/);
-  await expect.poll(() => contactGap(page)).toBe(90);
+  await expectContactPosition(page);
   await expect(page.getByRole('heading', { name: 'GET IN TOUCH WITH ME!' })).toBeInViewport();
   await expect(link(page, 'ABOUT')).toHaveAttribute('aria-current', 'page');
   await expect(link(page, 'CONTACT')).not.toHaveAttribute('aria-current');
@@ -168,6 +163,7 @@ test('cross-document history and refresh restore actual nonzero Home and About s
   await link(page, 'ABOUT').click();
   await expect(page).toHaveURL('/about/');
   await expect.poll(() => scrollY(page)).toBe(0);
+  await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => scrollTo(0, 440));
   await expect.poll(() => scrollY(page)).toBe(440);
   await page.goBack();
@@ -240,7 +236,7 @@ for (const [width, height] of viewports) {
       const contact = page.getByRole('heading', { name: 'GET IN TOUCH WITH ME!' });
       await expect(contact).toBeFocused();
       await expect(contact).toBeInViewport();
-      await expect.poll(async () => Math.round((await contact.boundingBox())?.y ?? -1)).toBe(16);
+      await expectContactPosition(page);
     } else {
       await page.evaluate(() => window.scrollTo(0, 500));
       await expect.poll(() => scrollY(page)).toBe(500);

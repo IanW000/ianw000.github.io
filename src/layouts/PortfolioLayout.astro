@@ -2,6 +2,7 @@
 import SiteHeader from '../components/SiteHeader.astro';
 import { siteDestinations, type PageNavigationId } from '../data/siteNavigation';
 import BaseLayout from './BaseLayout.astro';
+import NavigationScroll from '../components/NavigationScroll.astro';
 
 interface Props {
   title: string;
@@ -15,6 +16,7 @@ const { title, description, activeItem } = Astro.props;
 <BaseLayout {title} {description}>
   <SiteHeader slot="header" class="portfolio-header" destinations={siteDestinations} {activeItem} />
   <slot />
+  <NavigationScroll />
 </BaseLayout>
 
 <style>

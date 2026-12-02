@@ -6,8 +6,11 @@ test('Game retains ten linked projects in audited grouping and order', async ({ 
   const titles = ['Tigercat Simulator', 'Scotty', 'Neon Flash', 'DreadArmilla', 'Neon Break', 'Dummy Insomnia',
     'Toy Mania', 'Traffic Jam', 'Yell Out for Survival', 'Other'];
   expect(await game.getByRole('heading', { level: 3 }).allTextContents()).toEqual(titles);
-  await expect(game.getByRole('link', { name: 'Tigercat Simulator' })).toHaveAttribute('href', 'https://www.ianwang.info/tigercat-simulator');
-  await expect(game.getByRole('link', { name: 'Other' })).toHaveAttribute('href', 'https://www.ianwang.info/copy-of-scotty');
+  const destinations = ['/tigercat-simulator/', '/scotty/', '/neon-flash/', '/dreadarmilla/', '/neon-break/',
+    '/dummy-insomnia/', '/toy-mania/', '/traffic-jam/', '/yell-out-for-survival/', '/other/'];
+  expect(await game.getByRole('link').evaluateAll((links) =>
+    links.map((link) => [link.getAttribute('href'), link.getAttribute('target')]))).toEqual(
+      destinations.map((href) => [href, null]));
   await expect(game.getByRole('heading', { name: 'PROFESSIONAL PROJECTS' })).toBeVisible();
   await expect(game.getByRole('heading', { name: 'SIDE PROJECTS' })).toBeVisible();
 });
@@ -18,12 +21,19 @@ test('Graphic collections remain distinct and carousel can select its last slide
   await expect(page.getByRole('region', { name: 'Commercial Artworks', exact: true }).locator('[data-gallery-item]')).toHaveCount(19);
   await expect(page.getByRole('region', { name: 'Graphic Side Projects' }).locator('[data-gallery-item]')).toHaveCount(29);
   const animation = page.getByRole('region', { name: '3D Animation and Procedural Art' });
-  await expect(animation.locator('[data-gallery-item]')).toHaveCount(4);
   await animation.scrollIntoViewIfNeeded();
   await expect(animation.locator('xpath=..')).not.toHaveAttribute('ssr');
-  await animation.getByRole('button', { name: /Show .*Surviving/ }).click();
-  await expect(animation.getByRole('button', { name: 'Next', exact: true })).toBeDisabled();
-  await expect(animation.getByRole('button', { name: 'Previous', exact: true })).toBeEnabled();
+  const thumbnails = animation.locator('button[aria-pressed]');
+  await expect(thumbnails).toHaveCount(4);
+  for (const title of [/Day'DREAm/, /Maxverse/, /Megalovania/, /Surviving/]) {
+    const thumbnail = animation.getByRole('button', { name: title }).and(thumbnails);
+    await thumbnail.click();
+    await expect(thumbnail).toHaveAttribute('aria-pressed', 'true');
+  }
+  await expect(animation.getByRole('button', { name: 'Next video' })).toBeDisabled();
+  await animation.getByRole('button', { name: 'Previous video' }).click();
+  await expect(thumbnails.nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await expect(animation.locator('.project-video-stage')).toHaveCSS('overflow-x', 'visible');
   await expect(page.getByRole('link', { name: 'View Caridrop' })).toHaveAttribute('target', '_blank');
 });
 
@@ -55,7 +65,7 @@ test('Graphic lightbox continues from the original photographs through the resto
   await expect(first).toBeFocused();
 });
 
-for (const width of [1024, 1280]) {
+for (const width of [1024, 1280, 1440, 1920, 2560, 3440]) {
   test(`mobile UI presentations fit at ${width}px without autoplay requests`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     const playback: string[] = [];
@@ -68,11 +78,27 @@ for (const width of [1024, 1280]) {
     const game = page.getByRole('region', { name: 'Game UI' });
     await expect(mobile.locator('[data-gallery-item]')).toHaveCount(2);
     await expect(game.locator('[data-gallery-item]')).toHaveCount(16);
-    for (const tile of await mobile.locator('[data-gallery-item]').all()) {
+    const mobileTiles = await mobile.locator('[data-gallery-item]').all();
+    for (const tile of mobileTiles) {
       const rect = (await tile.boundingBox())!;
       expect(rect.x).toBeGreaterThanOrEqual(0);
       expect(rect.x + rect.width).toBeLessThanOrEqual(width);
     }
+    const [left, right] = await Promise.all(mobileTiles.map((tile) => tile.boundingBox()));
+    expect(left!.width).toBeCloseTo(right!.width);
+    expect(left!.x).toBeCloseTo(40);
+    expect(width - right!.x - right!.width).toBeCloseTo(40);
+    expect(left!.width + right!.width + 40).toBeCloseTo(width - 80);
+    expect(right!.x - left!.x - left!.width).toBeCloseTo(40);
+    const nextHeading = (await page.locator('#game-ui').boundingBox())!;
+    expect(nextHeading.y - left!.y - left!.height).toBeCloseTo(48);
+    const galleryEdges = await game.locator('[data-gallery-item]').evaluateAll((tiles) => {
+      const boxes = tiles.map((tile) => tile.getBoundingClientRect());
+      return [Math.min(...boxes.map((box) => box.left)), innerWidth - Math.max(...boxes.map((box) => box.right))];
+    });
+    // Chromium quantizes the fractional mixed-layout boxes to 1/64 CSS px.
+    expect(galleryEdges[0]).toBeCloseTo(40, 1);
+    expect(galleryEdges[1]).toBeCloseTo(40, 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     expect(playback).toEqual([]);
   });
@@ -80,6 +106,9 @@ for (const width of [1024, 1280]) {
 
 test('About preserves public section labels and uses a native contact target', async ({ page }) => {
   await page.goto('/about/#contact');
+  const linkedin = page.getByRole('link', { name: 'LinkedIn', exact: true });
+  await expect(linkedin).toHaveAttribute('href', 'https://www.linkedin.com/in/ianwang8585/');
+  await expect(linkedin).toHaveAttribute('target', '_blank');
   await expect(page.locator('#contact')).toBeFocused();
   await expect(page.getByRole('link', { name: 'ABOUT', exact: true })).toHaveAttribute('aria-current', 'page');
   for (const label of ['ABOUT ME', 'EDUCATION', 'WORK', 'SKILLS', 'GET IN TOUCH WITH ME!']) {
@@ -163,15 +192,15 @@ test('the approved Maxverse embed preserves its start cue and waits for Play', a
   const carousel = page.getByRole('region', { name: '3D Animation and Procedural Art' });
   await carousel.scrollIntoViewIfNeeded();
   await expect(carousel.locator('xpath=..')).not.toHaveAttribute('ssr');
-  await carousel.getByRole('button', { name: /Show .*Maxverse/ }).click();
-  await carousel.getByRole('link', { name: /View .*Maxverse/ }).click();
-  const viewer = page.getByRole('dialog');
+  await carousel.getByRole('button', { name: /Maxverse/ }).and(carousel.locator('button[aria-pressed]')).click();
   expect(embeds).toEqual([]);
-  const play = viewer.getByRole('button', { name: /Play .*Maxverse/ });
+  const play = carousel.getByRole('button', { name: /Play .*Maxverse/ });
   await expect(play).toHaveText('');
   await play.click();
-  await expect(viewer.locator('iframe')).toHaveAttribute('src', /VEuda9mUihQ.*start=48/);
+  await expect(carousel.locator('iframe')).toHaveAttribute('src', /VEuda9mUihQ.*start=48/);
+  await expect(carousel.locator('iframe')).toHaveAttribute('allowfullscreen', '');
+  await expect(play).toHaveCount(0);
   await expect.poll(() => embeds.length).toBe(1);
-  await viewer.getByRole('button', { name: 'Close' }).click();
+  await carousel.getByRole('button', { name: 'Next video' }).click();
   await expect(page.locator('iframe')).toHaveCount(0);
 });

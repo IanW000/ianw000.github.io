@@ -32,11 +32,11 @@ import { professionalGames, sideGames } from '../data/gameListing';
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 106px 40px;
-    padding: 70px clamp(18px, 4vw, 40px) 17px;
+    padding: var(--space-heading-content) clamp(18px, 4vw, 40px) 0;
   }
-  section:last-child .game-grid { padding-bottom: 106px; }
+  section + section { margin-block-start: var(--space-section); }
   @media (width >= 1024px) { h2 { padding-inline-end: 4px; } }
   @media (width < 760px) {
-    .game-grid { grid-template-columns: 1fr; gap: 44px; padding-block: 36px; }
+    .game-grid { grid-template-columns: 1fr; gap: 44px; }
   }
 </style>

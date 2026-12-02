@@ -333,3 +333,89 @@ focus restoration. Strict checks passed and the production build emitted 867
 files totaling 342,273,337 bytes. The final private-library-independent build
 emitted 867 files totaling 342,273,335 bytes. Before-and-after evidence is in the ignored
 `asset-library/milestone-6-review/PLAYBACK-REFINEMENT.md`.
+
+### Milestones 6.5 and 6.6 project routing
+
+Other retains its four audited mini-projects in order, all four repository
+links, and all four offset-free video IDs. The existing static
+`/copy-of-scotty/` page resolves to `/other/` with JavaScript disabled and
+retains canonical metadata, a native fallback anchor, and HTML refresh.
+
+The production HTML audit verified 18 canonical Home anchors, ten Game
+anchors, ten detail pages, and all twenty reciprocal detail navigation
+links. Chromium verified GAME as active, same-tab navigation, modified-click
+navigation, reload, Back and Forward, and the Other alias. Home and Game
+geometry and crop values matched the committed preview at 1920 × 1080,
+1440 × 900, 1280 × 720, 1024 × 768, and 390 × 844 after images decoded.
+
+Strict Astro and TypeScript checks, both focused routing tests, and all 112
+Chromium regression tests passed. The standard build emitted 867
+files totaling 342,272,684 bytes. The build without the private asset library
+emitted 867 files totaling 342,272,675 bytes. This build was the routing checkpoint.
+
+### Final integration refinements for Milestones 6.5 and 6.6
+
+The owner accepted project routing. The shared footer now supplies the updated
+LinkedIn profile, Graphic reuses the Neon Flash inline video gallery, and the
+UI/UX showcases are centered. The Mobile App UI has equal columns, a 40px
+gutter, and a 48px gap to GAME UI across all five desktop checks. The Game UI
+mixed composition and lightbox remain intact. No overflow was found at the
+checked desktop or 390px widths. All 115 Chromium tests and strict checks
+passed. Production emitted 859 files totaling 341,863,437 bytes. The owner subsequently accepted these refinements.
+
+### Owner corrections to final integration
+
+The old development process returned a Graphic SSR import error. The same
+stylesheet loaded in a fresh process before any source changes. Direct entry,
+cache-disabled reload and Home navigation passed on the restarted
+`http://localhost:4321` preview. Maxverse played live at 48 seconds.
+
+Both UI/UX galleries now fill the available width with 40px desktop insets.
+Checks at 1024, 1280, 1440, 1920, 2560 and 3440px measured equal app columns,
+a 40px app gutter, and a 48px gap to GAME UI without overflow. The 390px
+layout retains stacked app cards. Neon Flash preview geometry matched the
+baseline. Strict checks, 29 focused tests, and all 116 Chromium tests passed.
+The final build emitted 863 files totaling 342,341,436 bytes. The owner subsequently accepted these corrections.
+
+### Site-wide spacing refinement
+
+The six desktop viewports and the 390px safeguard passed rendered spacing
+checks on the five main pages and all ten project routes. Desktop footer
+gaps are 80px, including the UI/UX gallery, which previously had a 52px gap.
+The final project section to navigation gap is also 80px. UI/UX retains its
+48px section transition. A separate probe verified native Contact offsets at
+all six desktop widths and 768, 390, and 360px with JavaScript disabled.
+
+Strict checks, 22 focused tests, and all 123 Chromium regression tests passed.
+Production emitted 863 files totaling 342,348,963 bytes. Before-and-after
+evidence is in the ignored integration refinement report. The owner subsequently accepted the spacing.
+
+### Final smooth navigation
+
+The owner accepted site-wide spacing and earlier integration changes. Shared
+800ms ease-in-out cubic scrolling is now in place for Home, the logo, Contact,
+and Back to Top where applicable. The 48-test focused run and full 134-test
+Chromium suite passed. Strict Astro and TypeScript checks passed. Production
+emitted 863 files totaling 342,407,313 bytes. The browser probe started at
+scroll Y=0 for intentional cross-page Contact and settled with the heading
+at viewport Y=199 on desktop and Y=16 at 390px. The owner subsequently accepted smooth navigation.
+
+### Contact natural scroll boundary
+
+The owner accepted smooth navigation and identified extra space after the
+About footer on tall viewports. The Contact-only spacer was removed. Across
+four desktop reference sizes, an ultrawide size and two portrait sizes,
+manual scrolling and Contact used the same document height and visible
+footer geometry. The 90px desktop offset is preferred and the natural
+page end takes precedence. Resizing and no-script fragments were verified.
+Strict checks, 47 relevant Chromium tests, and the 863-file production
+build at 342,402,793 bytes passed. The owner accepted this final correction. Milestones 6.5 and 6.6 are complete.
+
+### Milestones 6.5 and 6.6 final acceptance
+
+The owner accepted the combined routing implementation and all refinements.
+The final post-correction production preview passed all 135 Chromium tests.
+Strict Astro and TypeScript checks passed. Production emitted 863 files
+totaling 342,402,793 bytes. A separate final build without the private asset
+library emitted 863 files totaling 342,402,786 bytes. Milestone 6.7 awaits
+separate authorization.

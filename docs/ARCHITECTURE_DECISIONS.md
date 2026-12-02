@@ -92,3 +92,25 @@ The six screenshot collections reuse the measured gallery renderer with
 four observed viewport compositions. Captured tile proportions are adapted to
 the shared project inset. Eleven opaque animated artworks use control-free muted
 MP4 loops with static reduced-motion posters.
+
+### Milestones 6.5 and 6.6 implementation
+
+Other was verified against the accepted representative implementation,
+including all four ordered mini-projects, the corrected Ubisoft repository
+and the existing static compatibility alias. Project entry points now use
+the typed registry's canonical path helper at build time. Home and Game
+continue to own their presentation and ordering. Detail pages derive both
+neighbors from the unchanged circular sequence. Plain anchors provide same-tab
+navigation and preserve the browser's modified-click and history behavior.
+
+### Intentional Contact arrivals
+
+A plain cross-page Contact click carries intent in a temporary About query
+without a fragment. About initially renders at the top. After window load and
+font readiness, it replaces that history entry with `/about/#contact` and scrolls
+to the heading using the computed scroll margin. This keeps the initial native
+fragment jump out of the animated path. Direct fragments, reloads, modified
+clicks, reduced-motion cross-page clicks, and history traversal retain their
+native or immediate paths. Same-page Contact adds one history entry and reuses
+it on repeat clicks. The shared handler clamps the destination to the natural
+document height. Native fragments use the browser's equivalent clamp.

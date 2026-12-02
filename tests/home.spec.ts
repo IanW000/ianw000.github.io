@@ -34,7 +34,7 @@ for (const [width, height] of [
       else expect(title.y + title.height).toBeLessThan(mediaEnd);
       expect(actions.y).toBeGreaterThan(mediaEnd);
       for (const link of await tile.getByRole('link').all()) {
-        await expect(link).toHaveAttribute('href', /^https:\/\/www\.ianwang\.info\//);
+        await expect(link).toHaveAttribute('href', /^\/(dreadarmilla|tigercat-simulator)\/$/);
         const box = (await link.boundingBox())!;
         expect(box.x).toBeGreaterThanOrEqual(0);
         expect(box.x + box.width).toBeLessThanOrEqual(width);
@@ -144,13 +144,15 @@ test('résumé is an inline PDF and opens in a separate tab', async ({ page, req
   await popup.close();
 });
 
-test('tiles, project details and index links preserve their audited destinations', async ({ page }) => {
+test('all Home project entry points use canonical local destinations', async ({ page }) => {
   await page.goto('/');
   const slugs = ['dreadarmilla', 'tigercat-simulator', 'neon-flash', 'traffic-jam', 'neon-break', 'dummy-insomnia'];
   for (const slug of slugs) {
-    const href = `https://www.ianwang.info/${slug}`;
-    await expect(page.locator(`main a[href="${href}"]`)).toHaveCount(3);
+    const links = page.locator(`main a[href="/${slug}/"]`);
+    await expect(links).toHaveCount(3);
+    await expect(links.locator('xpath=self::*[@target]')).toHaveCount(0);
   }
+  await expect(page.locator('main a[href*="ianwang.info"]')).toHaveCount(0);
   await expect(page.locator('[data-project-fade]')).toHaveCount(4);
   await expect(page.locator('a:has([data-project-fade])')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'VIEW ALL GAMES' })).toHaveAttribute('href', '/game/');
@@ -248,7 +250,7 @@ test('footer destinations and Back to Top preserve the document', async ({ page 
   await expect(footer.getByRole('link', { name: 'ABOUT & CONTACT' })).toHaveAttribute('href', '/about/');
   const icons = footer.getByRole('list', { name: 'Social links' }).getByRole('link');
   expect(await icons.evaluateAll((links) => links.map((link) => link.getAttribute('href')))).toEqual([
-    'https://www.linkedin.com/in/ian-wang-316b3b14a/',
+    'https://www.linkedin.com/in/ianwang8585/',
     'https://github.com/IanW000',
     'https://ian8585.itch.io/',
     'https://www.youtube.com/channel/UCC4-pcFQkhfX-oUhNLsEc9A',

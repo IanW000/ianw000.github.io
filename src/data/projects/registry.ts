@@ -13,11 +13,6 @@
 
 export type ProjectId = typeof projects[number][0];
 
-const localDetails = new Set<ProjectId>([
-  'other', 'tigercat-simulator', 'scotty', 'neon-flash', 'dreadarmilla', 'neon-break',
-  'dummy-insomnia', 'toy-mania', 'traffic-jam', 'yell-out-for-survival',
-]);
-
 export function projectNeighbors(id: ProjectId) {
   const index = projects.findIndex(([key]) => key === id);
   return {
@@ -26,8 +21,8 @@ export function projectNeighbors(id: ProjectId) {
   };
 }
 
-export function previewProjectDestination(id: ProjectId): string {
-  return localDetails.has(id) ? `/${id}/` : `https://www.ianwang.info/${id}`;
+export function projectPath(id: ProjectId): `/${ProjectId}/` {
+  return `/${id}/`;
 }
 
 export const scottyOfficial = 'https://www.scotty.game/';

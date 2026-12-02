@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import poster from '../assets/home/hero-poster.jpg';
 import transition from '../assets/home/hero-transition.png';
 import { featuredProjects } from '../data/homeProjects';
+import { projectPath } from '../data/projects/registry';
 import { introduction } from '../data/homeIntroduction';
 
 ---
@@ -24,7 +25,9 @@ import { introduction } from '../data/homeIntroduction';
     </div>
   </div>
   <div class="featured">
-    {featuredProjects.map(({ title, year, category, href, image, alt, thumbnailCrop }) => (
+    {featuredProjects.map(({ id, title, year, category, image, alt, thumbnailCrop }) => {
+      const href = projectPath(id);
+      return (
       <article class="featured-tile">
         <a class="thumbnail" href={href} aria-label={`View ${title} thumbnail`}
           style={thumbnailCrop && { borderRadius: `${thumbnailCrop.radius}px`, overflow: 'hidden' }}>
@@ -41,7 +44,8 @@ import { introduction } from '../data/homeIntroduction';
           </div>
         </div>
       </article>
-    ))}
+      );
+    })}
   </div>
 </section>
 

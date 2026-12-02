@@ -1,5 +1,25 @@
 # Project status
 
+Milestones 6.5 and 6.6 are complete and owner-accepted. Work started from
+clean commit `c3dc3d7` on `feature/website-foundation`. The owner accepted
+Other's four mini-projects, repositories, videos, and static
+`/copy-of-scotty/` compatibility route. Home's 18 project links, Game's
+ten cards, and all twenty circular detail links resolve through the
+typed registry to canonical local routes.
+
+Acceptance also covers the updated LinkedIn footer link, Graphic's shared
+video gallery, fluid UI/UX galleries, and shared section and footer spacing.
+Home, logo, Contact, and Back to Top use shared smooth navigation. Cross-page
+Contact lands on the canonical fragment and focuses its heading without the
+decorative outline. Contact stops at the natural page end when the preferred
+offset is out of reach. Milestone 6.7 remains pending authorization.
+
+Final strict Astro and TypeScript checks and all 135 Chromium tests passed.
+Production emitted 863 files totaling 342,402,793 bytes. The final build
+without the private asset library emitted 863 files totaling 342,402,786 bytes.
+
+See `asset-library/milestone-6-review/INTEGRATION-REFINEMENT.md` for evidence.
+
 Milestone 6.4 is complete and owner-accepted. The owner accepted all six side
 projects, the site-wide playback refinement, and the complete ten-project
 circular navigation sequence. All ten detail pages have passed manual review.
@@ -16,8 +36,7 @@ asset library emitted 867 files totaling 342,273,335 bytes.
 The 24 desktop comparisons, asset evidence and next-step checklist are in
 `asset-library/milestone-6-review/SIDE-PROJECTS-REPORT.md`. Playback
 comparisons are in `asset-library/milestone-6-review/PLAYBACK-REFINEMENT.md`.
-Milestones 6.5, 6.6, and 6.7 remain outside this closure. Home and Game retain
-their temporary Wix destinations until routing integration.
+Home and Game retained their temporary Wix destinations at the 6.4 closure.
 
 Milestone 3 — Gallery Proof of Concept is complete and owner-accepted as of December 1, 2026. Owner acceptance covers the final crossfade, gallery functionality, artwork quality, layout, controls, repeatable entry reveal, and lightbox interactions. The desktop-first Foundation and Milestones 2.1 through 2.5 and 2.7 remain accepted. The development branch is `feature/website-foundation`, with Foundation acceptance committed as `e43ee38`.
 

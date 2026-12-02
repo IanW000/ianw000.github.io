@@ -2,10 +2,12 @@
 import DirectionalArrow from "./DirectionalArrow.astro";
 import { Image } from 'astro:assets';
 import type { HomeProject } from '../data/homeProjects';
+import { projectPath } from '../data/projects/registry';
 
 interface Props { project: HomeProject }
 const { project } = Astro.props;
-const { id, title, href, number, genre, role, quote, paragraphs, image, alt } = project;
+const { id, title, number, genre, role, quote, paragraphs, image, alt } = project;
+const href = projectPath(id);
 ---
 
 <section aria-labelledby={id}>

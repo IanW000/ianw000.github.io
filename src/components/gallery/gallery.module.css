@@ -19,7 +19,7 @@
 }
 .animatedArtwork > video:not([data-animation-ready]) { opacity: 0; }
 .frame .animatedArtwork > :is(video, img) { object-fit: contain; }
-.photoTrack .animatedArtwork, .carouselTrack .animatedArtwork { height: 100%; }
+.photoTrack .animatedArtwork { height: 100%; }
 
 .gallery a:focus-visible {
   position: relative;
@@ -47,24 +47,21 @@
   padding-bottom: 0.45em;
 }
 
-.homeMixed[data-captions] > a { text-decoration: none; }
-
-.mediaCarousel { display: grid; grid-template-columns: minmax(0, 1fr) clamp(94px, 7.8vw, 150px); gap: 12px; }
-.carouselTrack {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
+.captionedColumns {
+  display: grid;
+  gap: var(--showcase-gutter, 40px);
 }
-.carouselTrack a { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; text-decoration: none; }
-.carouselTrack img { display: block; width: 100%; aspect-ratio: 1670 / 687; object-fit: cover; }
-.carouselTrack > a > span:not([data-animated-artwork]) { display: block; margin-block: 0.4rem; }
-.carouselRail { display: grid; align-content: start; gap: 0.4rem; }
-:global(astro-island[ssr]) .carouselRail { visibility: hidden; }
-.carouselRail button { padding: 0.25rem; border: 1px solid #757584; background: var(--color-surface); color: var(--color-text); }
-.carouselRail button[aria-current] { border-color: var(--color-accent); }
-.carouselRail img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.captionedColumns > a { min-width: 0; text-decoration: none; }
+.captionedColumns img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (width >= 768px) {
+  .captionedColumns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .captionedColumns img { aspect-ratio: 1688 / 1374; object-fit: cover; }
+}
+
 .photoCarousel { position: relative; min-width: 0; }
 .photoTrack { display: flex; overflow: hidden; scrollbar-width: none; }
 .photoTrack::-webkit-scrollbar { display: none; }
@@ -72,11 +69,6 @@
 .photoTrack a { flex: none; height: var(--professional-photo-height, clamp(160px, 31vw, 592px)); overflow: hidden; }
 .photoTrack a:focus-visible { outline-offset: -3px; }
 .photoTrack img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (width < 768px) {
-  .mediaCarousel { grid-template-columns: minmax(0, 1fr); }
-  .carouselRail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .carouselRail button:first-child, .carouselRail button:last-child { grid-column: span 2; }
-}
 
 .homeMixed img {
   width: 100%;
@@ -104,7 +96,6 @@
     object-fit: cover;
   }
   .homeMixed .animatedArtwork { height: 100%; }
-  .homeMixed[data-captions] img { height: calc(100% - 1.65em); }
 }
 
 @container (width >= 1052px) {

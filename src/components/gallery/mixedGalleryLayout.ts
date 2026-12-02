@@ -59,15 +59,35 @@ function formula(start: number, end: number): SizeRule {
   return { scale, offset: start - 1000 * scale };
 }
 
-function cssLength({ scale, offset }: SizeRule, viewport = false) {
-  const constant = offset - (viewport ? scale * 100 : 0);
-  const unit = viewport ? 'vw' : 'cqw';
+function cssLength({ scale, offset }: SizeRule, viewportInset?: number) {
+  const constant = offset - scale * (viewportInset ?? 0);
+  const unit = viewportInset === undefined ? 'cqw' : 'vw';
   return `calc(${(100 * scale).toFixed(6)}${unit} ${constant < 0 ? '-' : '+'} ${Math.abs(constant).toFixed(4)}px)`;
 }
 
 const bands = ['compact', 'medium', 'large', 'wide'] as const;
 type Band = typeof bands[number];
 const minimumWidths = { compact: 768, medium: 1152, large: 1360, wide: 1680 };
+
+export function mixedGalleryBand(band: Band, tree: Layout, ratios: number[][], viewportInset = 100) {
+  const measured = measure(tree, ratios);
+  const start = arrange(measured, 1000);
+  const end = arrange(measured, 2000);
+  return {
+    height: cssLength(formula(start.height, end.height)),
+    items: start.items.map((from, index) => {
+      const to = end.items[index];
+      const lengths: Record<string, string> = {};
+      for (const key of ['x', 'y', 'width', 'height'] as const) {
+        lengths[`--${band}-${key}`] = cssLength(formula(from[key], to[key]));
+      }
+      return {
+        lengths,
+        sizes: `(min-width: ${minimumWidths[band]}px) ${cssLength(formula(from.width, to.width), viewportInset)}`,
+      };
+    }),
+  };
+}
 
 export function mixedGalleryLayout(
   layouts: Record<Band, { tree: Layout; ratios: number[][] }>,
@@ -78,17 +98,11 @@ export function mixedGalleryLayout(
 
   for (const band of bands) {
     const { tree, ratios } = layouts[band];
-    const measured = measure(tree, ratios);
-    const start = arrange(measured, 1000);
-    const end = arrange(measured, 2000);
-    heights[`--${band}-height`] = cssLength(formula(start.height, end.height));
+    const layout = mixedGalleryBand(band, tree, ratios);
+    heights[`--${band}-height`] = layout.height;
     for (const [index, item] of items.entries()) {
-      const from = start.items[index];
-      const to = end.items[index];
-      for (const key of ['x', 'y', 'width', 'height'] as const) {
-        item.lengths[`--${band}-${key}`] = cssLength(formula(from[key], to[key]));
-      }
-      item.sizes.unshift(`(min-width: ${minimumWidths[band]}px) ${cssLength(formula(from.width, to.width), true)}`);
+      Object.assign(item.lengths, layout.items[index].lengths);
+      item.sizes.unshift(layout.items[index].sizes);
     }
   }
   return { heights, items: items.map(({ lengths, sizes }) => ({ lengths, sizes: sizes.join(', ') })) };

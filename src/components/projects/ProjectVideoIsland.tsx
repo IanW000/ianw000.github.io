@@ -4,9 +4,16 @@ import Chevron from '../gallery/GalleryChevron';
 import galleryStyles from '../gallery/gallery.module.css';
 import GalleryPlaybackControls from '../gallery/GalleryPlaybackControls';
 import type { GalleryImage, GalleryPlayback } from '../gallery/galleryTypes';
+import '../../styles/videoGallery.css';
 
-type VideoItem = { id: string; title: string; poster?: GalleryImage; thumbnail?: GalleryImage };
-const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+type VideoItem = { id: string; title: string; poster?: GalleryImage; thumbnail?: GalleryImage; playback?: GalleryPlayback };
+const toPlayback = (video: VideoItem): GalleryPlayback =>
+  video.playback ?? { kind: 'youtube', id: video.id, width: 1920, height: 1080 };
+function directUrl(video: VideoItem) {
+  const media = toPlayback(video);
+  return media.kind === 'mp4' ? media.src
+    : `https://www.youtube.com/watch?v=${media.id}${media.start === undefined ? '' : `&t=${media.start}s`}`;
+}
 const activationEvent = 'project-video-activation';
 
 export default function ProjectVideoIsland({ label, items }: {
@@ -25,7 +32,7 @@ export default function ProjectVideoIsland({ label, items }: {
     };
     window.addEventListener(activationEvent, stopSibling);
     const stopForGallery = (event: Event) => {
-      if (event.target instanceof Element && event.target.closest('.project-page')) {
+      if (event.target instanceof Element && event.target.closest('main')) {
         setPlayerVersion((value) => value + 1);
       }
     };
@@ -39,7 +46,6 @@ export default function ProjectVideoIsland({ label, items }: {
   const announce = () => window.dispatchEvent(new CustomEvent(activationEvent, { detail: id }));
   const selected = items[index];
   const selectedTitle = mediaTitle(selected.title);
-  const toPlayback = (video: VideoItem): GalleryPlayback => ({ kind: 'youtube', id: video.id, width: 1920, height: 1080 });
 
   return (
     <section className="project-video-gallery" aria-label={label}>
@@ -73,7 +79,7 @@ export default function ProjectVideoIsland({ label, items }: {
       </div>
       <p className="project-video-announcement" aria-live="polite">{selectedTitle}</p>
       <noscript>
-        <ul>{items.map((video) => <li key={video.id}><a href={watchUrl(video.id)}>{mediaTitle(video.title)} on YouTube</a></li>)}</ul>
+        <ul>{items.map((video) => <li key={video.id}><a href={directUrl(video)}>{mediaTitle(video.title)}{video.playback?.kind !== 'mp4' && ' on YouTube'}</a></li>)}</ul>
       </noscript>
     </section>
   );

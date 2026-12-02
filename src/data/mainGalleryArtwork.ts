@@ -358,25 +358,6 @@ export const mobileApp = [
   { id: "ux-m-03", title: "Best Taste", alt: "Best Taste", image: ux_m_03, description: "This project is the UI/UX of a recipe mobile app called Best Taste which I created via Adobe XD in 2018. Best Taste can not only help users search for the recipe but also calculate the nutrition facts of meals in order to empower users to cook & eat healthily. It offers a scheduling feature that could help users to plan nutrition facts table\ndaily intake. Also, the app build a large user community where everyone can share their own recipe inspiration onto Best Taste while user can also post blogs as well as send messages to each others.\n\nThis is a 3 min presentation video for showcasing app interactive prototypes.", displayFormat: 'png', displayLongEdge: 2880, playback: {"kind":"mp4","src":"/videos/milestone-5/ux-m-04.mp4","width":702,"height":1522} },
 ] satisfies readonly GallerySource[];
 
-export const mobileAppGeometry = [
-  { width: 944, boxes: [
-    [0,0,452,425],
-    [492,0,452,425],
-  ] },
-  { width: 1200, boxes: [
-    [0,0,580,521],
-    [620,0,580,521],
-  ] },
-  { width: 1360, boxes: [
-    [0,0,660,581],
-    [700,0,660,581],
-  ] },
-  { width: 1840, boxes: [
-    [0,0,705,614.75],
-    [745,0,705,614.75],
-  ] },
-] satisfies readonly GalleryMeasurement[];
-
 export const gameUI = [
   { id: "ux-g-01", title: "Neon Flash 3rd Demo - Main Menu", alt: "Neon Flash 3rd Demo - Main Menu", image: ux_g_01, displayFormat: 'png', displayLongEdge: 2880, playback: {"kind":"youtube","id":"Wn5V3RLolu0","width":1920,"height":1080} },
   { id: "ux-g-03", title: "Neon Flash UI Closeup.mp4", alt: "Neon Flash UI Closeup.mp4", image: ux_g_03, displayFormat: 'png', displayLongEdge: 2880, playback: {"kind":"mp4","src":"/videos/milestone-5/ux-g-04.mp4","width":954,"height":422} },
@@ -451,22 +432,23 @@ export const gameUIGeometry = [
     [1036,1479.1,324,202],
     [688,1701.1,672,418],
   ] },
+  // The wide composition is 1450px across inside an 1840px centered canvas.
   { width: 1840, boxes: [
-    [0,0,363,204],
-    [383,0,462,204],
-    [0,224,845,528],
-    [865,0,585,366],
-    [865,386,585,366],
-    [0,772.2,611,381],
-    [0,1173.2,611,382],
-    [631,772.2,819,513],
-    [631,1305.2,399,250],
-    [1050,1305.2,400,250],
-    [0,1575.6,714,446],
-    [0,2041.6,347,217],
-    [367,2041.6,347,217],
-    [734,1575.6,349,217],
-    [1103,1575.6,347,217],
-    [734,1812.6,716,446],
+    [195,0,363,204],
+    [578,0,462,204],
+    [195,224,845,528],
+    [1060,0,585,366],
+    [1060,386,585,366],
+    [195,772.2,611,381],
+    [195,1173.2,611,382],
+    [826,772.2,819,513],
+    [826,1305.2,399,250],
+    [1245,1305.2,400,250],
+    [195,1575.6,714,446],
+    [195,2041.6,347,217],
+    [562,2041.6,347,217],
+    [929,1575.6,349,217],
+    [1298,1575.6,347,217],
+    [929,1812.6,716,446],
   ] },
 ] satisfies readonly GalleryMeasurement[];

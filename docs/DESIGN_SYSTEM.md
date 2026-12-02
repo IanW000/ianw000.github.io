@@ -86,3 +86,54 @@ separate and still release playback on media changes or dismissal. Automatically
 looping artwork and the Home background video retain their existing behavior.
 The owner accepted YouTube-provided controls and overlays as part of the final
 design.
+
+### Captioned media showcases
+
+The UI/UX Mobile App UI showcase uses equal desktop columns, a 40px gutter,
+and the full available width inside the responsive page insets. The approved
+poster crop is kept in equal frames, with native aspect ratios in the lightbox.
+The showcase ends 48px before the next full-width heading and stacks below
+768px. Game UI fills the same insets. At wide sizes it uses the existing
+mixed-layout sizing algorithm to retain its three groups and 20px gutters
+while the artwork scales with the viewport.
+
+Graphic and Neon Flash use the same inline video gallery, thumbnail rail,
+overlay navigation, and native playback handoff. Each placement keeps its
+existing source and cue. The shared footer supplies the updated LinkedIn
+destination for About and the other pages.
+
+### Vertical spacing ownership
+
+| Token | Desktop | Below 768px | Owner |
+| --- | --- | --- | --- |
+| `--space-section` | 80px | 48px | The next independent section |
+| `--space-heading-content` | 48px | 36px | The section's content wrapper |
+| `--space-content-footer` | 80px | 48px | The shared footer's leading margin |
+| `--space-content-project-navigation` | 80px | 48px | The project navigation's leading margin |
+
+Use these tokens for new pages and sections. A single component owns each
+gap. End page content at its last visible item and let the shared footer
+supply the spacing before its divider. Project navigation uses its own
+leading gap and the footer supplies the trailing gap. The navigation
+links retain their existing hit areas and graphics.
+
+Keep the Home hero and editorial rhythm, joined project introduction and
+heading bands, About detail grid and Contact's connected divider, and
+internal media and card spacing. The Mobile App UI transition to GAME UI
+keeps the accepted 48px. Contact prefers a 90px gap below the desktop header
+and a 1rem top offset on narrow screens. When the page ends first, Contact
+stops at the natural scroll boundary. Targeting the fragment leaves the
+document height and visible footer gap unchanged.
+
+### Intentional navigation scrolling
+
+The shared navigation script uses an 800ms ease-in-out cubic animation for
+same-document Home and logo, Contact, and footer Back to Top. It transfers
+focus where appropriate without scrolling the focused element. The Contact
+heading retains programmatic focus with a scoped outline exception. Interactive
+controls keep their keyboard focus styles.
+
+Honor reduced motion with immediate positioning. Wheel, touch, pointer and
+scroll keys interrupt a pending animation. A new request cancels the previous
+one. Native anchors remain in the markup for modified clicks and no-script
+navigation. There is no global smooth-scroll or history restoration override.

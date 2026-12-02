@@ -15,8 +15,8 @@ interface Props {
   reveal?: boolean;
   homeMixed?: boolean;
   measuredLayout?: GalleryLayout;
-  captions?: boolean;
-  carousel?: boolean | 'strip';
+  captionedColumns?: boolean;
+  carousel?: false | 'strip';
   photoHeight?: string;
   detailedImages?: boolean;
 }
@@ -34,7 +34,8 @@ const items: GalleryItem[] = await Promise.all(sources.map(async ({ image, displ
     return { src: result.src, width, height: Math.round(image.height * width / image.width) };
   };
   const thumbnailWidths = [...new Set((detailedImages ? [480, 640, 960, 1280, 1440, 1920]
-    : layout || gallery.carousel ? [480, 960, 1440] : [480, 960])
+    : gallery.captionedColumns ? [480, 960, 1440, 1920]
+      : layout || gallery.carousel ? [480, 960, 1440] : [480, 960])
     .map((width) => Math.min(width, image.width)))];
   const displayWidth = Math.max(1, Math.round(image.width * Math.min(1, displayLongEdge / Math.max(image.width, image.height))));
   const [variants, display] = await Promise.all([

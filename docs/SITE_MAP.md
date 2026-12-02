@@ -29,11 +29,11 @@ Astro generates an `index.html` for each of the five primary routes. The interna
 | Activate ABOUT from the Contact fragment | Navigate to `/about/` at the top with the fragment cleared. |
 | Reload or use Back and Forward | Leave native restoration enabled. The desktop header resynchronizes on scroll and `pageshow`. |
 
-The Contact offset uses a 90 px desktop gap below the sticky header and a 1 rem offset from the viewport top on narrow shells. The heading has `tabindex="-1"` and subsequent keyboard navigation continues into the Contact section. The click-scoped smooth scroll trial did not animate reliably in Chromium. The implementation retains native instant behavior at either motion preference rather than replacing history or focus handling.
+Contact prefers a 90 px gap below the sticky desktop header and a 1 rem offset on narrower screens, clamped to the natural page end. Intentional clicks use shared smooth scrolling. Direct fragments and JavaScript-disabled navigation retain native behavior. Reduced motion uses immediate positioning.
 
 ## Milestone 4 temporary Home project destinations
 
-Use these audited Wix destinations in the Home preview. Replace them with local project routes during Milestone 6, before domain cutover.
+These audited Wix destinations were used in the Home preview and replaced in Milestone 6.6. The table is retained as a historical inventory.
 
 | Home placement | Preview destination |
 | --- | --- |
@@ -48,7 +48,7 @@ The Home artwork gallery uses the in-page lightbox. Legacy Wix `?pgid=` links ar
 
 ## Milestone 5 additional Game listing destinations
 
-The Wix widget and route model confirm ten Game destinations. Six match the Home list above. The four additions follow. Enter the explicit live Wix paths in the Game preview after approval. Replace all ten Game destinations and the Home occurrences during Milestone 6 before domain cutover. The label and unusual path for Other reflect the published Wix route and are flagged for owner confirmation.
+The Wix widget and route model confirmed ten Game destinations. Six match the Home list above. The four additions below are historical and were replaced in Milestone 6.6.
 
 | Game listing | Temporary preview destination |
 | --- | --- |
@@ -77,4 +77,14 @@ pages now have local registry-driven neighbors. Yell Out For Survival wraps
 back to Other, and Other points back to Yell Out For Survival. The Yell Out
 For Survival itch.io pathname retains the audited spelling
 `/yell-out-for-survivial`. The Home and Game listing destinations stay on the
-temporary Wix inventory until 6.6.
+temporary Wix inventory through 6.4.
+
+### Milestones 6.5 and 6.6 canonical destinations
+
+Home and Game now link directly to the canonical routes derived from the typed
+project registry. All ten detail pages use the same registry. Other's static
+`/copy-of-scotty/` alias retains its canonical metadata, HTML refresh to
+`/other/`, and visible fallback anchor. New navigation links use `/other/`.
+The two Wix-hosted Web Design showcases linked from Graphic remain intentional
+external destinations. The alias's absolute canonical metadata and the Wix
+URLs in historical audit and migration records are retained.

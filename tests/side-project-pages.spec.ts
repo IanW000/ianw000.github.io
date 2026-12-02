@@ -62,7 +62,13 @@ test('all ten detail pages expose local reciprocal navigation in native HTML', a
     for (const [id, name] of projects) {
       const response = await page.goto(`/${id}/`);
       expect(response?.ok(), id).toBe(true);
+      await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'GAME', exact: true }))
+        .toHaveAttribute('aria-current', 'page');
+      const previous = page.getByRole('link', { name: /^Previous Game:/ });
       const next = page.getByRole('link', { name: /^Next Game:/ });
+      await expect(previous).toHaveAttribute('href', `/${projectNeighbors(id).previous[0]}/`);
+      await expect(previous.locator('[data-directional-arrow]')).toHaveCount(1);
+      await expect(next.locator('[data-directional-arrow]')).toHaveCount(1);
       const destination = await next.getAttribute('href');
       expect(destination, id).toBe(`/${projectNeighbors(id).next[0]}/`);
       await next.click();

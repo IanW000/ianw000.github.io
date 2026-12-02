@@ -9,6 +9,10 @@
   --font-body: Montserrat, system-ui, sans-serif;
 
   --desktop-gutter: 40px;
+  --space-section: 80px;
+  --space-heading-content: 48px;
+  --space-content-footer: 80px;
+  --space-content-project-navigation: 80px;
   --header-height: 109px;
   --logo-size: 79px;
   --logo-radius: 10px;
@@ -22,4 +26,13 @@
   --gallery-motion-easing: ease-in-out;
 
   --focus-color: var(--color-accent);
+}
+
+@media (width < 768px) {
+  :root {
+    --space-section: 48px;
+    --space-heading-content: 36px;
+    --space-content-footer: 48px;
+    --space-content-project-navigation: 48px;
+  }
 }

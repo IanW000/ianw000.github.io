@@ -124,3 +124,15 @@ The review ledger now holds 99 records after consolidating 12 duplicate image/po
 Bulk reconstruction remains gated on representative acceptance.
 
 The owner accepted the Milestone 6.2 representative pages and shared refinements, including the documented resolution limits and narrower gallery approximations. Milestone 6.2 closure and starting Milestone 6.3 remain separate. The owner subsequently approved the Home Tigercat thumbnail and committed 6.2 as d4abeee.
+
+### Milestones 6.5 and 6.6 closure
+
+Other required verification rather than reconstruction. Home and Game now
+generate their canonical project links from the registry, and the temporary
+Wix fallback has been removed. The static Other compatibility page still uses
+an HTML refresh and a native fallback anchor. See [route inventory](SITE_MAP.md)
+and [acceptance criteria](ACCEPTANCE_CRITERIA.md) for verification.
+
+The owner accepted the combined implementation and all refinements, including
+shared playback and spacing, fluid UI/UX, and the natural Contact scroll
+boundary. Milestone 6.7 awaits separate authorization.
