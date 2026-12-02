@@ -419,3 +419,14 @@ Strict Astro and TypeScript checks passed. Production emitted 863 files
 totaling 342,402,793 bytes. A separate final build without the private asset
 library emitted 863 files totaling 342,402,786 bytes. Milestone 6.7 awaits
 separate authorization.
+
+### Milestone 6.7 integrated verification
+
+The 135-test Chromium suite, strict checks, and both production builds passed.
+The complete route and viewport matrix passed the desktop and narrow overflow
+safeguards. The owner completed the manual checklist and accepted all 15
+routes, shared conventions, media behavior, and integrated navigation.
+Milestones 6.1–6.7 are closed. Verification required no production source
+changes. See the
+[Milestone 6.7 report](MILESTONE_6_VERIFICATION.md) for metrics, limitations,
+and the manual checklist.

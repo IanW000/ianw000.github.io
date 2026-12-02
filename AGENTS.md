@@ -13,3 +13,5 @@ Start with [current project status](docs/PROJECT_STATUS.md), the [roadmap](docs/
 All user-facing image, animation, and video titles must omit media file extensions. Preserve actual filenames and asset paths. Use the shared media title normalization utility when preparing gallery metadata.
 
 - Genuine videos use the shared poster and accessible Play button for on-demand activation. After activation, use native YouTube or HTML5 controls exclusively. Keep retry and direct-view links for failure or no-script fallback. Gallery navigation and close controls remain separate. Automatic animated artwork and decorative media use their existing control-free playback.
+
+- Milestones 6.1–6.7 are complete and owner-accepted. Retain the verified 15-route baseline and reuse the accepted shared layout, gallery, media, spacing, and navigation conventions. Milestone 7 remains deferred. Preserve basic narrow-width safeguards and consult the [Milestone 6 verification report](docs/MILESTONE_6_VERIFICATION.md) for Milestone 8 follow-up.

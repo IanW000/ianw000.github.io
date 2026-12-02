@@ -1,5 +1,16 @@
 # Project status
 
+Milestones 6.1–6.7 and the overall Milestone 6 are complete and owner-accepted.
+All 15 portfolio routes, including the ten project pages and their integrated
+navigation, were verified across ten viewport sizes. The clean starting
+revision was `c0b2804` on `feature/website-foundation`. Strict checks and
+all 135 Chromium tests passed. Production emitted 863 files totaling
+342,402,793 bytes. The independent build emitted 863 files totaling
+342,402,785 bytes. No production source changes were needed.
+Milestone 7 remains deferred under the desktop-first scope. Preserve the
+narrow-width safeguards. Milestone 8 follow-up awaits separate authorization.
+See the [verification report](MILESTONE_6_VERIFICATION.md).
+
 Milestones 6.5 and 6.6 are complete and owner-accepted. Work started from
 clean commit `c3dc3d7` on `feature/website-foundation`. The owner accepted
 Other's four mini-projects, repositories, videos, and static
@@ -12,7 +23,7 @@ video gallery, fluid UI/UX galleries, and shared section and footer spacing.
 Home, logo, Contact, and Back to Top use shared smooth navigation. Cross-page
 Contact lands on the canonical fragment and focuses its heading without the
 decorative outline. Contact stops at the natural page end when the preferred
-offset is out of reach. Milestone 6.7 remains pending authorization.
+offset is out of reach.
 
 Final strict Astro and TypeScript checks and all 135 Chromium tests passed.
 Production emitted 863 files totaling 342,402,793 bytes. The final build
