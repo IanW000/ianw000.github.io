@@ -12,7 +12,7 @@
 | 5 — Main Page Reconstruction | Rebuild Game, Graphic, UI/UX, About and Contact. | Complete and owner-accepted, including the final Contact refinements. |
 | 6 — Individual Project Pages | Reconstruct project detail pages, including Other as a mini-project collection at `/other/`. Integrate internal project navigation. | 6.1 through 6.7 complete and owner-accepted. [Report](MILESTONE_6_VERIFICATION.md) |
 | 7 — Mobile & Responsive Design | Refine mobile and tablet layouts and obtain owner review of dedicated adaptations. May follow the initial release. | Deferred / Optional |
-| 8 — Quality and optimization | Test, compare references, optimize assets, measure size and performance, verify accessibility and SEO, and audit external-link reliability and safety. | Pending |
+| 8 — Quality and optimization | Profile, optimize measured bottlenecks, verify browser compatibility, accessibility and SEO, and audit external links and Wix independence. | 8.1 complete and owner-accepted. 8.2 awaits separate authorization. [Roadmap](MILESTONE_8_ROADMAP.md) |
 | 9 — Deployment | With owner approval, use Actions and Pages, verify deployed routes, arrange domain and HTTPS, obtain final acceptance, then cancel Wix only with explicit approval. | Pending |
 
 The initial release path proceeds through 2.7, desktop gallery and reconstruction work, quality and optimization (8), and approved deployment (9). Milestones 2.6 and 7 are optional for this release and are not dependencies. Desktop reflow, basic narrow accessibility, testing and optimization apply throughout. See [current status](PROJECT_STATUS.md) and [acceptance criteria](ACCEPTANCE_CRITERIA.md).

@@ -430,3 +430,22 @@ Milestones 6.1–6.7 are closed. Verification required no production source
 changes. See the
 [Milestone 6.7 report](MILESTONE_6_VERIFICATION.md) for metrics, limitations,
 and the manual checklist.
+
+### Milestone 8.1 owner acceptance
+
+The owner accepted the audit and roadmap from clean commit `d42bc71` on
+`feature/website-foundation`. The 46 cold-cache Chromium runs support the
+local and constrained lab baseline. They do not establish real-user Web
+Vitals. The accepted regression baseline remains 15 portfolio routes and 135
+Chromium tests. Production inventory totals 863 files and 342,402,793 bytes.
+
+The evidence confirms Home hero video and poster loading overlap, identifies
+Graphic and UI/UX loading and hydration candidates, and implicates webfont
+swap and header wrapping in DreadArmilla's 390px CLS. Six verification routes
+remain in the current build. The owner approved planning for their exclusion
+from public release while retaining test access. Canonical origin, metadata,
+and Wix showcase continuity remain subject to their approval gates.
+
+See the [performance baseline](MILESTONE_8_PERFORMANCE_BASELINE.md) and
+[approved optimization principles](MILESTONE_8_ROADMAP.md). Milestone 8.1 is
+closed. Milestone 8.2 awaits separate authorization.

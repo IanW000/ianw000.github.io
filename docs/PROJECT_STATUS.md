@@ -1,5 +1,15 @@
 # Project status
 
+Milestone 8.1 audit and optimization planning is complete and owner-accepted.
+The clean starting revision was `d42bc71` on
+`feature/website-foundation`. The accepted Milestone 6 build and validation
+evidence were reused. The audit recorded 46 cold-cache Chromium runs across
+the 15-route portfolio and inventoried 863 output files totaling 342.40 MB.
+No production source or media changed.
+See the [Milestone 8 roadmap](MILESTONE_8_ROADMAP.md) and
+[performance baseline](MILESTONE_8_PERFORMANCE_BASELINE.md).
+Milestone 8.2 awaits separate authorization. Milestone 7 remains deferred.
+
 Milestones 6.1–6.7 and the overall Milestone 6 are complete and owner-accepted.
 All 15 portfolio routes, including the ten project pages and their integrated
 navigation, were verified across ten viewport sizes. The clean starting
