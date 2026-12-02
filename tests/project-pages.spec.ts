@@ -39,6 +39,8 @@ test('Other renders its corrected repository, canonical alias, and exclusive off
   await demos.nth(1).getByRole('button', { name: /^Play/ }).click();
   await expect(page.locator('iframe')).toHaveCount(1);
   await expect(page.locator('iframe')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/B54pHLkNOaY?autoplay=1&playsinline=1');
+  await expect(demos.nth(1).getByRole('button')).toHaveCount(0);
+  await expect(demos.nth(1).getByRole('link')).toHaveCount(0);
 });
 
 test('Neon Flash preserves ordered tasks and bounded eight-video overlay lifecycle', async ({ page }) => {
@@ -75,6 +77,8 @@ test('Neon Flash preserves ordered tasks and bounded eight-video overlay lifecyc
   await play.click();
   await expect(page.locator('iframe')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/BA-5tbcLYWc?autoplay=1&playsinline=1');
   await expect(page.locator('iframe')).toHaveAttribute('allowfullscreen', '');
+  await expect(videos.locator('.project-video-stage').getByRole('button')).toHaveCount(2);
+  await expect(videos.getByRole('link')).toHaveCount(0);
   await next.click();
   await expect(page.locator('iframe')).toHaveCount(0);
   await expect(next).toBeFocused();
@@ -171,7 +175,7 @@ test('project section bands are full width and navigation preserves destinations
     const stem = getComputedStyle(element.firstElementChild!);
     return [circle.borderTopWidth, circle.borderRadius, stem.backgroundColor, getComputedStyle(element).transform];
   })).toEqual(['1px', '50%', 'rgb(250, 78, 208)', 'matrix(-1, 0, 0, 1, 0, 0)']);
-  await expect(nav.getByRole('link', { name: 'Next Game: DreadArmilla' })).toHaveAttribute('href', 'https://www.ianwang.info/dreadarmilla');
+  await expect(nav.getByRole('link', { name: 'Next Game: DreadArmilla' })).toHaveAttribute('href', '/dreadarmilla/');
 });
 
 test('Scotty renders the audited professional content, official link and registry neighbors', async ({ page }) => {

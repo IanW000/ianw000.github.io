@@ -1,5 +1,24 @@
 # Project status
 
+Milestone 6.4 is complete and owner-accepted. The owner accepted all six side
+projects, the site-wide playback refinement, and the complete ten-project
+circular navigation sequence. All ten detail pages have passed manual review.
+Native YouTube controls and platform overlays are accepted as the final design.
+Work started from the
+clean, owner-accepted `cd44af4` baseline on `feature/website-foundation` with
+102 Chromium tests and 566 production files totaling 284,433,625 bytes.
+DreadArmilla, Neon Break, Dummy Insomnia, Toy Mania, Traffic Jam and Yell Out
+For Survival now have local detail routes and use the shared project components.
+The final strict Astro and TypeScript checks, 33 focused playback tests, and
+all 110 Chromium regression tests passed. The final standard build emitted
+867 files totaling 342,273,337 bytes. The final build without the private
+asset library emitted 867 files totaling 342,273,335 bytes.
+The 24 desktop comparisons, asset evidence and next-step checklist are in
+`asset-library/milestone-6-review/SIDE-PROJECTS-REPORT.md`. Playback
+comparisons are in `asset-library/milestone-6-review/PLAYBACK-REFINEMENT.md`.
+Milestones 6.5, 6.6, and 6.7 remain outside this closure. Home and Game retain
+their temporary Wix destinations until routing integration.
+
 Milestone 3 — Gallery Proof of Concept is complete and owner-accepted as of December 1, 2026. Owner acceptance covers the final crossfade, gallery functionality, artwork quality, layout, controls, repeatable entry reveal, and lightbox interactions. The desktop-first Foundation and Milestones 2.1 through 2.5 and 2.7 remain accepted. The development branch is `feature/website-foundation`, with Foundation acceptance committed as `e43ee38`.
 
 The owner accepted Milestone 1 after verifying site load, React counter increments, and foundation navigation in both development and production preview. See the [visual audit](VISUAL_AUDIT.md) for Wix measurements and the [design system](DESIGN_SYSTEM.md) for the approved shared CSS and layout.
@@ -103,4 +122,4 @@ The clean starting revision was `d4abeee` on `feature/website-foundation`. The a
 
 Strict checks and all 101 Chromium tests passed. The production build emitted 566 files totaling 284,433,295 bytes. The independent build without the private library emitted 566 files totaling 284,433,288 bytes. The four-width comparison, carousel motion probe and local review checklist are in the ignored `asset-library/milestone-6-review/SCOTTY-REPORT.md` package. These figures describe the preview before the final typography refinement.
 
-The owner passed Scotty's visual and functional acceptance checks and requested a final shared color-only refinement. Project introduction prose, metadata and lists now use `#CCCCCC` while subsection headings retain bold cream-white. The owner approved the final color refinement and closed Milestone 6.3. The final standard production build succeeded with 566 files totaling 284,433,625 bytes. Strict Astro and TypeScript checks and all 102 Chromium tests passed. The independent build succeeded before the final color-only rule, and a source comparison verified that the rule introduced no new asset dependencies. Milestone 6.4 — Side Project Pages is next and remains pending.
+The owner passed Scotty's visual and functional acceptance checks and requested a final shared color-only refinement. Project introduction prose, metadata and lists now use `#CCCCCC` while subsection headings retain bold cream-white. The owner approved the final color refinement and closed Milestone 6.3. The final standard production build succeeded with 566 files totaling 284,433,625 bytes. Strict Astro and TypeScript checks and all 102 Chromium tests passed. The independent build succeeded before the final color-only rule, and a source comparison verified that the rule introduced no new asset dependencies.

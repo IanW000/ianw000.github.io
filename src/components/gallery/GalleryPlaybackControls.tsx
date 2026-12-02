@@ -2,26 +2,31 @@ import { useEffect, useRef, useState } from 'react';
 import type { GalleryPlayback } from './galleryTypes';
 import styles from './gallery.module.css';
 
-export default function GalleryPlaybackControls({ media, title, onActivate, fallbackHref }: {
-  media: GalleryPlayback; title: string; onActivate?: () => void; fallbackHref?: string;
+export default function GalleryPlaybackControls({ media, title, onActivate }: {
+  media: GalleryPlayback; title: string; onActivate?: () => void;
 }) {
   const [active, setActive] = useState(false);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(false);
-  const changedByUser = useRef(false);
   const action = useRef<HTMLButtonElement>(null);
-  const player = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(false);
+  const player = useRef<HTMLVideoElement | HTMLIFrameElement | null>(null);
 
   useEffect(() => {
-    if (changedByUser.current) action.current?.focus({ preventScroll: true });
+    if (active) (failed ? action.current : player.current)?.focus({ preventScroll: true });
   }, [active, failed]);
+
+  function attachPlayer(element: HTMLVideoElement | HTMLIFrameElement | null) {
+    player.current = element;
+  }
+
+  function reportFailure() {
+    setFailed(true);
+    setLoading(false);
+  }
 
   function start() {
     onActivate?.();
-    changedByUser.current = true;
     setFailed(false);
-    setPaused(false);
     setLoading(true);
     setActive(true);
   }
@@ -34,7 +39,9 @@ export default function GalleryPlaybackControls({ media, title, onActivate, fall
           aria-label={`${failed ? 'Retry' : 'Play'} ${title}`} onClick={start}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l13-8z" /></svg>
         </button>
-        {failed && fallbackHref && <a className={styles.videoFallback} href={fallbackHref}>View on YouTube</a>}
+        {failed && media.kind === 'youtube' && (
+          <a className={styles.videoFallback} href={`https://www.youtube.com/watch?v=${media.id}${media.start === undefined ? '' : `&t=${media.start}s`}`}>View on YouTube</a>
+        )}
       </div>
     );
   }
@@ -45,26 +52,17 @@ export default function GalleryPlaybackControls({ media, title, onActivate, fall
     <div className={styles.playback}>
       {loading && <span role="status">Loading video…</span>}
       {media.kind === 'mp4' ? (
-        <video ref={player} src={media.src} style={dimensions} aria-label={title} controls autoPlay playsInline loop={media.loop} tabIndex={0}
-          onPlay={() => setPaused(false)} onPause={() => setPaused(true)} onEnded={() => setPaused(true)}
-          onLoadedData={() => setLoading(false)} onError={() => { setFailed(true); setLoading(false); }} />
+        <video ref={attachPlayer} src={media.src} style={dimensions} aria-label={title} controls autoPlay playsInline loop={media.loop} tabIndex={0}
+          onKeyDown={(event) => {
+            // Seeking and other native shortcuts belong to the player.
+            if (event.key !== 'Escape' && event.key !== 'Tab') event.stopPropagation();
+          }}
+          onLoadedData={() => setLoading(false)} onError={reportFailure} />
       ) : (
-        <iframe src={`https://www.youtube-nocookie.com/embed/${media.id}?autoplay=1&playsinline=1${media.start === undefined ? '' : `&start=${media.start}`}`}
+        <iframe ref={attachPlayer} src={`https://www.youtube-nocookie.com/embed/${media.id}?autoplay=1&playsinline=1${media.start === undefined ? '' : `&start=${media.start}`}`}
           style={dimensions} title={title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen
-          onLoad={() => setLoading(false)} onError={() => { setFailed(true); setLoading(false); }} tabIndex={0} />
+          onLoad={() => setLoading(false)} onError={reportFailure} tabIndex={0} />
       )}
-      {media.kind === 'mp4' && !loading && <button className={`${styles.playbackIcon} ${paused ? styles.resumePlayback : styles.pausePlayback}`}
-        type="button" aria-label={`${paused ? 'Resume' : 'Pause'} ${title}`}
-        onClick={() => {
-          if (player.current?.paused) void player.current.play().catch(() => setPaused(true));
-          else player.current?.pause();
-        }}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paused ? 'M8 4v16l13-8z' : 'M7 5h4v14H7zm6 0h4v14h-4z'} /></svg>
-      </button>}
-      <button ref={action} className={`${styles.playbackIcon} ${styles.stopPlayback}`} type="button"
-        aria-label="Stop video" onClick={() => setActive(false)}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z" /></svg>
-      </button>
     </div>
   );
 }

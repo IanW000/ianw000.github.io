@@ -26,7 +26,8 @@
 .project-introduction > :first-child { padding-inline-end: var(--project-half-gap); }
 .project-introduction + .project-section { margin-block-start: 0; }
 .project-introduction > :last-child { padding-inline-start: var(--project-center-inset); border-inline-start: 1px solid var(--color-divider); }
-.project-facts h2, .mini-project h3 { font: 700 18px/1.4 var(--font-body); margin: 0 0 8px; }
+.project-facts :is(h2, h3), .mini-project h3 { font: 700 18px/1.4 var(--font-body); margin: 0 0 8px; }
+.project-facts h3 { margin-block-start: 16px; }
 .project-introduction :is(p, li), .project-other-intro p { color: #ccc; }
 .project-facts section + section { margin-block-start: 28px; }
 .project-facts p, .mini-project p { white-space: pre-line; }
@@ -56,6 +57,14 @@
 }
 
 .project-video-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, 7.5%); gap: 12px; }
+.project-video-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.project-video-pair h3 { margin: 0 0 24px; font: italic 700 clamp(24px, 3vw, 50px)/1.22 var(--font-body); }
+.project-video-pair .project-video-stage { aspect-ratio: 4 / 3; border-radius: 20px; overflow: clip; }
+.project-video-pair .project-video-stage > img { object-fit: cover; }
+.project-video-single { max-width: 1200px; margin-inline: auto; }
+@media (width < 768px) {
+  .project-video-pair { grid-template-columns: 1fr; }
+}
 .project-video-stage { position: relative; container-type: size; aspect-ratio: 16 / 9; background: #08091c; }
 .project-video-stage > img { width: 100%; height: 100%; object-fit: contain; }
 .project-video-rail { display: grid; align-content: start; gap: 6px; min-height: 0; overflow: auto; }

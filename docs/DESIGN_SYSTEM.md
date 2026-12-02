@@ -73,3 +73,16 @@ Gallery poster geometry and the shared image-style lightbox are the visual basel
 ### Project introduction text hierarchy
 
 Project introduction subsection headings retain the shared bold cream-white `#F6F3ED`. Ordinary introduction paragraphs, metadata values and list items use `#CCCCCC`. The shared introduction stylesheet applies this to future project pages and to the opening prose on Other. Direct links retain the existing link styling. Mini-project bodies and headings, project title bands, Done Lists, galleries and navigation sit outside the rule.
+
+### Genuine video playback
+
+The shared playback component shows a poster and a compact, titled Play button
+until explicit activation. It then hands focus and playback control to the
+native YouTube iframe or HTML5 video. There are no site-owned play, pause, stop,
+or link overlays during playback. A loading message does not intercept pointer
+events. On a detected load error, Retry receives focus and a YouTube direct-view
+link is available for embeds. Gallery arrows, thumbnails, and Close remain
+separate and still release playback on media changes or dismissal. Automatically
+looping artwork and the Home background video retain their existing behavior.
+The owner accepted YouTube-provided controls and overlays as part of the final
+design.

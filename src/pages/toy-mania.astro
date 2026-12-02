@@ -1,0 +1,13 @@
+---
+import ProjectPageLayout from '../components/projects/ProjectPageLayout.astro';
+import ProjectIntroduction from '../components/projects/ProjectIntroduction.astro';
+import ProjectVideos from '../components/projects/ProjectVideos.astro';
+import ProjectScreenshots from '../components/projects/ProjectScreenshots.astro';
+import { sideScreenshotLayouts } from '../data/projects/sideScreenshotLayouts';
+import { overview, metadata, videos, screenshots } from '../data/projects/toy-mania';
+---
+<ProjectPageLayout id="toy-mania" title="TOY MANIA">
+  <ProjectIntroduction {overview} {metadata} />
+  <ProjectVideos items={videos} title="GAMEPLAY VIDEO" />
+  <ProjectScreenshots sources={screenshots} detailedImages measuredLayout={sideScreenshotLayouts['toy-mania']} />
+</ProjectPageLayout>

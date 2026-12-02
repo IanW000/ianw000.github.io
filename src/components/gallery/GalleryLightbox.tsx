@@ -19,7 +19,7 @@ interface Props {
 function keepFocusInViewer(event: KeyboardEvent<HTMLDivElement>) {
   if (event.key !== 'Tab' || event.defaultPrevented) return;
 
-  const controls = [...event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), [tabindex="0"]')]
+  const controls = [...event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], [tabindex="0"]')]
     .filter((element) => element.tabIndex >= 0 && element.getClientRects().length > 0
       && getComputedStyle(element).visibility === 'visible');
   const edge = event.shiftKey ? controls[0] : controls.at(-1);

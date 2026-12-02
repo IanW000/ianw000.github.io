@@ -137,6 +137,12 @@ test('published UI presentation preserves portrait playback and never preloads i
   await play.click();
   const video = viewer.locator('video');
   await expect.poll(() => video.evaluate((e: HTMLVideoElement) => [e.videoWidth, e.videoHeight])).toEqual([702, 1522]);
+  await expect(video).toHaveJSProperty('controls', true);
+  await expect(video).toBeFocused();
+  await expect(viewer.getByRole('button', { name: /^(Play|Pause|Resume|Stop)/ })).toHaveCount(0);
+  await expect(viewer.getByRole('link')).toHaveCount(0);
+  await video.press('ArrowRight');
+  await expect(viewer.getByRole('heading', { name: 'EasyLife' })).toBeVisible();
   expect(playback.every((path) => path.endsWith('/ux-m-02.mp4'))).toBe(true);
   await viewer.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(viewer.getByRole('heading', { name: 'Best Taste' })).toBeVisible();

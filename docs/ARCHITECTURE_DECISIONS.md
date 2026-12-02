@@ -77,3 +77,18 @@ The owner accepted the representative shared layout, gallery and media lifecycle
 ### Scotty professional configuration
 
 Scotty reuses the project page layout, centered introduction, section bands, registry navigation, and professional carousel. An optional photo height lets Scotty retain the audited 540px desktop strip and a narrow-width cap. Its square corners use the gallery's existing radius setting. Tigercat retains the accepted defaults. The actual official anchor points to `https://www.scotty.game/`. The adjacent detail-page links resolve locally. Home and Game retain their existing temporary destinations until 6.6.
+
+### Milestone 6.4 side-project composition
+
+The existing ordered list takes optional explicit item numbers for DreadArmilla's
+repeated and skipped Wix markers. The original “Phrase” headings and task copy
+are retained. Introduction fields can render numbered lists and labeled groups,
+using the accepted introduction colors. DreadArmilla and Traffic Jam place two
+existing video islands side by side with the audited labels above those stages.
+Standalone gameplay uses the shared player centered within a 1200px maximum
+width. The players retain native no-script links and an exclusive activation
+lifecycle. All eight newly integrated YouTube placements use offset-free IDs.
+The six screenshot collections reuse the measured gallery renderer with
+four observed viewport compositions. Captured tile proportions are adapted to
+the shared project inset. Eleven opaque animated artworks use control-free muted
+MP4 loops with static reduced-motion posters.

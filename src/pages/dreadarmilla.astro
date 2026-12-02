@@ -1,0 +1,15 @@
+---
+import ProjectPageLayout from '../components/projects/ProjectPageLayout.astro';
+import ProjectIntroduction from '../components/projects/ProjectIntroduction.astro';
+import DoneListSection from '../components/projects/DoneListSection.astro';
+import ProjectVideos from '../components/projects/ProjectVideos.astro';
+import ProjectScreenshots from '../components/projects/ProjectScreenshots.astro';
+import { sideScreenshotLayouts } from '../data/projects/sideScreenshotLayouts';
+import { overview, metadata, phases, videos, screenshots } from '../data/projects/dreadarmilla';
+---
+<ProjectPageLayout id="dreadarmilla" title="DREADARMILLA">
+  <ProjectIntroduction {overview} {metadata} />
+  {phases.map((phase) => <DoneListSection title={phase.title} tasks={phase.tasks} />)}
+  <ProjectVideos items={videos} paired />
+  <ProjectScreenshots sources={screenshots} detailedImages measuredLayout={sideScreenshotLayouts['dreadarmilla']} />
+</ProjectPageLayout>

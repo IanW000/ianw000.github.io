@@ -49,7 +49,7 @@ export default function ProjectVideoIsland({ label, items }: {
             alt="" loading="lazy" decoding="async" />}
           {hydrated && (
             <GalleryPlaybackControls key={`${selected.id}-${playerVersion}`} media={toPlayback(selected)}
-              title={selectedTitle} onActivate={announce} fallbackHref={watchUrl(selected.id)} />
+              title={selectedTitle} onActivate={announce} />
           )}
           {items.length > 1 && [-1, 1].map((step) => (
             <button key={step} type="button"

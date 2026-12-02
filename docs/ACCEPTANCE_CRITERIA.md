@@ -295,3 +295,41 @@ The Home thumbnail correction passed strict checks, all 99 Chromium tests and th
 Scotty passed the four desktop widths plus narrow safeguards at 768, 390 and 360px. The introduction divider remained centered and the three screenshots retained the audited 540px desktop height and aspect-aware widths. The real rendered link uses `https://www.scotty.game/`, which separately returned HTTP 200. Both neighboring projects resolve locally. Chromium verified extension-free carousel titles in Wix order, shared lightbox keyboard navigation and focus return, and the corrected link. The carousel moved at about 50.7px/s and remained still under hover. Peak startup CLS was 0.004912 and no playback requests occurred. Strict checks, 101 Chromium tests and both builds passed. The owner accepted this implementation.
 
 The owner accepted Scotty's visual and functional checks. The final shared introduction color change was verified across four routes at all four desktop widths. Intro geometry, typography sizes, headings and links remained unchanged, with ordinary intro text at `#CCCCCC`. Strict checks, all 102 Chromium tests and the 566-file production build at 284,433,625 bytes passed. The owner approved the permanent shared convention of ordinary `#CCCCCC` introduction text and bold `#F6F3ED` subsection headings. Milestone 6.3 is complete. The successful pre-refinement private-library-independent build remains applicable because the last production change was a color-only CSS declaration. The 1280px Wix reference remains incomplete because of gallery virtualization.
+
+### Milestone 6.4 side-project verification
+
+All six side-project routes fit at 1920 × 1080, 1440 × 900, 1280 × 720 and
+1024 × 768. Each of the 24 browser checks measured a centered introduction divider
+and zero horizontal overflow. A separate narrow probe verified all six routes
+at 768, 390 and 360px.
+Gallery evidence records all measured positions, responsive sources and order.
+The peak startup CLS was 0.018641. No manual playback requests occurred during
+startup or scroll-through. The automatic gallery loops loaded when visible.
+
+All eight new YouTube placements played through the rendered controls with
+HTTP 200 responses and advancing playback within 0.026 seconds of the media
+start. Native links have no offset, and opening a second player replaces the
+first. The registry generates reciprocal local navigation across all ten
+detail pages, including wraparound. DreadArmilla retains the audited 77 tasks
+and numbering, and the shared lightbox plays its animated artwork silently
+without controls and restores focus on close.
+
+Strict checks and all 110 Chromium tests passed. The production build emitted
+867 files totaling 342,274,257 bytes. A source snapshot without the private
+library emitted 867 files totaling 342,274,245 bytes. The ignored
+`asset-library/milestone-6-review/SIDE-PROJECTS-REPORT.md` contains the 24
+comparisons, per-route transfer measurements and manual checklist.
+
+### Milestone 6.4 native playback refinement
+
+The owner accepted DreadArmilla, Neon Break, Dummy Insomnia, Toy Mania,
+Traffic Jam, Yell Out For Survival, the full ten-project navigation ring, and
+the site-wide playback refinement. Native YouTube controls, including
+platform-provided overlays and links, are accepted as the final design.
+Milestone 6.4 is closed. Focused Chromium checks passed
+33 tests, and the full suite passed all 110. The keyboard and native-control
+probe verified EasyLife activation, pause and resume, teardown on close, and
+focus restoration. Strict checks passed and the production build emitted 867
+files totaling 342,273,337 bytes. The final private-library-independent build
+emitted 867 files totaling 342,273,335 bytes. Before-and-after evidence is in the ignored
+`asset-library/milestone-6-review/PLAYBACK-REFINEMENT.md`.

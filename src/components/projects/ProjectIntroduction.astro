@@ -1,17 +1,32 @@
 ﻿---
-interface Field { label: string; lines: readonly string[]; href?: string; list?: boolean; }
+interface Field {
+  label: string;
+  lines: readonly string[];
+  href?: string;
+  list?: boolean | 'ordered';
+  groups?: readonly { label: string; lines: readonly string[]; ordered?: boolean }[];
+}
 interface Props { overview: readonly Field[]; metadata: readonly Field[]; }
 const { overview, metadata } = Astro.props;
 ---
 <div class="project-introduction">
   {[overview, metadata].map((group) => (
     <div class="project-facts">
-      {group.map(({ label, lines, href, list }) => (
+      {group.map(({ label, lines, href, list, groups }) => (
         <section>
           <h2>{label}</h2>
-          {href ? <a {href}>{lines[0]}</a> : list ? (
+          {href ? <a {href}>{lines[0]}</a> : list === 'ordered' ? (
+            <ol>{lines.map((line) => <li>{line}</li>)}</ol>
+          ) : list ? (
             <ul>{lines.map((line) => <li>{line}</li>)}</ul>
           ) : lines.map((line) => <p>{line}</p>)}
+          {groups?.map((group) => (
+            <>
+              <h3>{group.label}</h3>
+              {group.ordered ? <ol>{group.lines.map((line) => <li>{line}</li>)}</ol>
+                : group.lines.map((line) => <p>{line}</p>)}
+            </>
+          ))}
         </section>
       ))}
     </div>

@@ -3,8 +3,13 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import ProjectVideoIsland from './ProjectVideoIsland';
 import ProjectSection from './ProjectSection.astro';
-const { items } = Astro.props as { items: readonly { id: string; title: string; image: ImageMetadata }[] };
+const { items, title = 'VIDEOS', paired = false } = Astro.props as {
+  items: readonly { id: string; title: string; image?: ImageMetadata }[];
+  title?: string;
+  paired?: boolean;
+};
 const prepared = await Promise.all(items.map(async ({ id, title, image }) => {
+  if (!image) return { id, title };
   const [poster, thumbnail] = await Promise.all([
     getImage({ src: image, width: Math.min(image.width, 1280), format: 'webp', quality: 88 }),
     getImage({ src: image, width: 240, format: 'webp', quality: 80 }),
@@ -14,6 +19,19 @@ const prepared = await Promise.all(items.map(async ({ id, title, image }) => {
     thumbnail: { src: thumbnail.src, width: Number(thumbnail.attributes.width), height: Number(thumbnail.attributes.height) } };
 }));
 ---
-<ProjectSection title="VIDEOS">
-  <ProjectVideoIsland label="Gameplay videos" items={prepared} client:visible />
+<ProjectSection {title}>
+  {paired ? (
+    <div class="project-video-pair">
+      {prepared.map((video) => (
+        <div>
+          <h3>{video.title}</h3>
+          <ProjectVideoIsland label={video.title} items={[video]} client:visible />
+        </div>
+      ))}
+    </div>
+  ) : items.length === 1 ? (
+    <div class="project-video-single">
+      <ProjectVideoIsland label="Gameplay videos" items={prepared} client:visible />
+    </div>
+  ) : <ProjectVideoIsland label="Gameplay videos" items={prepared} client:visible />}
 </ProjectSection>

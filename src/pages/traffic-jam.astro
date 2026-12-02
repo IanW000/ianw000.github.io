@@ -1,0 +1,13 @@
+---
+import ProjectPageLayout from '../components/projects/ProjectPageLayout.astro';
+import ProjectIntroduction from '../components/projects/ProjectIntroduction.astro';
+import ProjectVideos from '../components/projects/ProjectVideos.astro';
+import ProjectScreenshots from '../components/projects/ProjectScreenshots.astro';
+import { sideScreenshotLayouts } from '../data/projects/sideScreenshotLayouts';
+import { overview, metadata, videos, screenshots } from '../data/projects/traffic-jam';
+---
+<ProjectPageLayout id="traffic-jam" title="TRAFFIC JAM">
+  <ProjectIntroduction {overview} {metadata} />
+  <ProjectVideos items={videos} paired />
+  <ProjectScreenshots sources={screenshots} detailedImages measuredLayout={sideScreenshotLayouts['traffic-jam']} />
+</ProjectPageLayout>

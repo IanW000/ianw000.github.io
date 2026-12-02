@@ -70,3 +70,11 @@ OYA Black Arts Coalition opens `https://oyablackarts.org/` in a new tab. Taoyou 
 ### Local project detail routing
 
 Scotty now resolves at `/scotty/`. The approved official external link is `https://www.scotty.game/`. The detail-page registry points its Previous and Next actions to `/tigercat-simulator/` and `/neon-flash/`. Their reciprocal detail links point to `/scotty/`. The temporary Game and Home inventory remains frozen until the Milestone 6.6 migration.
+
+Milestone 6.4 adds `/dreadarmilla/`, `/neon-break/`, `/dummy-insomnia/`,
+`/toy-mania/`, `/traffic-jam/` and `/yell-out-for-survival/`. All ten detail
+pages now have local registry-driven neighbors. Yell Out For Survival wraps
+back to Other, and Other points back to Yell Out For Survival. The Yell Out
+For Survival itch.io pathname retains the audited spelling
+`/yell-out-for-survivial`. The Home and Game listing destinations stay on the
+temporary Wix inventory until 6.6.

@@ -1,0 +1,15 @@
+---
+import ProjectPageLayout from '../components/projects/ProjectPageLayout.astro';
+import ProjectIntroduction from '../components/projects/ProjectIntroduction.astro';
+import DoneListSection from '../components/projects/DoneListSection.astro';
+import ProjectVideos from '../components/projects/ProjectVideos.astro';
+import ProjectScreenshots from '../components/projects/ProjectScreenshots.astro';
+import { sideScreenshotLayouts } from '../data/projects/sideScreenshotLayouts';
+import { overview, metadata, phases, videos, screenshots } from '../data/projects/yell-out-for-survival';
+---
+<ProjectPageLayout id="yell-out-for-survival" title="YELL OUT FOR SURVIVAL">
+  <ProjectIntroduction {overview} {metadata} />
+  {phases.map((phase) => <DoneListSection title={phase.title} tasks={phase.tasks} />)}
+  <ProjectVideos items={videos} title="GAMEPLAY VIDEO" />
+  <ProjectScreenshots sources={screenshots} detailedImages measuredLayout={sideScreenshotLayouts['yell-out-for-survival']} />
+</ProjectPageLayout>
