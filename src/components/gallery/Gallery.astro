@@ -19,11 +19,16 @@ interface Props {
   carousel?: false | 'strip';
   photoHeight?: string;
   detailedImages?: boolean;
+  additionalThumbnailWidths?: readonly number[];
 }
 
-const { sources, homeMixed, measuredLayout, detailedImages, ...gallery } = Astro.props;
+const { sources, homeMixed, measuredLayout, detailedImages, additionalThumbnailWidths = [], ...gallery } = Astro.props;
 const homeLayout = homeMixed ? getHomeGalleryLayout() : undefined;
 const layout = homeLayout ?? measuredLayout;
+const defaultThumbnailWidths = detailedImages ? [480, 640, 960, 1280, 1440, 1920]
+  : gallery.captionedColumns ? [480, 960, 1440, 1920]
+    : layout || gallery.carousel ? [480, 960, 1440] : [480, 960];
+const thumbnailCandidates = [...defaultThumbnailWidths, ...additionalThumbnailWidths].sort((a, b) => a - b);
 if (layout && sources.length !== layout.items.length) {
   throw new Error('The gallery requires one measured slot per artwork.');
 }
@@ -33,10 +38,7 @@ const items: GalleryItem[] = await Promise.all(sources.map(async ({ image, displ
     const result = await getImage({ src: image, width, format, quality });
     return { src: result.src, width, height: Math.round(image.height * width / image.width) };
   };
-  const thumbnailWidths = [...new Set((detailedImages ? [480, 640, 960, 1280, 1440, 1920]
-    : gallery.captionedColumns ? [480, 960, 1440, 1920]
-      : layout || gallery.carousel ? [480, 960, 1440] : [480, 960])
-    .map((width) => Math.min(width, image.width)))];
+  const thumbnailWidths = [...new Set(thumbnailCandidates.map((width) => Math.min(width, image.width)))];
   const displayWidth = Math.max(1, Math.round(image.width * Math.min(1, displayLongEdge / Math.max(image.width, image.height))));
   const [variants, display] = await Promise.all([
     Promise.all(thumbnailWidths.map((width) => render(width, 'webp', detailedImages ? 92 : 80))),

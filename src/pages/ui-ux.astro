@@ -8,6 +8,7 @@ import { mobileApp, gameUI, gameUIGeometry } from '../data/mainGalleryArtwork';
 import '../styles/mainCollections.css';
 
 const gameLayout = measuredGalleryLayout(gameUIGeometry.slice(0, 3), 80);
+const additionalThumbnailWidths = [768];
 const wide = mixedGalleryBand('wide', stack(
   row(stack(row(0, 1), 2), stack(3, 4)),
   row(stack(5, 6), stack(7, row(8, 9))),
@@ -27,7 +28,7 @@ for (const [index, item] of gameLayout.items.entries()) {
       <h2 id="mobile-ui" class="collection-heading primary-heading">MOBILE APP UI</h2>
       <div class="ui-body mobile-body">
         <Gallery label="Mobile App UI" sources={mobileApp} defaultContainerWidth={1360}
-          radius={20} captionedColumns />
+          radius={20} captionedColumns {additionalThumbnailWidths} />
       </div>
     </section>
     <section class="game-ui" aria-labelledby="game-ui">
@@ -38,7 +39,7 @@ for (const [index, item] of gameLayout.items.entries()) {
       </p>
       <div class="ui-body">
         <Gallery label="Game UI" sources={gameUI} defaultContainerWidth={1360}
-          measuredLayout={gameLayout} radius={20} />
+          measuredLayout={gameLayout} radius={20} {additionalThumbnailWidths} />
       </div>
     </section>
   </main>

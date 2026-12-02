@@ -1,5 +1,19 @@
 # Project status
 
+Milestone 8.2 is complete and owner-accepted.
+UI/UX now offers an intermediate 768px gallery thumbnail. Cold startup
+image transfer fell by 16.4% locally and 15.2% under throttling. Home
+hero scheduling, Graphic image loading, and gallery hydration retain
+their accepted behavior after comparative testing. Strict checks and
+all 137 Chromium tests passed. The standard build emitted 881 files
+totaling 343,132,772 bytes. The private-library-independent build passed.
+See the [experiment and verification report](MILESTONE_8_2_VERIFICATION.md).
+Milestone 8.3 awaits separate authorization. It carries forward
+DreadArmilla’s narrow-viewport CLS investigation, including font swap
+and header wrapping, and cross-browser compatibility checks. Preserve
+desktop-first layouts, narrow-width safeguards, media quality, gallery
+behavior, and the accepted transfer savings. Milestone 7 remains deferred.
+
 Milestone 8.1 audit and optimization planning is complete and owner-accepted.
 The clean starting revision was `d42bc71` on
 `feature/website-foundation`. The accepted Milestone 6 build and validation
@@ -8,7 +22,6 @@ the 15-route portfolio and inventoried 863 output files totaling 342.40 MB.
 No production source or media changed.
 See the [Milestone 8 roadmap](MILESTONE_8_ROADMAP.md) and
 [performance baseline](MILESTONE_8_PERFORMANCE_BASELINE.md).
-Milestone 8.2 awaits separate authorization. Milestone 7 remains deferred.
 
 Milestones 6.1–6.7 and the overall Milestone 6 are complete and owner-accepted.
 All 15 portfolio routes, including the ten project pages and their integrated

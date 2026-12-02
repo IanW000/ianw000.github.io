@@ -104,6 +104,26 @@ for (const width of [1024, 1280, 1440, 1920, 2560, 3440]) {
   });
 }
 
+for (const deviceScaleFactor of [1, 2]) {
+  test.describe(`UI/UX display density ${deviceScaleFactor}`, () => {
+    test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor });
+
+    test('the app posters choose a candidate that meets rendered pixel demand', async ({ page }) => {
+      await page.goto('/ui-ux/');
+      const region = page.getByRole('region', { name: 'Mobile App UI', exact: true });
+      for (const name of ['EasyLife', 'Best Taste']) {
+        const image = region.getByRole('img', { name, exact: true });
+        await expect.poll(() => image.evaluate((element: HTMLImageElement) => {
+          if (!element.complete || !element.naturalWidth) return 0;
+          const selected = element.srcset.split(',').map((candidate) => candidate.trim().split(/\s+/))
+            .find(([src]) => new URL(src, location.href).href === element.currentSrc);
+          return parseInt(selected?.[1] ?? '0', 10);
+        })).toBe(deviceScaleFactor === 1 ? 768 : 1440);
+      }
+    });
+  });
+}
+
 test('About preserves public section labels and uses a native contact target', async ({ page }) => {
   await page.goto('/about/#contact');
   const linkedin = page.getByRole('link', { name: 'LinkedIn', exact: true });

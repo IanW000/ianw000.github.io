@@ -448,4 +448,14 @@ and Wix showcase continuity remain subject to their approval gates.
 
 See the [performance baseline](MILESTONE_8_PERFORMANCE_BASELINE.md) and
 [approved optimization principles](MILESTONE_8_ROADMAP.md). Milestone 8.1 is
-closed. Milestone 8.2 awaits separate authorization.
+closed.
+
+### Milestone 8.2 owner acceptance
+
+The owner accepted the 768px thumbnail candidate for both UI/UX galleries
+and passed all manual checks for desktop and ultrawide image quality,
+lightbox behavior, keyboard focus restoration, and native showcase playback.
+The final verification passed strict Astro and TypeScript checks and all 137
+Chromium tests. The standard build emitted 881 files and 343,132,772 bytes.
+The private-library-independent build emitted 881 files and 343,132,763 bytes.
+Milestone 8.2 is closed. See the [verification report](MILESTONE_8_2_VERIFICATION.md).

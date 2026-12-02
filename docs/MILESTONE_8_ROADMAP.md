@@ -1,12 +1,14 @@
 # Milestone 8 release readiness roadmap
 
-Milestone 8.1 is complete and owner-accepted. Implementation requires
-separate authorization. The release remains desktop-first. Preserve basic
+Milestones 8.1 and 8.2 are complete and owner-accepted. Milestone 8.3
+requires separate authorization. The release remains desktop-first. Preserve basic
 narrow navigation, keyboard access, and overflow safeguards. Milestone 7
 remains deferred. Publishing, DNS changes, and Wix cancellation remain in
 Milestone 9 under separate authorization.
 
 [Performance and release baseline](MILESTONE_8_PERFORMANCE_BASELINE.md)
+
+[Accepted 8.2 optimization and rejected experiments](MILESTONE_8_2_VERIFICATION.md)
 
 ## Owner-approved optimization principles
 
@@ -38,7 +40,7 @@ Milestone 9 under separate authorization.
 
 | Stage | Scope and dependencies | Deliverables and acceptance | Owner gate |
 | --- | --- | --- | --- |
-| 8.1 — Audit and planning | Use the accepted 6.7 baseline to inventory production assets, profile cold loads, and assess release dependencies. | Reproducible baseline, evidence-backed backlog, measurable comparison protocol, and release decisions. | Audit and roadmap accepted. Starting 8.2 requires separate authorization. |
+| 8.1 — Audit and planning | Use the accepted 6.7 baseline to inventory production assets, profile cold loads, and assess release dependencies. | Reproducible baseline, evidence-backed backlog, measurable comparison protocol, and release decisions. | Audit and roadmap accepted. |
 | 8.2 — Performance and resources | Use the 8.1 scenarios. Try small scheduling, sizing, and hydration changes first. Evaluate encodes as separate experiments. | Compare at least three cold samples per target and profile. Keep improvements outside baseline variability, preserve artwork and interaction quality, and keep opt-in playback requests at zero before activation. | Approve changes to source media or encodes and any appearance or timing trade-off. Accept measured results before establishing a new baseline. |
 | 8.3 — Stability and compatibility | Use the approved 8.2 changes and 8.1 shift evidence. Reproduce issues before changing code. | Run the compatibility matrix. Target CLS ≤0.1 at desktop references and the diagnosed 390px case. Verify overflow, native Contact clamping, and playback and focus. | Review browser exceptions and changes to accepted narrow or desktop layout. |
 | 8.4 — Accessibility and SEO | Confirm core behavior and choose release origin and route policy before generating metadata. | Automated rules plus manual keyboard and screen-reader checks on representative states. Close WCAG 2.2 AA findings that block core tasks. Verify PDF reading and link order, metadata, and sitemap consistency. | Approve canonical origin, descriptions, share artwork, fixture policy, and any approved-content replacements. |
