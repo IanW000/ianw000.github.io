@@ -31,7 +31,7 @@ test('Graphic lightbox continues from the original photographs through the resto
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/graphic/');
   const sideProjects = page.getByRole('region', { name: 'Graphic Side Projects' });
-  const titles = ['Photography3', 'line1 after effect.jpg', 'color2.jpg', 'IMGP4073.JPG', 'IMGP4233.JPG'];
+  const titles = ['Photography3', 'line1 after effect', 'color2', 'IMGP4073', 'IMGP4233'];
   const artwork = sideProjects.locator('[data-gallery-item]');
   expect((await artwork.evaluateAll((tiles) => tiles.map((tile) => tile.getAttribute('aria-label')))).slice(-5))
     .toEqual(titles.map((title) => `View ${title}`));
@@ -50,7 +50,7 @@ test('Graphic lightbox continues from the original photographs through the resto
   }
   await expect(next).toBeDisabled();
   await viewer.getByRole('button', { name: 'Previous', exact: true }).click();
-  await expect(settled.getByRole('img', { name: 'IMGP4073.JPG', exact: true })).toBeVisible();
+  await expect(settled.getByRole('img', { name: 'IMGP4073', exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(first).toBeFocused();
 });
@@ -132,7 +132,9 @@ test('published UI presentation preserves portrait playback and never preloads i
   const viewer = page.getByRole('dialog');
   await expect(viewer.getByRole('heading', { name: 'EasyLife' })).toBeVisible();
   expect(playback).toEqual([]);
-  await viewer.getByRole('button', { name: 'Play EasyLife' }).click();
+  const play = viewer.getByRole('button', { name: 'Play EasyLife' });
+  await expect(play).toHaveText('');
+  await play.click();
   const video = viewer.locator('video');
   await expect.poll(() => video.evaluate((e: HTMLVideoElement) => [e.videoWidth, e.videoHeight])).toEqual([702, 1522]);
   expect(playback.every((path) => path.endsWith('/ux-m-02.mp4'))).toBe(true);
@@ -159,7 +161,9 @@ test('the approved Maxverse embed preserves its start cue and waits for Play', a
   await carousel.getByRole('link', { name: /View .*Maxverse/ }).click();
   const viewer = page.getByRole('dialog');
   expect(embeds).toEqual([]);
-  await viewer.getByRole('button', { name: /Play .*Maxverse/ }).click();
+  const play = viewer.getByRole('button', { name: /Play .*Maxverse/ });
+  await expect(play).toHaveText('');
+  await play.click();
   await expect(viewer.locator('iframe')).toHaveAttribute('src', /VEuda9mUihQ.*start=48/);
   await expect.poll(() => embeds.length).toBe(1);
   await viewer.getByRole('button', { name: 'Close' }).click();

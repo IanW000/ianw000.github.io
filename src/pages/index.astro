@@ -1,4 +1,5 @@
 ---
+import DirectionalArrow from "../components/DirectionalArrow.astro";
 import Gallery from '../components/gallery/Gallery.astro';
 import HomeHero from '../components/HomeHero.astro';
 import HomeProject from '../components/HomeProject.astro';
@@ -19,7 +20,7 @@ import '../styles/home.css';
       <h2 id="games-title" class="section-heading games-heading" data-home-section="games-heading">GAME DEVELOPMENT</h2>
       {homeProjects.map((project) => <HomeProject {project} />)}
       <div class="all-link all-games" data-home-section="all-games">
-        <a href="/game/">VIEW ALL GAMES <span class="home-arrow" aria-hidden="true"><span></span></span></a>
+        <a href="/game/">VIEW ALL GAMES <DirectionalArrow /></a>
       </div>
     </section>
     <section aria-labelledby="graphic-title">
@@ -30,7 +31,7 @@ import '../styles/home.css';
         </div>
       </div>
       <div class="all-link all-graphic" data-home-section="all-graphic">
-        <a href="/graphic/">VIEW ALL GRAPHIC WORKS <span class="home-arrow" aria-hidden="true"><span></span></span></a>
+        <a href="/graphic/">VIEW ALL GRAPHIC WORKS <DirectionalArrow /></a>
       </div>
     </section>
   </main>
@@ -67,6 +68,6 @@ import '../styles/home.css';
     .all-link { min-height: 120px; padding-top: 24px; }
     .all-games::before { top: 0; }
     .all-link a { gap: 10px; }
-    .all-link .home-arrow { width: 42px; height: 36px; }
+    .all-link :global(.home-arrow) { width: 42px; height: 36px; }
   }
 </style>

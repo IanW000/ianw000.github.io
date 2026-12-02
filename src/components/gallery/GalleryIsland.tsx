@@ -1,8 +1,11 @@
-import { useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { RowsPhotoAlbum, type Photo, type RowsPhotoAlbumProps } from 'react-photo-album';
 import SSR from 'react-photo-album/ssr';
 import 'react-photo-album/rows.css';
 import GalleryLightbox from './GalleryLightbox';
+import ProfessionalPhotoCarousel from './ProfessionalPhotoCarousel';
+import AnimatedArtwork from './AnimatedArtwork';
+import { mediaTitle } from './mediaTitle';
 import type { GalleryItem, GalleryLayout } from './galleryTypes';
 import { observeGalleryReveal } from './galleryReveal';
 import styles from './gallery.module.css';
@@ -19,7 +22,7 @@ interface Props {
   homeLayout?: GalleryLayout;
   measuredLayout?: GalleryLayout;
   captions?: boolean;
-  carousel?: boolean;
+  carousel?: boolean | 'strip';
 }
 
 function ContinuousRows<T extends Photo>({ breakpoints: _breakpoints, ...props }: RowsPhotoAlbumProps<T>) {
@@ -28,15 +31,24 @@ function ContinuousRows<T extends Photo>({ breakpoints: _breakpoints, ...props }
 }
 
 export default function GalleryIsland({
-  label, items, defaultContainerWidth, ssrWidths, spacing = 20, radius = 0, targetRowHeight = 260, reveal = true,
+  label, items: sources, defaultContainerWidth, ssrWidths, spacing = 20, radius = 0, targetRowHeight = 260, reveal = true,
   homeLayout, measuredLayout, captions = false, carousel = false,
 }: Props) {
   const mixedLayout = homeLayout ?? measuredLayout;
+  const items = useMemo(() => sources.map((item) => ({
+    ...item, title: mediaTitle(item.title), alt: mediaTitle(item.alt),
+  })), [sources]);
   const [index, setIndex] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLAnchorElement | null>(null);
   const track = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState(0);
+
+  function renderPoster(item: GalleryItem, poster: ReactNode, enabled = true) {
+    return item.animation
+      ? <AnimatedArtwork animation={item.animation} enabled={!open && enabled}>{poster}</AnimatedArtwork>
+      : poster;
+  }
 
   function moveSlide(next: number) {
     const box = track.current;
@@ -53,11 +65,12 @@ export default function GalleryIsland({
     if (playback?.kind === 'youtube') return `https://www.youtube.com/watch?v=${playback.id}${playback.start ? `&t=${playback.start}s` : ''}`;
     return item.display.src;
   }
-  function openArtwork(event: MouseEvent<HTMLAnchorElement>, index: number) {
+  function openArtwork(event: MouseEvent<HTMLAnchorElement>, index: number, returnTarget = event.currentTarget) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey
       || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    trigger.current = event.currentTarget;
+    event.currentTarget.dispatchEvent(new Event('gallery-viewer-open', { bubbles: true }));
+    trigger.current = returnTarget;
     setIndex(index);
     setOpen(true);
   }
@@ -83,7 +96,8 @@ export default function GalleryIsland({
         render={{
           track: (props) => <div {...props} data-gallery-row="" />,
           image: (props, { photo }) => (
-            <img {...props} srcSet={photo.srcSet?.map(({ src, width }) => `${src} ${width}w`).join(', ')} />
+            renderPoster(items[photo.index],
+              <img {...props} srcSet={photo.srcSet?.map(({ src, width }) => `${src} ${width}w`).join(', ')} />)
           ),
           link: (props, { photo }) => (
             <a {...props} ref={reveal ? observeGalleryReveal : undefined} data-gallery-item={photo.key}
@@ -95,7 +109,9 @@ export default function GalleryIsland({
 
   return (
     <div role="region" aria-label={label} className={styles.gallery} style={{ '--gallery-radius': `${radius}px` } as CSSProperties}>
-      {carousel ? (
+      {carousel === 'strip' ? (
+        <ProfessionalPhotoCarousel items={items} viewerOpen={open} openArtwork={openArtwork} />
+      ) : carousel ? (
         <div className={styles.mediaCarousel} aria-label="Video carousel">
           <div className={styles.carouselTrack} ref={track} onScroll={(event) => {
             const box = event.currentTarget;
@@ -104,8 +120,10 @@ export default function GalleryIsland({
             {items.map((item, index) => (
               <a key={item.id} href={destination(item)} aria-label={`View ${item.title}`}
                 data-gallery-item={item.id} onClick={(event) => openArtwork(event, index)}>
-                <img src={item.thumbnail.src} srcSet={item.thumbnailVariants?.map(({ src, width }) => `${src} ${width}w`).join(', ')}
-                  sizes="85vw" alt={item.alt} width={item.thumbnail.width} height={item.thumbnail.height} loading="lazy" />
+                {renderPoster(item, <img src={item.thumbnail.src}
+                  srcSet={item.thumbnailVariants?.map(({ src, width }) => `${src} ${width}w`).join(', ')}
+                  sizes="85vw" alt={item.alt} width={item.thumbnail.width} height={item.thumbnail.height} loading="lazy" />,
+                  slide === index)}
                 <span>{item.title}</span>
               </a>
             ))}
@@ -134,9 +152,9 @@ export default function GalleryIsland({
                   style={lengths as CSSProperties} ref={reveal ? observeGalleryReveal : undefined}
                   onClick={(event) => openArtwork(event, index)}>
                   {captions && <span className={styles.tileCaption}>{title}</span>}
-                  <img src={thumbnail.src} width={thumbnail.width} height={thumbnail.height} alt={alt}
+                  {renderPoster(items[index], <img src={thumbnail.src} width={thumbnail.width} height={thumbnail.height} alt={alt}
                     srcSet={thumbnailVariants?.map(({ src, width }) => `${src} ${width}w`).join(', ')}
-                    sizes={sizes} loading="lazy" decoding="async" />
+                    sizes={sizes} loading="lazy" decoding="async" />)}
                 </a>
               );
             })}

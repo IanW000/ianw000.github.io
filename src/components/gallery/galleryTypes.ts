@@ -15,11 +15,14 @@ export interface GalleryItem {
   title: string;
   description?: string;
   alt: string;
+  animation?: GalleryAnimation;
   playback?: GalleryPlayback;
 }
 
+export type GalleryAnimation = { kind: 'mp4' | 'image'; src: string };
+
 export type GalleryPlayback =
-  | { kind: 'mp4'; src: string; width: number; height: number }
+  | { kind: 'mp4'; src: string; width: number; height: number; loop?: boolean }
   | { kind: 'youtube'; id: string; start?: number; width: number; height: number };
 
 export interface GallerySource {
@@ -30,6 +33,7 @@ export interface GallerySource {
   alt: string;
   displayFormat?: 'webp' | 'png';
   displayLongEdge?: number;
+  animation?: GalleryAnimation;
   playback?: GalleryPlayback;
 }
 

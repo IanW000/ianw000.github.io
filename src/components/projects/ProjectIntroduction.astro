@@ -1,0 +1,19 @@
+﻿---
+interface Field { label: string; lines: readonly string[]; href?: string; list?: boolean; }
+interface Props { overview: readonly Field[]; metadata: readonly Field[]; }
+const { overview, metadata } = Astro.props;
+---
+<div class="project-introduction">
+  {[overview, metadata].map((group) => (
+    <div class="project-facts">
+      {group.map(({ label, lines, href, list }) => (
+        <section>
+          <h2>{label}</h2>
+          {href ? <a {href}>{lines[0]}</a> : list ? (
+            <ul>{lines.map((line) => <li>{line}</li>)}</ul>
+          ) : lines.map((line) => <p>{line}</p>)}
+        </section>
+      ))}
+    </div>
+  ))}
+</div>

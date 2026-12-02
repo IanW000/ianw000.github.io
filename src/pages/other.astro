@@ -1,0 +1,15 @@
+﻿---
+import { Image } from 'astro:assets';
+import ProjectPageLayout from '../components/projects/ProjectPageLayout.astro';
+import MiniProjectSection from '../components/projects/MiniProjectSection.astro';
+import { bombermanRepository } from '../data/projects/registry';
+import { otherArtwork, otherIntroduction, miniProjects } from '../data/projects/representative';
+---
+<ProjectPageLayout id="other" title="OTHER">
+  <div class="project-other-intro">
+    <div>{otherIntroduction.map((paragraph) => <p>{paragraph}</p>)}</div>
+    <Image src={otherArtwork} alt="Joystick" widths={[480, 960]} sizes="(min-width: 768px) 50vw, 100vw" format="webp" />
+  </div>
+  {miniProjects.map((project, index) => <MiniProjectSection {...project}
+    repository={index === 0 ? bombermanRepository : project.repository} />)}
+</ProjectPageLayout>

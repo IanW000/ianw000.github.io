@@ -1,0 +1,15 @@
+﻿---
+import ProjectPageLayout from '../components/projects/ProjectPageLayout.astro';
+import ProjectIntroduction from '../components/projects/ProjectIntroduction.astro';
+import DoneListSection from '../components/projects/DoneListSection.astro';
+import ProjectVideos from '../components/projects/ProjectVideos.astro';
+import ProjectScreenshots from '../components/projects/ProjectScreenshots.astro';
+import { neonScreenshotLayout } from '../data/projects/neonScreenshotLayout';
+import { neonOverview, neonMetadata, neonDone, neonVideos, neonScreens } from '../data/projects/representative';
+---
+<ProjectPageLayout id="neon-flash" title="NEON FLASH">
+  <ProjectIntroduction overview={neonOverview} metadata={neonMetadata} />
+  <DoneListSection tasks={neonDone} />
+  <ProjectVideos items={neonVideos} />
+  <ProjectScreenshots sources={neonScreens} detailedImages measuredLayout={neonScreenshotLayout} />
+</ProjectPageLayout>

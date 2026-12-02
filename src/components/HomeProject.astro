@@ -1,4 +1,5 @@
 ---
+import DirectionalArrow from "./DirectionalArrow.astro";
 import { Image } from 'astro:assets';
 import type { HomeProject } from '../data/homeProjects';
 
@@ -22,7 +23,7 @@ const { id, title, href, number, genre, role, quote, paragraphs, image, alt } = 
     {project.ruleTop !== undefined && <span class="rule" style={`--rule-top:${project.ruleTop}px`} aria-hidden="true"></span>}
     <div class="title-row">
       <h3 id={id}><a href={href}>{title}</a></h3>
-      <a class="home-arrow" href={href} aria-label={`View ${title}`}><span aria-hidden="true"></span></a>
+      <DirectionalArrow as="a" {href} label={`View ${title}`} />
     </div>
     <p class="role">{role}</p>
     <div class="description">
@@ -79,7 +80,7 @@ const { id, title, href, number, genre, role, quote, paragraphs, image, alt } = 
     .details { min-height: 0; padding: 34px 20px 60px; }
     .rule { top: 100%; }
     .title-row { gap: 16px; }
-    .title-row .home-arrow { width: 46px; height: 38px; }
+    .title-row :global(.home-arrow) { width: 46px; height: 38px; }
     h3 { font-size: clamp(26px, 6vw, 42px); line-height: 1.15; }
     .role { margin-top: 22px; }
     .description { margin-top: 28px; }

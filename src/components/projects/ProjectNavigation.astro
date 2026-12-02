@@ -1,0 +1,10 @@
+---
+import DirectionalArrow from "../DirectionalArrow.astro";
+import { previewProjectDestination, projectNeighbors, type ProjectId } from '../../data/projects/registry';
+const { id } = Astro.props as { id: ProjectId };
+const { previous, next } = projectNeighbors(id);
+---
+<nav class="project-navigation" aria-label="Project navigation">
+  <a href={previewProjectDestination(previous[0])} aria-label={`Previous Game: ${previous[1]}`}><DirectionalArrow previous /> Previous Game</a>
+  <a href={previewProjectDestination(next[0])} aria-label={`Next Game: ${next[1]}`}>Next Game <DirectionalArrow /></a>
+</nav>

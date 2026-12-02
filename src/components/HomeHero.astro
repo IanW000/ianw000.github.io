@@ -1,4 +1,5 @@
 ---
+import DirectionalArrow from "./DirectionalArrow.astro";
 import { Image } from 'astro:assets';
 import poster from '../assets/home/hero-poster.jpg';
 import transition from '../assets/home/hero-transition.png';
@@ -23,18 +24,20 @@ import { introduction } from '../data/homeIntroduction';
     </div>
   </div>
   <div class="featured">
-    {featuredProjects.map(({ title, year, category, href, image, alt }) => (
+    {featuredProjects.map(({ title, year, category, href, image, alt, thumbnailCrop }) => (
       <article class="featured-tile">
-        <a class="thumbnail" href={href} aria-label={`View ${title} thumbnail`}>
-          <Image src={image} {alt} widths={[340, 680, 920]} sizes="(min-width: 1280px) 340px, (min-width: 768px) 28vw, 100vw"
-            format="webp" quality={86} />
+        <a class="thumbnail" href={href} aria-label={`View ${title} thumbnail`}
+          style={thumbnailCrop && { borderRadius: `${thumbnailCrop.radius}px`, overflow: 'hidden' }}>
+          <Image src={image} {alt} widths={thumbnailCrop?.widths ?? [340, 680, 920]}
+            sizes={thumbnailCrop?.sizes ?? '(min-width: 1280px) 340px, (min-width: 768px) 28vw, 100vw'}
+            style={thumbnailCrop && { objectPosition: thumbnailCrop.position }} format="webp" quality={86} />
         </a>
         <div class="tile-copy">
           <h2>{category}</h2>
           <p>{title} | {year}</p>
           <div class="tile-actions">
             <a class="tile-text-link" href={href}>View game</a>
-            <a class="home-arrow" href={href} aria-label={`View ${title}`}><span aria-hidden="true"></span></a>
+            <DirectionalArrow as="a" {href} label={`View ${title}`} />
           </div>
         </div>
       </article>
@@ -150,7 +153,7 @@ import { introduction } from '../data/homeIntroduction';
   .tile-copy p { margin-top: 28px; }
   .tile-actions { display: flex; align-items: center; gap: 12px; margin-top: 48px; }
   .tile-text-link { display: inline-flex; align-items: center; min-height: 40px; min-width: 119px; font-size: 20px; }
-  .tile-actions .home-arrow { width: 39px; height: 32px; }
+  .tile-actions :global(.home-arrow) { width: 39px; height: 32px; }
   @media (width >= 1024px) {
     .hero {
       --hero-inset: 61px;
@@ -186,6 +189,6 @@ import { introduction } from '../data/homeIntroduction';
     .tile-copy h2, .tile-copy p, .tile-text-link { font-size: 15px; }
     .tile-copy p, .tile-actions { margin-top: 10px; }
     .tile-text-link { min-width: 0; }
-    .tile-actions .home-arrow { flex: none; }
+    .tile-actions :global(.home-arrow) { flex: none; }
   }
 </style>

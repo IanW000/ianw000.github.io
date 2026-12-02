@@ -74,3 +74,25 @@ The scoped About refinement restores the experience hierarchy and shared grid, o
 The owner accepted Game, Graphic with all 29 Side Projects artworks, UI/UX and mixed-media playback, and About including the final experience grid, Contact styling and company link corrections. The latest strict Astro and TypeScript checks and all 87 Chromium tests passed. The final production build emitted 463 files totaling 265,816,062 bytes. The four-width Contact measurements confirmed the label baseline and the 8px phone icon shift. A separate private-library-free build passed before the final Contact CSS-only adjustment. [Final acceptance evidence](ACCEPTANCE_CRITERIA.md#milestone-5-final-owner-acceptance).
 
 Milestone 6 — Individual Project Pages is next. Replace all temporary Wix project links before domain cutover and plan Other as a mini-project collection at the proposed `/other/` route. Dedicated mobile and responsive design remains deferred. The broader external-link reliability and safety audit remains in Milestone 8. The original intermittent JavaScript-disabled Contact offset remains documented with its cause unconfirmed.
+
+## Milestone 6.1 planning checkpoint
+
+The clean starting revision was `261bd3f` on `feature/website-foundation`. The accepted baseline remains 87 Chromium tests and 463 production files totaling 265,816,062 bytes. The four-width audit verified all ten Wix routes. The owner-confirmed circular navigation order, shared component and spacing proposal, publication review, and remaining playback evidence gaps are documented in the [technical plan](MILESTONE_6_TECHNICAL_PLAN.md). The local audit and asset evidence remain Git-ignored. Implementation is pending owner approval and separate asset clearance.
+
+## Milestone 6.2 representative checkpoint
+
+The owner approved the 6.1 plan and the verified audited asset placements. The initial shared Project components are implemented on Neon Flash, Tigercat Simulator and Other. Other's legacy alias is static. All Milestone 6 YouTube sources are normalized for playback from 00:00, with 20 known placements. See the [technical plan](MILESTONE_6_TECHNICAL_PLAN.md#owner-approval-and-milestone-62-representative-implementation) for confirmed link corrections, approved sources, asset reconciliation and scope. Remaining projects and the Home/Game destination switch are deferred to their approved stages.
+
+### Representative refinement checkpoint
+
+The owner accepted the shared architecture and Done List internals. The requested divider, navigation, control, media-quality and carousel refinements are implemented. Strict checks, both production builds and 95 Chromium tests passed. Representative visual acceptance remains the next action before any further project reconstruction.
+
+The final representative refinement now centers the introduction divider, aligns the Done List, restores the nine-item mixed screenshot composition and renders automatic animated artwork without player controls. Media titles use the shared extension normalization rule. Browser crops verify the shared Home directional arrow on project navigation. The 98-test suite and both builds passed. The next action is owner re-acceptance of the representative refinements.
+
+## Milestone 6.2 owner acceptance and Home closure check
+
+The owner accepted Neon Flash, Tigercat Simulator and Other, the shared layout and heading bands, centered introduction and 56-task Done List, mixed gallery, manual video icons, automatic artwork loops, media title rule, professional carousel, Home-style arrows, circular project registry, and the legacy Other alias. The owner accepts softness from the 600–800px animation originals and the documented narrower Wix gallery approximations caused by widget virtualization.
+
+The remaining closure check is owner approval of the Home Tigercat thumbnail correction. The original F02 JPEG matched the approved source byte-for-byte. The Home card now reproduces its left-biased Wix crop with a desktop derivative sized for actual cover rendering. No later project routes or destination migration were started.
+
+Final verification passed strict checks and 99 Chromium tests. Both production builds emitted 555 files and 283,877,826 bytes. The comparison packet is in the ignored representative report. The working tree is ready for the owner's manual commit once the thumbnail is accepted. Milestone 6.3 has not started.

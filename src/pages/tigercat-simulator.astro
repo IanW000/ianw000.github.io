@@ -1,0 +1,10 @@
+﻿---
+import ProjectPageLayout from '../components/projects/ProjectPageLayout.astro';
+import ProjectIntroduction from '../components/projects/ProjectIntroduction.astro';
+import ProjectScreenshots from '../components/projects/ProjectScreenshots.astro';
+import { tigercatOverview, tigercatMetadata, tigercatScreens } from '../data/projects/representative';
+---
+<ProjectPageLayout id="tigercat-simulator" title="Tigercat Forestry Simulator">
+  <ProjectIntroduction overview={tigercatOverview} metadata={tigercatMetadata} />
+  <ProjectScreenshots sources={tigercatScreens} carousel />
+</ProjectPageLayout>

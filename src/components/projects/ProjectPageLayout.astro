@@ -1,0 +1,18 @@
+﻿---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import PortfolioFooter from '../PortfolioFooter.astro';
+import ProjectNavigation from './ProjectNavigation.astro';
+import type { ProjectId } from '../../data/projects/registry';
+import '../../styles/projects.css';
+
+interface Props { id: ProjectId; title: string; }
+const { id, title } = Astro.props;
+---
+<PortfolioLayout title={`${title} | Ian Wang Portfolio`} activeItem="game">
+  <main class="project-page">
+    <h1>{title}</h1>
+    <slot />
+    <ProjectNavigation {id} />
+  </main>
+  <PortfolioFooter />
+</PortfolioLayout>

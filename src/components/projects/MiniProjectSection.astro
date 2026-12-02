@@ -1,0 +1,20 @@
+﻿---
+import ProjectSection from './ProjectSection.astro';
+import ProjectVideoIsland from './ProjectVideoIsland';
+const { title, paragraphs, repository, video } = Astro.props as {
+  title: string; paragraphs: readonly string[]; repository: string; video: string;
+};
+---
+<ProjectSection {title}>
+  <div class="mini-project">
+    <div>
+      <h3>BRIEF DESCRIPTION</h3>
+      <a href={repository}>{repository}</a>
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <div>
+      <h3>DEMO</h3>
+      <ProjectVideoIsland client:visible label={title} items={[{ id: video, title }]} />
+    </div>
+  </div>
+</ProjectSection>

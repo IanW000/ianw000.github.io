@@ -123,3 +123,7 @@ The owner separately cleared four additional Graphic Side Projects photographs d
 ### About Contact font
 
 The focused Wix inspection identified TypeTogether Bree Thin Oblique through the `bree-w01-thin-oblique` and `bree-w05-thin-oblique` aliases. The owner approved Arial Italic as the final Contact typeface. The site uses the system font and Bree acquisition is closed.
+
+### Home Tigercat thumbnail framing
+
+F02 remains the exact approved 1280 × 720 Wix JPEG. The archived Wix transform cropped x=18, y=0, width=1119 and height=720. Home now uses a capped left crop and a 390 × 219 desktop WebP candidate for the whole image under cover. The browser clips it into the existing tile. The Game listing continues to use its existing derivative and framing.

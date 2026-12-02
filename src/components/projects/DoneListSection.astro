@@ -1,0 +1,7 @@
+﻿---
+import ProjectSection from './ProjectSection.astro';
+const { tasks, title = 'DONE LIST' } = Astro.props as { tasks: readonly string[]; title?: string };
+---
+<ProjectSection {title}>
+  <ol class="project-done-list">{tasks.map((task) => <li>{task}</li>)}</ol>
+</ProjectSection>

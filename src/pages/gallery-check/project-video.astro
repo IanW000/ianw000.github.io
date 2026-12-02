@@ -1,0 +1,12 @@
+﻿---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import ProjectVideos from '../../components/projects/ProjectVideos.astro';
+import { neonVideos } from '../../data/projects/representative';
+import '../../styles/projects.css';
+---
+<PortfolioLayout title="Project Video Gallery Verification" activeItem="game">
+  <main class="project-page">
+    <h1>Project Video Gallery Verification</h1>
+    <ProjectVideos items={neonVideos} />
+  </main>
+</PortfolioLayout>

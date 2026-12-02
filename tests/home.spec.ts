@@ -275,3 +275,18 @@ test.describe('Home without JavaScript', () => {
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   });
 });
+test('Tigercat featured art preserves its Wix focal crop without changing DreadArmilla', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, height] of [[1920, 1080], [1440, 900], [1280, 720], [1024, 768], [2560, 1440]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const tigercat = page.getByRole('link', { name: 'View Tigercat Simulator thumbnail' });
+    await expect(tigercat).toHaveCSS('border-radius', '10px');
+    await expect(tigercat.locator('img')).toHaveCSS('object-fit', 'cover');
+    await expect(tigercat.locator('img')).toHaveCSS('object-position', 'max(11.2%, -5.475px) 50%');
+    await expect(tigercat.locator('img')).toHaveAttribute('srcset', /390w/);
+    expect(await tigercat.boundingBox()).toMatchObject({ width: width === 1024 ? 252 : 340, height: 219 });
+    const dreadArmilla = page.getByRole('link', { name: 'View DreadArmilla thumbnail' });
+    await expect(dreadArmilla.locator('img')).toHaveCSS('object-position', '50% 50%');
+  }
+});

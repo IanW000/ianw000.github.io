@@ -16,26 +16,29 @@ interface Props {
   homeMixed?: boolean;
   measuredLayout?: GalleryLayout;
   captions?: boolean;
-  carousel?: boolean;
+  carousel?: boolean | 'strip';
+  detailedImages?: boolean;
 }
 
-const { sources, homeMixed, measuredLayout, ...gallery } = Astro.props;
+const { sources, homeMixed, measuredLayout, detailedImages, ...gallery } = Astro.props;
 const homeLayout = homeMixed ? getHomeGalleryLayout() : undefined;
 const layout = homeLayout ?? measuredLayout;
 if (layout && sources.length !== layout.items.length) {
   throw new Error('The gallery requires one measured slot per artwork.');
 }
 const items: GalleryItem[] = await Promise.all(sources.map(async ({ image, displayFormat, displayLongEdge = 2048, ...item }) => {
+  if (item.animation && item.playback) throw new Error(`Conflicting media roles for gallery item ${item.id}`);
   const render = async (width: number, format: 'png' | 'webp', quality?: number): Promise<GalleryImage> => {
     const result = await getImage({ src: image, width, format, quality });
     return { src: result.src, width, height: Math.round(image.height * width / image.width) };
   };
-  const thumbnailWidths = [...new Set((layout || gallery.carousel ? [480, 960, 1440] : [480, 960])
+  const thumbnailWidths = [...new Set((detailedImages ? [480, 640, 960, 1280, 1440, 1920]
+    : layout || gallery.carousel ? [480, 960, 1440] : [480, 960])
     .map((width) => Math.min(width, image.width)))];
   const displayWidth = Math.max(1, Math.round(image.width * Math.min(1, displayLongEdge / Math.max(image.width, image.height))));
   const [variants, display] = await Promise.all([
-    Promise.all(thumbnailWidths.map((width) => render(width, 'webp', 80))),
-    render(displayWidth, displayFormat ?? 'webp', displayFormat === 'png' ? undefined : 90),
+    Promise.all(thumbnailWidths.map((width) => render(width, 'webp', detailedImages ? 92 : 80))),
+    render(displayWidth, displayFormat ?? 'webp', displayFormat === 'png' ? undefined : detailedImages ? 96 : 90),
   ]);
   return {
     ...item,

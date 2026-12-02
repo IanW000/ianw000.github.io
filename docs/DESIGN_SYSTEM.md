@@ -63,3 +63,9 @@ The owner approved dedicated lightbox gutters, stationary opacity transitions, a
 The About experience grid uses one shared upright Montserrat 700 heading row, a continuous divider and two column rules. Titles and professional skills use the primary text color. Dates and project skills use `#A5A5BD`, programs and the unlinked Taoyou company name use `#CCCCCC`, and external links retain 16px type at `#0096E6` with 6.29:1 contrast against `#010127`. The 187px Skills pills use `#D1A451` and `#E7D5B4`, a 2px `#F6F4EE` outline and a 6px gap. Montserrat 700 is the local fallback for the Wix Proxima Nova legend.
 
 Contact cards use `#F6F3ED`, `#F7BEAD` and `#D9F0FF`. The existing vectors render at their own aspect ratios with a `#4F4F4F` fill. The phone icon is raised 8px within its card. All three labels use `#4F4F4F` and the owner-approved 16px Arial Italic with a 25.6px line height and 1.6px tracking.
+
+### Gallery metadata and animated artwork
+
+All user-facing image, animation, and video titles must omit media file extensions. Preserve actual filenames and asset paths. Use the shared media title normalization utility when preparing gallery metadata.
+
+Gallery poster geometry and the shared image-style lightbox are the visual baseline for animated artwork. A GIF, animated WebP or optimized MP4 can serve an explicitly classified animation. Loops follow viewport and page visibility, play muted without controls, and use static posters when reduced motion is requested. Manually activated videos use the shared icon controls and retain their media-specific native player features.

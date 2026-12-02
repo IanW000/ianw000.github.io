@@ -1,0 +1,12 @@
+﻿---
+import Gallery from '../gallery/Gallery.astro';
+import type { GalleryLayout, GallerySource } from '../gallery/galleryTypes';
+import ProjectSection from './ProjectSection.astro';
+const { sources, carousel = false, detailedImages = false, measuredLayout } = Astro.props as {
+  sources: readonly GallerySource[]; carousel?: boolean; detailedImages?: boolean; measuredLayout?: GalleryLayout;
+};
+---
+<ProjectSection title="SCREENSHOTS">
+  <Gallery label="Project screenshots" {sources} carousel={carousel ? 'strip' : false}
+    {detailedImages} {measuredLayout} defaultContainerWidth={1328} spacing={20} radius={20} />
+</ProjectSection>

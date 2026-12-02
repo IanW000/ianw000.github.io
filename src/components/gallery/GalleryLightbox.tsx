@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import Lightbox, { ImageSlide, useContainerRect, useLightboxState, useMotionPreference, type ContainerRect } from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
 import type { GalleryItem } from './galleryTypes';
+import Chevron from './GalleryChevron';
+import AnimatedArtwork from './AnimatedArtwork';
 import GalleryPlaybackControls from './GalleryPlaybackControls';
 import styles from './gallery.module.css';
 
@@ -29,24 +31,17 @@ function keepFocusInViewer(event: KeyboardEvent<HTMLDivElement>) {
   }
 }
 
-function Chevron({ previous = false }: { previous?: boolean }) {
-  return (
-    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d={previous ? 'M17 1 6 13l11 12' : 'M9 1l11 12L9 25'} />
-    </svg>
-  );
-}
-
 interface ArtworkFrameProps {
   artwork: GalleryItem;
   rect: ContainerRect;
   phase: 'settled' | 'pending' | 'incoming';
   active: boolean;
+  animate: boolean;
   onReady: () => void;
   onFinished: () => void;
 }
 
-function ArtworkFrame({ artwork, rect, phase, active, onReady, onFinished }: ArtworkFrameProps) {
+function ArtworkFrame({ artwork, rect, phase, active, animate, onReady, onFinished }: ArtworkFrameProps) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -54,6 +49,7 @@ function ArtworkFrame({ artwork, rect, phase, active, onReady, onFinished }: Art
     if (ready && phase === 'pending') onReady();
   }, [ready, phase, onReady]);
 
+  const scale = Math.min(1, rect.width / artwork.display.width, rect.height / artwork.display.height);
   return (
     <div
       className={styles.frame}
@@ -63,7 +59,13 @@ function ArtworkFrame({ artwork, rect, phase, active, onReady, onFinished }: Art
         if (event.target === event.currentTarget && phase === 'incoming') onFinished();
       }}
     >
-      <ImageSlide
+      {artwork.animation ? (
+        <AnimatedArtwork animation={artwork.animation} enabled={animate}
+          style={{ width: artwork.display.width * scale, height: artwork.display.height * scale }}>
+          <img src={artwork.display.src} alt={artwork.alt}
+            onLoad={() => setReady(true)} onError={() => setReady(true)} />
+        </AnimatedArtwork>
+      ) : <ImageSlide
         slide={{ ...artwork.display, alt: artwork.alt }}
         offset={0}
         rect={rect}
@@ -75,7 +77,7 @@ function ArtworkFrame({ artwork, rect, phase, active, onReady, onFinished }: Art
           iconLoading: () => <span role="status">Loading image…</span>,
           iconError: () => <span role="status">Image could not be loaded.</span>,
         }}
-      />
+      />}
     </div>
   );
 }
@@ -106,6 +108,7 @@ function ViewerContent({ items, open }: { items: readonly GalleryItem[]; open: b
               rect={containerRect}
               phase={index === settled ? 'settled' : index === incoming ? 'incoming' : 'pending'}
               active={index === (incoming ?? settled)}
+              animate={open && index === currentIndex && index === (incoming ?? settled)}
               onReady={() => setStage((previous) => previous.incoming === undefined && previous.settled === settled
                 ? { settled, incoming: index }
                 : previous)}

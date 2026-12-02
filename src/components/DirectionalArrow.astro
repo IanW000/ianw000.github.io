@@ -1,0 +1,14 @@
+﻿---
+import '../styles/directional-arrow.css';
+
+type Props =
+  | { as?: 'span'; previous?: boolean }
+  | { as: 'a'; href: string; label: string; previous?: boolean };
+
+const { as: Tag = 'span', previous = false } = Astro.props;
+const link = Astro.props.as === 'a' ? { href: Astro.props.href, 'aria-label': Astro.props.label } : {};
+---
+<Tag {...link} class:list={['home-arrow', { 'home-arrow--previous': previous }]}
+  aria-hidden={Tag === 'span' ? 'true' : undefined} data-directional-arrow="">
+  <span aria-hidden="true"></span>
+</Tag>

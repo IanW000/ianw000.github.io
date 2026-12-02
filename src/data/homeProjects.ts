@@ -13,6 +13,12 @@ interface FeaturedProject {
   href: string;
   image: ImageMetadata;
   alt: string;
+  thumbnailCrop?: {
+    position: string;
+    widths: number[];
+    sizes: string;
+    radius: number;
+  };
 }
 
 export interface HomeProject {
@@ -44,7 +50,14 @@ export const featuredProjects = [
   { title: 'DreadArmilla', year: '2022', category: 'Recommended', href: 'https://www.ianwang.info/dreadarmilla',
     image: feature1, alt: "DreadArmilla logo over a metallic interior." },
   { title: 'Tigercat Simulator', year: '2025', category: 'Latest Work', href: 'https://www.ianwang.info/tigercat-simulator',
-    image: feature2, alt: "Tigercat virtual operator training simulator." },
+    image: feature2, alt: "Tigercat virtual operator training simulator.",
+    thumbnailCrop: {
+      // Wix crops 18px from the source left edge. Cap the offset as the tile narrows.
+      position: 'max(11.2%, -5.475px) center',
+      widths: [276, 390, 780, 920],
+      sizes: '(min-width: 768px) 390px, max(276px, 50vw)',
+      radius: 10,
+    } },
 ] satisfies readonly FeaturedProject[];
 
 export const homeProjects: readonly HomeProject[] = [

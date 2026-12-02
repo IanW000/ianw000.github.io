@@ -267,3 +267,25 @@ The owner approved Arial Italic as the final Contact typeface and closed Bree ac
 ### Milestone 5 final owner acceptance
 
 The owner accepted Game, Graphic with all 29 Side Projects artworks, UI/UX including mixed-media playback, and About. Acceptance includes the Education, Work and Skills grid and typography, Contact card typography and colors, icon sizing and alignment, the final label color and phone icon shift, permanent Arial Italic, the OYA destination correction, and the removal of the obsolete Taoyou link. Milestone 5 is complete. The original intermittent JavaScript-disabled Contact offset remains documented above with its root cause unconfirmed.
+
+### Milestone 6.2 representative verification
+
+Strict Astro and TypeScript checks passed. All 92 Chromium tests passed, preserving the 87 accepted behaviors. The production build emitted 538 files totaling 276,743,676 bytes. The clean source snapshot without the private asset library emitted 538 files totaling 276,743,672 bytes. The three preview pages fit at all four desktop widths and at 768, 390 and 360px. The highest startup CLS across the 12 desktop runs was 0.015015. The performance probe recorded no YouTube or local MP4 requests during startup or scroll-through. Playback is activated explicitly.
+
+Review the ignored `asset-library/milestone-6-review/REPRESENTATIVE-REPORT.md` for the four-width screenshots, network measurements, fixture evidence and owner acceptance checklist. Representative acceptance is pending.
+
+All 20 normalized YouTube IDs returned HTTP 200 and played from the beginning in a temporary Chromium embed probe. Four activations through the actual representative UI, including both previously timestamped Neon Flash clips, also played from the beginning. The remaining project routes were outside the representative implementation scope.
+
+### Milestone 6.2 visual refinement verification
+
+The representative review requested full-width section bands, icon-only playback, simplified video previews, Home-style directional project navigation, clearer Neon Flash artwork and an automatically looping professional carousel. The accepted Done List internals remain unchanged. Strict Astro and TypeScript checks, the production build, and all 95 Chromium tests passed. The refined build contains 554 files totaling 283,814,789 bytes. A clean build without the private asset library emitted 554 files totaling 283,814,782 bytes. All 12 four-width measurements fit, with 0.011224 peak startup CLS and no startup or scroll-through playback requests. See the ignored representative report for comparisons and media evidence. Owner re-acceptance remains pending.
+
+### Milestone 6.2 final visual and animated-media verification
+
+Strict checks and all 98 Chromium tests passed. The production build emitted 554 files totaling 283,838,687 bytes. The library-independent build emitted 554 files totaling 283,838,685 bytes. All three representatives fit the four desktop references, the 2560px diagnostic and the existing narrow safeguards. At desktop widths, Done List text and introduction text aligned to within 0.02px on the right. Arrow crops confirmed mirrored cream outlines and pink strokes, with pixel-identical Home artwork before and after at 1440px. The measured automatic gallery traffic was five animation requests when scrolling the Neon Flash gallery into view. No manual video or YouTube request occurred before activation. Peak startup CLS was 0.015260. See the ignored representative report for measurements and screenshots. Final owner acceptance remains pending.
+
+### Milestone 6.2 representative acceptance
+
+The owner accepted all three representative pages and their shared visual and media behavior. This includes the 56-task Done List, all four Other mini-projects and the legacy alias. The narrower Neon Flash approximations and the source-limited animation detail are accepted. Final closure is pending owner confirmation of the scoped Home Tigercat thumbnail correction.
+
+The Home thumbnail correction passed strict checks, all 99 Chromium tests and the four desktop reference widths plus 2560px. The production and library-independent builds each emitted 555 files totaling 283,877,826 bytes. Measured Hero and card geometry matched the accepted baseline. The owner still needs to approve the corrected Tigercat framing before final closure.

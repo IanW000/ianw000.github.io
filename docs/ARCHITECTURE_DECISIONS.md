@@ -53,3 +53,23 @@ At 1024px the 576px frame ends about 21px after RESUME. The featured row clears 
 - Graphic and UI/UX use independent audited geometry maps and stable edition order. The 3D collection uses a dedicated horizontal carousel with navigation buttons and a thumbnail rail. All cleared slots use their approved artwork or poster. Home retains its separately calibrated mixed layout.
 - Reuse PortfolioLayout, the accepted fonts, and PortfolioFooter. Harden the existing narrow header rule specificity so bundling route CSS cannot displace the wrapping layout. Keep Contact's instant native anchor and focus behavior. The earlier click-scoped smoothing trial failed to animate reliably in Chromium. A delay or synthetic navigation controller would risk the accepted fragment, focus, and history semantics. A scoped history handler reapplies the anchor after same-document traversal when the browser restores scroll from a later focused control.
 - The owner accepted the final shared About experience grid and Contact refinements. Contact uses system Arial Italic permanently. The original cause of the intermittent JavaScript-disabled Contact offset remains unconfirmed. Preserve the native behavior and existing regression assertion.
+
+### Milestone 6 project video behavior
+
+The Milestone 6 video selection fixture and representative pages reuse the shared playback and lightbox, with scoped single-active-player handling for inline project demos. Project videos use only the YouTube ID. The widget and direct link never add a start-time offset. The existing shared optional offset remains available to accepted Milestone 5 placements. Project navigation uses the shared registry, with verified Wix fallbacks while neighboring local pages are absent during the checkpoint.
+
+### Milestone 6.2 representative refinements
+
+Project section bands use full-width rules with inset content. The upper title boundary is supplied by the shared header. The accepted Neon Flash Done List column layout remains unchanged. Project navigation reuses the Home directional arrow stylesheet. The shared manual video player uses titled accessible icon controls and leaves YouTube native fullscreen and seeking intact. Neon Flash uses a bounded overlay and thumbnail rail. Other retains the demo headings and repository links. Native direct-view links are accessible with JavaScript disabled or on a detected load error.
+
+The professional photo strip uses a measured 51px/s leftward pace from Scotty, an approximate 350ms manual transition, and accessible originals with visual loop copies excluded from the accessibility tree. It reuses the standard lightbox and pauses automatic motion offscreen, during hover and keyboard interaction, or while the viewer is open. Tigercat did not move during the focused Wix sample. Its looping treatment is the owner-requested shared approximation, ready for re-acceptance.
+
+### Final representative gallery and motion decisions
+
+The introduction and Done List share a midpoint and a calculated right content inset. CSS columns retain native numbering and balance. Neon Flash uses the same responsive row-and-stack composition engine as Home, with a separate nine-item layout. Wider placements can exceed the source detail available in the approved 600–800px animations. Retain the high-quality variants and CRF 16 loops without upscaling the files. The shared DirectionalArrow component preserves the accepted Home markup and styles and mirrors them for project Previous navigation.
+
+Gallery metadata distinguishes automatically looping artwork from manually activated media. The shared artwork renderer watches intersection, page visibility and reduced motion. It suspends background animation while a viewer is active and releases MP4 sources on unmount. The current viewer slide plays as an image-sized loop, using the existing crossfade and focus path. Gallery labels and metadata use the shared filename-extension normalization utility while sources remain unchanged.
+
+### Accepted representative architecture and Home featured crop
+
+The owner accepted the representative shared layout, gallery and media lifecycle, carousel, navigation and legacy alias. The Home Tigercat card applies a local focal crop while retaining the shared cover sizing and existing geometry. The crop caps the left inset at the audited offset as the card narrows. Its source remains shared with Game. Only Home requests derivatives sized for its specific cover geometry.

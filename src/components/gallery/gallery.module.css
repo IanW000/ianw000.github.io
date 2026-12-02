@@ -6,6 +6,21 @@
   border-radius: var(--gallery-radius);
 }
 
+.animatedArtwork { position: relative; display: block; }
+.animatedArtwork > img { display: block; width: 100%; height: 100%; }
+.animatedArtwork > :is(video, [data-animated-image]) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--gallery-radius);
+  object-fit: cover;
+  pointer-events: none;
+}
+.animatedArtwork > video:not([data-animation-ready]) { opacity: 0; }
+.frame .animatedArtwork > :is(video, img) { object-fit: contain; }
+.photoTrack .animatedArtwork, .carouselTrack .animatedArtwork { height: 100%; }
+
 .gallery a:focus-visible {
   position: relative;
   z-index: 1;
@@ -44,12 +59,19 @@
 }
 .carouselTrack a { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; text-decoration: none; }
 .carouselTrack img { display: block; width: 100%; aspect-ratio: 1670 / 687; object-fit: cover; }
-.carouselTrack span { display: block; margin-block: 0.4rem; }
+.carouselTrack > a > span:not([data-animated-artwork]) { display: block; margin-block: 0.4rem; }
 .carouselRail { display: grid; align-content: start; gap: 0.4rem; }
 :global(astro-island[ssr]) .carouselRail { visibility: hidden; }
 .carouselRail button { padding: 0.25rem; border: 1px solid #757584; background: var(--color-surface); color: var(--color-text); }
 .carouselRail button[aria-current] { border-color: var(--color-accent); }
 .carouselRail img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.photoCarousel { position: relative; min-width: 0; }
+.photoTrack { display: flex; overflow: hidden; scrollbar-width: none; }
+.photoTrack::-webkit-scrollbar { display: none; }
+.photoSet { display: flex; flex: none; gap: 20px; padding-right: 20px; }
+.photoTrack a { flex: none; height: clamp(160px, 31vw, 592px); overflow: hidden; }
+.photoTrack a:focus-visible { outline-offset: -3px; }
+.photoTrack img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (width < 768px) {
   .mediaCarousel { grid-template-columns: minmax(0, 1fr); }
   .carouselRail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -81,6 +103,7 @@
     height: 100%;
     object-fit: cover;
   }
+  .homeMixed .animatedArtwork { height: 100%; }
   .homeMixed[data-captions] img { height: calc(100% - 1.65em); }
 }
 
@@ -161,13 +184,44 @@
 }
 
 .playbackPrompt { pointer-events: none; }
-.playbackPrompt button, .stopPlayback {
+.playbackIcon {
   pointer-events: auto;
   border: 1px solid currentColor;
-  padding: 0.5rem 0.75rem;
-  background: var(--color-surface);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: rgb(1 1 39 / 88%);
   color: var(--color-text);
+  cursor: pointer;
 }
+.playbackIcon:hover { color: var(--color-accent); }
+.playbackIcon:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 3px; }
+.playbackIcon svg { fill: currentColor; width: 24px; height: 24px; }
+.videoFallback { pointer-events: auto; }
+.overlayArrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(1 1 39 / 88%);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.overlayArrow:hover { color: var(--color-accent); }
+.overlayArrow:disabled { opacity: 0.42; cursor: default; }
+.overlayArrow:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 3px; }
+.overlayPrevious { left: 12px; }
+.overlayNext { right: 12px; }
 
 .playback {
   container-type: size;
@@ -182,8 +236,10 @@
   border: 0;
 }
 
-.playback [role="status"], .stopPlayback { position: absolute; }
-.stopPlayback { bottom: 0.5rem; right: 0.5rem; }
+.playback [role="status"], .stopPlayback, .pausePlayback, .resumePlayback { position: absolute; }
+.stopPlayback { top: 0.5rem; right: 0.5rem; }
+.pausePlayback { top: 0.5rem; left: 0.5rem; }
+.resumePlayback { inset: 0; margin: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Fade one complete stage over the solid outgoing stage. This keeps the
@@ -192,15 +248,15 @@
     animation: artwork-in var(--lightbox-crossfade-duration) var(--gallery-motion-easing) both;
   }
 
-  .gallery a[data-gallery-reveal="waiting"] img {
+  .gallery a[data-gallery-reveal="waiting"] > :is(img, .animatedArtwork) {
     opacity: 0;
   }
 
-  .gallery a[data-gallery-reveal="entering"] img {
+  .gallery a[data-gallery-reveal="entering"] > :is(img, .animatedArtwork) {
     animation: artwork-in var(--gallery-reveal-duration) var(--gallery-motion-easing) both;
   }
 
-  .gallery a[data-gallery-reveal]:focus img {
+  .gallery a[data-gallery-reveal]:focus > :is(img, .animatedArtwork) {
     opacity: 1;
     animation: none;
   }
