@@ -87,7 +87,7 @@ test('Neon Flash preserves ordered tasks and bounded eight-video overlay lifecyc
   await expect(page.locator('iframe')).toHaveAttribute('allowfullscreen', '');
   await expect(videos.locator('.project-video-stage').getByRole('button')).toHaveCount(2);
   await expect(videos.getByRole('link')).toHaveCount(0);
-  await next.click();
+  await next.press('Enter');
   await expect(page.locator('iframe')).toHaveCount(0);
   await expect(next).toBeFocused();
   await expect(videos.locator('[aria-pressed="true"]')).toHaveAccessibleName(/4th Demo/);

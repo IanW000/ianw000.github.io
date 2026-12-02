@@ -70,12 +70,18 @@ test('hero and following section hold their positions while the video starts', a
   expect(await boxes()).toEqual(before);
 });
 
-test('hero plays and survives Home and logo activation', async ({ page }) => {
+test('hero plays and survives Home and logo activation', async ({ page, browserName }) => {
   await page.goto('/?home-check=1');
   await expect(video(page)).toHaveAttribute('data-playing', '');
   await expect(page.locator('[data-hero-poster]')).toBeVisible();
-  expect(await video(page).evaluate((element: HTMLVideoElement) => [element.muted, element.loop, element.playsInline, element.videoWidth]))
-    .toEqual([true, true, true, 1920]);
+  await expect(video(page)).toHaveAttribute('src', '/videos/home-hero.mp4');
+  const playback = await video(page).evaluate((element: HTMLVideoElement) => ({
+    muted: element.muted, loop: element.loop, inline: element.hasAttribute('playsinline'),
+    width: element.videoWidth, height: element.videoHeight,
+  }));
+  expect(playback).toMatchObject({ muted: true, loop: true, inline: true });
+  expect(playback.width / playback.height).toBeCloseTo(16 / 9, 2);
+  if (browserName !== 'webkit' || process.platform !== 'win32') expect(playback.width).toBe(1920);
   await page.evaluate(() => {
     Reflect.set(window, 'heroIdentity', document.querySelector('[data-hero-video]'));
     Reflect.set(window, 'documentIdentity', document);

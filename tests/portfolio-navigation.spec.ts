@@ -179,9 +179,11 @@ test('cross-document history and refresh restore actual nonzero Home and About s
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('native anchors retain Home and Contact navigation', async ({ page }) => {
+  test('native anchors retain Home and Contact navigation', async ({ page, browserName }) => {
     await page.goto('/game/');
-    await page.keyboard.press('Tab');
+    // This WebKit port's default Tab traversal omits links. Exercise keyboard activation directly.
+    if (browserName === 'webkit') await logo(page).focus();
+    else await page.keyboard.press('Tab');
     await expect(logo(page)).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL('/');

@@ -61,19 +61,34 @@ test('crossfades transparent portrait and wide artwork and recovers from a faile
   const dialog = page.getByRole('dialog');
   const settled = dialog.locator('[data-lightbox-frame="settled"]');
   await expect.poll(() => settled.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const transitions = await dialog.evaluateHandle((viewer) => {
+    function bounds(image: Element) {
+      const { x, y, width, height } = image.getBoundingClientRect();
+      return { x, y, width, height };
+    }
+    const frames: { alt: string; outgoing: ReturnType<typeof bounds>; incoming: ReturnType<typeof bounds> }[] = [];
+    // Capture both rectangles in the same frame, even if browser automation misses the short fade.
+    new MutationObserver(() => {
+      const outgoing = viewer.querySelector('[data-lightbox-frame="settled"] img');
+      const incoming = viewer.querySelector<HTMLImageElement>('[data-lightbox-frame="incoming"] img');
+      if (!outgoing || !incoming || frames.at(-1)?.alt === incoming.alt) return;
+      frames.push({ alt: incoming.alt, outgoing: bounds(outgoing), incoming: bounds(incoming) });
+    }).observe(viewer, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-lightbox-frame'] });
+    return frames;
+  });
   await page.keyboard.press('ArrowRight');
-  const incoming = dialog.locator('[data-lightbox-frame="incoming"]');
-  await expect(incoming.locator('img')).toHaveAttribute('alt', /Cairdrop/);
-  const portrait = (await settled.locator('img').boundingBox())!;
-  const wide = (await incoming.locator('img').boundingBox())!;
+  await expect(settled.locator('img')).toHaveAttribute('alt', /Cairdrop/);
+  const [first] = await transitions.jsonValue();
+  expect(first?.alt).toMatch(/Cairdrop/);
+  const { outgoing: portrait, incoming: wide } = first;
   expect(portrait.height).toBeGreaterThan(portrait.width);
   expect(wide.width).toBeGreaterThan(wide.height);
   expect(wide.x + wide.width / 2).toBeCloseTo(portrait.x + portrait.width / 2, 0);
   expect(wide.y + wide.height / 2).toBeCloseTo(portrait.y + portrait.height / 2, 0);
-  await expect(settled.locator('img')).toHaveAttribute('alt', /Cairdrop/);
   await page.keyboard.press('ArrowLeft');
-  await expect(incoming.locator('img')).toHaveAttribute('alt', /bell pepper/);
   await expect(settled.locator('img')).toHaveAttribute('alt', /bell pepper/);
+  expect((await transitions.jsonValue())[1]?.alt).toMatch(/bell pepper/);
+  await transitions.dispose();
   for (let step = 0; step < 3; step++) {
     await page.keyboard.press('ArrowRight');
     await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));

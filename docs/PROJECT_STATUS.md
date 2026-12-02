@@ -1,5 +1,13 @@
 # Project status
 
+Milestone 8.3 is complete and owner-accepted. The narrow project-title fallback
+stabilizes DreadArmilla at 390px while preserving loaded typography.
+Chromium startup CLS was 0.00898 in every normal and delayed 390px run.
+Strict checks, the 140-test Chromium suite and both production builds passed.
+The cross-engine matrix and owner checklist are in the
+[Milestone 8.3 verification report](MILESTONE_8_3_VERIFICATION.md).
+Milestone 8.4, Accessibility and SEO, awaits separate authorization.
+
 Milestone 8.2 is complete and owner-accepted.
 UI/UX now offers an intermediate 768px gallery thumbnail. Cold startup
 image transfer fell by 16.4% locally and 15.2% under throttling. Home
@@ -8,11 +16,7 @@ their accepted behavior after comparative testing. Strict checks and
 all 137 Chromium tests passed. The standard build emitted 881 files
 totaling 343,132,772 bytes. The private-library-independent build passed.
 See the [experiment and verification report](MILESTONE_8_2_VERIFICATION.md).
-Milestone 8.3 awaits separate authorization. It carries forward
-DreadArmilla’s narrow-viewport CLS investigation, including font swap
-and header wrapping, and cross-browser compatibility checks. Preserve
-desktop-first layouts, narrow-width safeguards, media quality, gallery
-behavior, and the accepted transfer savings. Milestone 7 remains deferred.
+Milestone 7 remains deferred.
 
 Milestone 8.1 audit and optimization planning is complete and owner-accepted.
 The clean starting revision was `d42bc71` on

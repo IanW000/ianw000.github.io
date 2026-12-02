@@ -1,7 +1,19 @@
 # Milestone 8 release readiness roadmap
 
-Milestones 8.1 and 8.2 are complete and owner-accepted. Milestone 8.3
-requires separate authorization. The release remains desktop-first. Preserve basic
+Milestones 8.1 and 8.2 are complete and owner-accepted.
+[Milestone 8.3](MILESTONE_8_3_VERIFICATION.md) is complete and owner-accepted.
+Milestone 8.4 awaits separate authorization. Carry forward semantic HTML,
+heading hierarchy, accessible names, keyboard and focus behavior, and contrast.
+Verify page-specific titles and descriptions, canonical origins and URLs,
+Open Graph sharing metadata, sitemap, robots.txt, and legacy alias indexing.
+Exclude the six development-only verification routes from public output while
+preserving their test-build access. The canonical domain, metadata content,
+social preview artwork, and other owner-dependent decisions require approval.
+
+Carry representative live external-media verification into 8.5 and recheck
+the agreed release coverage in 8.6. Preserve the accepted Windows WebKit and
+branded Chrome coverage limits in the final release record.
+The release remains desktop-first. Preserve basic
 narrow navigation, keyboard access, and overflow safeguards. Milestone 7
 remains deferred. Publishing, DNS changes, and Wix cancellation remain in
 Milestone 9 under separate authorization.

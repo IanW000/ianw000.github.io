@@ -34,7 +34,7 @@ test('Home logo and HOME animate without replacing the document or hero', async 
 });
 
 for (const [width, height] of [[1024, 768], [1280, 720], [1440, 900], [1920, 1080], [3440, 1440], [390, 844]]) {
-  test(`Contact animates once per activation and settles at the expected offset at ${width}px`, async ({ page }) => {
+  test(`Contact animates once per activation and settles at the expected offset at ${width}px`, async ({ page, browserName }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/about/');
     await page.evaluate(() => document.fonts.ready);
@@ -49,8 +49,9 @@ for (const [width, height] of [[1024, 768], [1280, 720], [1440, 900], [1920, 108
     expect(await page.evaluate(() => history.length)).toBe(initialHistory + 1);
     await expect(contact(page)).toBeFocused();
     await expect(contact(page)).toHaveCSS('outline-style', 'none');
-    await page.keyboard.press('Tab');
     const email = page.locator('a[href^="mailto:"]');
+    if (browserName === 'webkit') await email.focus();
+    else await page.keyboard.press('Tab');
     await expect(email).toBeFocused();
     await expect(email).toHaveCSS('outline-style', 'solid');
   });
@@ -118,23 +119,27 @@ test('reduced motion and direct Contact links use immediate placement', async ({
 });
 
 test('Contact keeps the natural page end through portrait and landscape resizing', async ({ page, browser }) => {
-  const layout = (target: Page) => target.evaluate(async () => {
-    await document.fonts.ready;
-    const footer = document.querySelector('footer')!.getBoundingClientRect();
-    const cards = document.querySelector('.contact-options')!.getBoundingClientRect();
-    const height = document.documentElement.scrollHeight;
-    return { height, footerHeight: footer.height, gap: footer.top - cards.bottom,
-      belowFooter: Math.round(height - footer.bottom - scrollY), maximum: height - innerHeight };
-  });
+  const layout = async (target: Page) => {
+    // The no-script Firefox context can read font status without awaiting an in-page promise.
+    await expect.poll(() => target.evaluate(() => document.fonts.status)).toBe('loaded');
+    return target.evaluate(() => {
+      const footer = document.querySelector('footer')!.getBoundingClientRect();
+      const cards = document.querySelector('.contact-options')!.getBoundingClientRect();
+      const height = document.documentElement.scrollHeight;
+      return { height, footerHeight: footer.height, gap: footer.top - cards.bottom,
+        belowFooter: Math.abs(Math.round(height - footer.bottom - scrollY)), maximum: height - innerHeight };
+    });
+  };
 
   await page.setViewportSize({ width: 1080, height: 1920 });
   await page.goto('/about/');
   const manual = await layout(page);
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-  expect(await position(page)).toBe(manual.maximum);
+  // scrollY can be fractional even though scrollHeight is rounded to a CSS pixel.
+  expect(Math.round(await position(page))).toBe(manual.maximum);
   await contactLink(page).click();
   await expectContactPosition(page);
-  expect(await position(page)).toBe(manual.maximum);
+  expect(Math.round(await position(page))).toBe(manual.maximum);
   expect(await layout(page)).toEqual(manual);
   expect(manual.belowFooter).toBe(0);
   await expect(contact(page)).toBeFocused();
@@ -142,7 +147,7 @@ test('Contact keeps the natural page end through portrait and landscape resizing
   await contactLink(page).click();
   await expect(page).toHaveURL('/about/#contact');
   await expectContactPosition(page);
-  expect(await position(page)).toBe(manual.maximum);
+  expect(Math.round(await position(page))).toBe(manual.maximum);
   expect(await layout(page)).toEqual(manual);
 
   const noScript = await browser.newContext({ javaScriptEnabled: false });
@@ -153,10 +158,11 @@ test('Contact keeps the natural page end through portrait and landscape resizing
       await native.setViewportSize(viewport);
       await native.goto('/about/#contact');
       await expectContactPosition(native);
+      const natural = await layout(native);
       await contactLink(page).click();
       await expectContactPosition(page);
-      expect(await layout(page)).toEqual(await layout(native));
-      expect((await layout(native)).belowFooter).toBe(0);
+      expect(await layout(page)).toEqual(natural);
+      expect(natural.belowFooter).toBe(0);
     }
   } finally {
     await noScript.close();

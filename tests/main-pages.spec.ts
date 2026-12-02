@@ -92,10 +92,12 @@ for (const width of [1024, 1280, 1440, 1920, 2560, 3440]) {
     expect(right!.x - left!.x - left!.width).toBeCloseTo(40);
     const nextHeading = (await page.locator('#game-ui').boundingBox())!;
     expect(nextHeading.y - left!.y - left!.height).toBeCloseTo(48);
-    const galleryEdges = await game.locator('[data-gallery-item]').evaluateAll((tiles) => {
-      const boxes = tiles.map((tile) => tile.getBoundingClientRect());
-      return [Math.min(...boxes.map((box) => box.left)), innerWidth - Math.max(...boxes.map((box) => box.right))];
-    });
+    const galleryTiles = await game.locator('[data-gallery-item]').all();
+    const galleryBoxes = await Promise.all(galleryTiles.map((tile) => tile.boundingBox()));
+    const galleryEdges = [
+      Math.min(...galleryBoxes.map((box) => box!.x)),
+      width - Math.max(...galleryBoxes.map((box) => box!.x + box!.width)),
+    ];
     // Chromium quantizes the fractional mixed-layout boxes to 1/64 CSS px.
     expect(galleryEdges[0]).toBeCloseTo(40, 1);
     expect(galleryEdges[1]).toBeCloseTo(40, 1);
@@ -166,7 +168,7 @@ test('About corrects company destinations and restores the experience and Contac
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1024);
 });
 
-test('published UI presentation preserves portrait playback and never preloads its MP4', async ({ page }) => {
+test('published UI presentation preserves portrait playback and never preloads its MP4', async ({ page, browserName }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const playback: string[] = [];
   page.on('request', (request) => {
@@ -185,7 +187,19 @@ test('published UI presentation preserves portrait playback and never preloads i
   await expect(play).toHaveText('');
   await play.click();
   const video = viewer.locator('video');
-  await expect.poll(() => video.evaluate((e: HTMLVideoElement) => [e.videoWidth, e.videoHeight])).toEqual([702, 1522]);
+  await expect(video).toHaveAttribute('src', /\/ux-m-02\.mp4$/);
+  if (browserName === 'webkit' && process.platform === 'win32') {
+    // The Windows WebKit media port can report viewport-scaled video dimensions.
+    await expect.poll(() => video.evaluate((e: HTMLVideoElement) => e.currentTime)).toBeGreaterThan(0);
+    const { decodedRatio, displayedRatio } = await video.evaluate((e: HTMLVideoElement) => {
+      const { width, height } = e.getBoundingClientRect();
+      return { decodedRatio: e.videoWidth / e.videoHeight, displayedRatio: width / height };
+    });
+    expect(decodedRatio).toBeCloseTo(702 / 1522, 2);
+    expect(displayedRatio).toBeCloseTo(702 / 1522, 2);
+  } else {
+    await expect.poll(() => video.evaluate((e: HTMLVideoElement) => [e.videoWidth, e.videoHeight])).toEqual([702, 1522]);
+  }
   await expect(video).toHaveJSProperty('controls', true);
   await expect(video).toBeFocused();
   await expect(viewer.getByRole('button', { name: /^(Play|Pause|Resume|Stop)/ })).toHaveCount(0);

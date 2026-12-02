@@ -3,6 +3,16 @@
   --project-half-gap: clamp(12px, 2.5vw, 45px);
   --project-center-inset: calc(var(--project-half-gap) + clamp(16px, 4vw, 60px));
 }
+@font-face {
+  font-family: 'Project Title Fallback';
+  src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'),
+    local('Liberation Sans Bold Italic'), local('LiberationSans-BoldItalic');
+  font-style: italic;
+  font-weight: 700;
+  /* Montserrat to Arial advance ratio for DREADARMILLA at 44px. */
+  size-adjust: 106.47%;
+}
+
 .project-page > h1, .project-section > h2 {
   margin: 0;
   padding: 16px var(--project-inset);
@@ -47,6 +57,7 @@
 .project-navigation a { display: inline-flex; align-items: center; gap: clamp(6px, 2vw, 24px); min-height: 44px; color: var(--color-text); font: italic 700 clamp(1rem, 2vw, 2rem)/1.25 var(--font-body); text-align: center; text-decoration: none; text-transform: uppercase; }
 .project-navigation a:hover { color: var(--color-accent); }
 @media (width < 768px) {
+  .project-page > h1 { font-family: Montserrat, 'Project Title Fallback', system-ui, sans-serif; }
   .project-introduction, .mini-project, .project-other-intro { grid-template-columns: 1fr; }
   .project-introduction > * { padding-block: 0; }
   .project-introduction { padding-block: 40px 64px; row-gap: calc(2 * var(--project-half-gap)); }

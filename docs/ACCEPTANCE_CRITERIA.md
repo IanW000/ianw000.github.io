@@ -459,3 +459,18 @@ The final verification passed strict Astro and TypeScript checks and all 137
 Chromium tests. The standard build emitted 881 files and 343,132,772 bytes.
 The private-library-independent build emitted 881 files and 343,132,763 bytes.
 Milestone 8.2 is closed. See the [verification report](MILESTONE_8_2_VERIFICATION.md).
+
+### Milestone 8.3 owner acceptance
+
+The owner accepted DreadArmilla’s cold-cache loading at 390px and its
+desktop appearance, tall portrait Contact navigation, gallery keyboard
+interaction and focus restoration, and hero, animated artwork, and
+showcase playback. An additional manual cross-browser spot check passed.
+The browser used for that manual spot check was unrecorded.
+
+DreadArmilla meets the CLS target of 0.1 or less with 0.00898 in each
+normal and delayed 390px run, down from a maximum of 0.22077. The
+fully loaded appearance and Milestone 8.2 thumbnail optimization are
+preserved. The owner accepted the documented compatibility limits for
+the desktop-first release. Milestone 8.3 is closed.
+See the [verification report](MILESTONE_8_3_VERIFICATION.md).

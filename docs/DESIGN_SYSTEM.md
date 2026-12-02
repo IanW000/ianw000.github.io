@@ -74,6 +74,13 @@ Gallery poster geometry and the shared image-style lightbox are the visual basel
 
 Project introduction subsection headings retain the shared bold cream-white `#F6F3ED`. Ordinary introduction paragraphs, metadata values and list items use `#CCCCCC`. The shared introduction stylesheet applies this to future project pages and to the opening prose on Other. Direct links retain the existing link styling. Mini-project bodies and headings, project title bands, Done Lists, galleries and navigation sit outside the rule.
 
+Below 768px, project H1s use a size-adjusted local Arial Bold Italic or
+Liberation Sans Bold Italic fallback while Montserrat loads. The
+106.47% adjustment matches DREADARMILLA's measured title advance and
+stabilizes wrapping without reserving extra document height. Preserve the
+explicit title line height and font order. See
+[Milestone 8.3 verification](MILESTONE_8_3_VERIFICATION.md).
+
 ### Genuine video playback
 
 The shared playback component shows a poster and a compact, titled Play button
