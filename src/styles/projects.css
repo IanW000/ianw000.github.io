@@ -27,6 +27,7 @@
 .project-introduction + .project-section { margin-block-start: 0; }
 .project-introduction > :last-child { padding-inline-start: var(--project-center-inset); border-inline-start: 1px solid var(--color-divider); }
 .project-facts h2, .mini-project h3 { font: 700 18px/1.4 var(--font-body); margin: 0 0 8px; }
+.project-introduction :is(p, li), .project-other-intro p { color: #ccc; }
 .project-facts section + section { margin-block-start: 28px; }
 .project-facts p, .mini-project p { white-space: pre-line; }
 .project-page a { overflow-wrap: anywhere; }

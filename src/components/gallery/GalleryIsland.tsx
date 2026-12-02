@@ -23,6 +23,7 @@ interface Props {
   measuredLayout?: GalleryLayout;
   captions?: boolean;
   carousel?: boolean | 'strip';
+  photoHeight?: string;
 }
 
 function ContinuousRows<T extends Photo>({ breakpoints: _breakpoints, ...props }: RowsPhotoAlbumProps<T>) {
@@ -32,7 +33,7 @@ function ContinuousRows<T extends Photo>({ breakpoints: _breakpoints, ...props }
 
 export default function GalleryIsland({
   label, items: sources, defaultContainerWidth, ssrWidths, spacing = 20, radius = 0, targetRowHeight = 260, reveal = true,
-  homeLayout, measuredLayout, captions = false, carousel = false,
+  homeLayout, measuredLayout, captions = false, carousel = false, photoHeight,
 }: Props) {
   const mixedLayout = homeLayout ?? measuredLayout;
   const items = useMemo(() => sources.map((item) => ({
@@ -108,7 +109,8 @@ export default function GalleryIsland({
   );
 
   return (
-    <div role="region" aria-label={label} className={styles.gallery} style={{ '--gallery-radius': `${radius}px` } as CSSProperties}>
+    <div role="region" aria-label={label} className={styles.gallery}
+      style={{ '--gallery-radius': `${radius}px`, '--professional-photo-height': photoHeight } as CSSProperties}>
       {carousel === 'strip' ? (
         <ProfessionalPhotoCarousel items={items} viewerOpen={open} openArtwork={openArtwork} />
       ) : carousel ? (

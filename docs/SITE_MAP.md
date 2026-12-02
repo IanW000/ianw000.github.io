@@ -66,3 +66,7 @@ The published Contact address and telephone have owner clearance and are restore
 ### About external destinations
 
 OYA Black Arts Coalition opens `https://oyablackarts.org/` in a new tab. Taoyou Technology Co.,Ltd is plain employment text with no destination. Milestone 8 includes the broader external-link reliability and safety audit.
+
+### Local project detail routing
+
+Scotty now resolves at `/scotty/`. The approved official external link is `https://www.scotty.game/`. The detail-page registry points its Previous and Next actions to `/tigercat-simulator/` and `/neon-flash/`. Their reciprocal detail links point to `/scotty/`. The temporary Game and Home inventory remains frozen until the Milestone 6.6 migration.

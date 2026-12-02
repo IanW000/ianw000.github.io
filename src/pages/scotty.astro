@@ -1,0 +1,10 @@
+﻿---
+import ProjectPageLayout from '../components/projects/ProjectPageLayout.astro';
+import ProjectIntroduction from '../components/projects/ProjectIntroduction.astro';
+import ProjectScreenshots from '../components/projects/ProjectScreenshots.astro';
+import { scottyOverview, scottyMetadata, scottyScreens } from '../data/projects/scotty';
+---
+<ProjectPageLayout id="scotty" title="SCOTTY">
+  <ProjectIntroduction overview={scottyOverview} metadata={scottyMetadata} />
+  <ProjectScreenshots sources={scottyScreens} carousel photoHeight="min(540px, 62vw)" radius={0} />
+</ProjectPageLayout>

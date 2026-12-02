@@ -107,7 +107,7 @@ The owner approved the initial architecture, shared spacing, circular order, rep
 
 ### Corrected destinations and playback sources
 
-- Scotty official website is [scotty.game](https://www.scotty.game/). The approved value is covered by a registry regression. A rendered anchor will be verified when the Scotty detail page is built in 6.3.
+- Scotty official website is [scotty.game](https://www.scotty.game/). The approved value is covered by a registry regression. The rendered anchor now uses the approved destination on /scotty/.
 - Other's first repository label and actual target now agree. [UbisoftNEXT2023](https://github.com/IanW000/UbisoftNEXT2023)
 - Restore the standalone gameplay sections with [Neon Break](https://www.youtube.com/watch?v=aTfgXNHmhX8), [Dummy Insomnia](https://www.youtube.com/watch?v=Q2oCWBzJa80) and [Yell Out For Survival](https://www.youtube.com/watch?v=fqcF2I2a-cc) when those pages enter scope.
 - All 20 Milestone 6 YouTube placements activate from the beginning. Use bare video IDs for embeds and normalized watch URLs in native links. Remove previously audited Neon Flash and DreadArmilla cues from implementation data. The existing shared milestone-5 start capability remains available for accepted placements.
@@ -123,4 +123,4 @@ The review ledger now holds 99 records after consolidating 12 duplicate image/po
 
 Bulk reconstruction remains gated on representative acceptance.
 
-The owner accepted the Milestone 6.2 representative pages and shared refinements, including the documented resolution limits and narrower gallery approximations. Milestone 6.2 closure and starting Milestone 6.3 remain separate. The only remaining closure check is owner confirmation of the Home Tigercat thumbnail.
+The owner accepted the Milestone 6.2 representative pages and shared refinements, including the documented resolution limits and narrower gallery approximations. Milestone 6.2 closure and starting Milestone 6.3 remain separate. The owner subsequently approved the Home Tigercat thumbnail and committed 6.2 as d4abeee.

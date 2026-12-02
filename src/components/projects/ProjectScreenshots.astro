@@ -2,11 +2,12 @@
 import Gallery from '../gallery/Gallery.astro';
 import type { GalleryLayout, GallerySource } from '../gallery/galleryTypes';
 import ProjectSection from './ProjectSection.astro';
-const { sources, carousel = false, detailedImages = false, measuredLayout } = Astro.props as {
+const { sources, carousel = false, detailedImages = false, measuredLayout, photoHeight, radius = 20 } = Astro.props as {
   sources: readonly GallerySource[]; carousel?: boolean; detailedImages?: boolean; measuredLayout?: GalleryLayout;
+  photoHeight?: string; radius?: number;
 };
 ---
 <ProjectSection title="SCREENSHOTS">
   <Gallery label="Project screenshots" {sources} carousel={carousel ? 'strip' : false}
-    {detailedImages} {measuredLayout} defaultContainerWidth={1328} spacing={20} radius={20} />
+    {detailedImages} {measuredLayout} {photoHeight} {radius} defaultContainerWidth={1328} spacing={20} />
 </ProjectSection>

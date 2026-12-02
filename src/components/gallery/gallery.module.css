@@ -69,7 +69,7 @@
 .photoTrack { display: flex; overflow: hidden; scrollbar-width: none; }
 .photoTrack::-webkit-scrollbar { display: none; }
 .photoSet { display: flex; flex: none; gap: 20px; padding-right: 20px; }
-.photoTrack a { flex: none; height: clamp(160px, 31vw, 592px); overflow: hidden; }
+.photoTrack a { flex: none; height: var(--professional-photo-height, clamp(160px, 31vw, 592px)); overflow: hidden; }
 .photoTrack a:focus-visible { outline-offset: -3px; }
 .photoTrack img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (width < 768px) {

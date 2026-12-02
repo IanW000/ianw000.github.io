@@ -69,3 +69,7 @@ Contact cards use `#F6F3ED`, `#F7BEAD` and `#D9F0FF`. The existing vectors rende
 All user-facing image, animation, and video titles must omit media file extensions. Preserve actual filenames and asset paths. Use the shared media title normalization utility when preparing gallery metadata.
 
 Gallery poster geometry and the shared image-style lightbox are the visual baseline for animated artwork. A GIF, animated WebP or optimized MP4 can serve an explicitly classified animation. Loops follow viewport and page visibility, play muted without controls, and use static posters when reduced motion is requested. Manually activated videos use the shared icon controls and retain their media-specific native player features.
+
+### Project introduction text hierarchy
+
+Project introduction subsection headings retain the shared bold cream-white `#F6F3ED`. Ordinary introduction paragraphs, metadata values and list items use `#CCCCCC`. The shared introduction stylesheet applies this to future project pages and to the opening prose on Other. Direct links retain the existing link styling. Mini-project bodies and headings, project title bands, Done Lists, galleries and navigation sit outside the rule.

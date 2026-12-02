@@ -73,3 +73,7 @@ Gallery metadata distinguishes automatically looping artwork from manually activ
 ### Accepted representative architecture and Home featured crop
 
 The owner accepted the representative shared layout, gallery and media lifecycle, carousel, navigation and legacy alias. The Home Tigercat card applies a local focal crop while retaining the shared cover sizing and existing geometry. The crop caps the left inset at the audited offset as the card narrows. Its source remains shared with Game. Only Home requests derivatives sized for its specific cover geometry.
+
+### Scotty professional configuration
+
+Scotty reuses the project page layout, centered introduction, section bands, registry navigation, and professional carousel. An optional photo height lets Scotty retain the audited 540px desktop strip and a narrow-width cap. Its square corners use the gallery's existing radius setting. Tigercat retains the accepted defaults. The actual official anchor points to `https://www.scotty.game/`. The adjacent detail-page links resolve locally. Home and Game retain their existing temporary destinations until 6.6.

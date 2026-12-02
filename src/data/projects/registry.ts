@@ -13,7 +13,7 @@
 
 export type ProjectId = typeof projects[number][0];
 
-const representative = new Set<ProjectId>(['other', 'tigercat-simulator', 'neon-flash']);
+const localDetails = new Set<ProjectId>(['other', 'tigercat-simulator', 'scotty', 'neon-flash']);
 
 export function projectNeighbors(id: ProjectId) {
   const index = projects.findIndex(([key]) => key === id);
@@ -24,7 +24,7 @@ export function projectNeighbors(id: ProjectId) {
 }
 
 export function previewProjectDestination(id: ProjectId): string {
-  return representative.has(id) ? `/${id}/` : `https://www.ianwang.info/${id}`;
+  return localDetails.has(id) ? `/${id}/` : `https://www.ianwang.info/${id}`;
 }
 
 export const scottyOfficial = 'https://www.scotty.game/';

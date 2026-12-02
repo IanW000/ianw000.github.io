@@ -127,3 +127,15 @@ The focused Wix inspection identified TypeTogether Bree Thin Oblique through the
 ### Home Tigercat thumbnail framing
 
 F02 remains the exact approved 1280 × 720 Wix JPEG. The archived Wix transform cropped x=18, y=0, width=1119 and height=720. Home now uses a capped left crop and a 390 × 219 desktop WebP candidate for the whole image under cover. The browser clips it into the existing tile. The Game listing continues to use its existing derivative and framing.
+
+### Milestone 6.3 Scotty screenshot inputs
+
+The owner authorized these audited placements during Milestone 6.2. The exact Wix exports were acquired into ignored staging because no matching private originals were verified. The tracked WebP inputs are lossless and pixel-identical to the decoded PNGs. Astro generates existing responsive and on-demand display derivatives without increasing the source dimensions.
+
+| ID | Audited source | Dimensions | PNG bytes | Tracked WebP bytes |
+| --- | --- | --- | ---: | ---: |
+| P03-image-01 | [obstacle_course.png](https://static.wixstatic.com/media/83ccef_d11aaafd98da4a76a67ea50e09c8c0c2~mv2.png) | 728 × 568 | 952,656 | 494,368 |
+| P03-image-02 | [Dungeon_exit.png](https://static.wixstatic.com/media/83ccef_2d25f0c37ad94cdc8bd0f915bcc17c24~mv2.png) | 962 × 575 | 714,135 | 297,566 |
+| P03-image-03 | [pool_area.png](https://static.wixstatic.com/media/83ccef_00a11f9444b44f8fa682d4fb284e7dca~mv2.png) | 909 × 567 | 999,924 | 493,948 |
+
+The integration ledger is in the ignored `asset-library/milestone-6-review/scotty-integration.json`.

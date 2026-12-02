@@ -161,7 +161,7 @@ test('project section bands are full width and navigation preserves destinations
   }
   const nav = page.getByRole('navigation', { name: 'Project navigation' });
   const previous = nav.getByRole('link', { name: 'Previous Game: Scotty' });
-  await expect(previous).toHaveAttribute('href', 'https://www.ianwang.info/scotty');
+  await expect(previous).toHaveAttribute('href', '/scotty/');
   await expect(previous).toHaveCSS('font-style', 'italic');
   await expect(previous).toHaveCSS('text-decoration-line', 'none');
   const arrow = previous.locator('[data-directional-arrow]');
@@ -172,6 +172,73 @@ test('project section bands are full width and navigation preserves destinations
     return [circle.borderTopWidth, circle.borderRadius, stem.backgroundColor, getComputedStyle(element).transform];
   })).toEqual(['1px', '50%', 'rgb(250, 78, 208)', 'matrix(-1, 0, 0, 1, 0, 0)']);
   await expect(nav.getByRole('link', { name: 'Next Game: DreadArmilla' })).toHaveAttribute('href', 'https://www.ianwang.info/dreadarmilla');
+});
+
+test('Scotty renders the audited professional content, official link and registry neighbors', async ({ page }) => {
+  await page.goto('/scotty/');
+  await expect(page.getByRole('heading', { level: 1, name: 'SCOTTY' })).toBeVisible();
+  await expect(page.getByText('Gameplay Programmer', { exact: true })).toBeVisible();
+  await expect(page.getByText('Visualhawk Studio', { exact: true })).toBeVisible();
+  await expect(page.getByText('Visualhawk Solution Inc.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Sep 11th, 2022', { exact: true })).toBeVisible();
+  const official = page.getByRole('link', { name: 'https://www.scotty.game/', exact: true });
+  await expect(official).toHaveAttribute('href', 'https://www.scotty.game/');
+  await expect(page.locator('main a[href*="itch.io"]')).toHaveCount(0);
+  const navigation = page.getByRole('navigation', { name: 'Project navigation' });
+  const previous = navigation.getByRole('link', { name: 'Previous Game: Tigercat Simulator' });
+  const next = navigation.getByRole('link', { name: 'Next Game: Neon Flash' });
+  await expect(previous).toHaveAttribute('href', '/tigercat-simulator/');
+  await expect(next).toHaveAttribute('href', '/neon-flash/');
+  await expect(navigation.locator('a > [data-directional-arrow]')).toHaveCount(2);
+  await previous.click();
+  await expect(page.getByRole('link', { name: 'Next Game: Scotty' })).toHaveAttribute('href', '/scotty/');
+  await page.goBack();
+  await expect(next).toBeVisible();
+});
+
+test('project introduction text distinguishes body copy from headings and links', async ({ page }) => {
+  for (const route of ['/scotty/', '/tigercat-simulator/', '/neon-flash/']) {
+    await page.goto(route);
+    const intro = page.locator('.project-introduction');
+    await expect(intro.getByRole('heading').first()).toHaveCSS('color', 'rgb(246, 243, 237)');
+    await expect(intro.getByRole('heading').first()).toHaveCSS('font-weight', '700');
+    await expect(intro.locator('p').first()).toHaveCSS('color', 'rgb(204, 204, 204)');
+    await expect(intro.getByRole('link').first()).toHaveCSS('color', 'rgb(246, 243, 237)');
+  }
+  await page.goto('/scotty/');
+  await expect(page.locator('.project-introduction li').first()).toHaveCSS('color', 'rgb(204, 204, 204)');
+  await page.goto('/other/');
+  await expect(page.locator('.project-other-intro p').first()).toHaveCSS('color', 'rgb(204, 204, 204)');
+  await expect(page.locator('.mini-project p').first()).toHaveCSS('color', 'rgb(246, 243, 237)');
+});
+
+test('Scotty shares the three-photo carousel and preserves the audited lightbox order', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/scotty/');
+  const gallery = page.getByRole('region', { name: 'Project screenshots' });
+  await gallery.scrollIntoViewIfNeeded();
+  await expect(gallery.locator('xpath=..')).not.toHaveAttribute('ssr');
+  const titles = ['Level1 Preview', 'Level3 Preview', 'Level2 Preview'];
+  await expect(gallery.getByRole('link')).toHaveCount(titles.length);
+  const items = gallery.getByRole('link');
+  for (const [index, title] of titles.entries()) {
+    await expect(items.nth(index)).toHaveAccessibleName(`View ${title}`);
+  }
+  const track = gallery.locator('[data-professional-carousel]');
+  await expect(track).toHaveCSS('scrollbar-width', 'none');
+  await expect(items.first()).toHaveCSS('height', '540px');
+  await expect(items.first().locator('img')).toHaveCSS('border-radius', '0px');
+  const initial = await track.evaluate((element) => element.scrollLeft);
+  await gallery.getByRole('button', { name: 'Next screenshots' }).click();
+  await expect.poll(() => track.evaluate((element) => element.scrollLeft)).not.toBe(initial);
+  const trigger = gallery.getByRole('link', { name: 'View Level3 Preview' });
+  await trigger.click();
+  const viewer = page.getByRole('dialog');
+  await expect(viewer.getByRole('heading', { name: 'Level3 Preview' })).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(viewer.getByRole('heading', { name: 'Level2 Preview' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
 });
 
 test('Neon Flash shares the introduction midpoint and keeps four mixed groups on a wide display', async ({ page }) => {
