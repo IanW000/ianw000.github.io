@@ -9,9 +9,9 @@ import emailIcon from '../assets/milestone-5/ab-03.svg';
 import telephoneIcon from '../assets/milestone-5/ab-04.svg';
 ---
 
-<PortfolioLayout title="About | Ian Wang" description="About Ian Wang and how to get in touch." activeItem="about">
-  <main>
-    <section class="introduction" aria-labelledby="about-heading">
+<PortfolioLayout activeItem="about">
+  <main id="main-content" tabindex="-1">
+    <section id="ian-wang" class="introduction" aria-labelledby="about-heading">
       <h1 id="about-heading">Ian Wang</h1>
       <div class="intro-grid">
         <div class="bio">
@@ -193,7 +193,7 @@ import telephoneIcon from '../assets/milestone-5/ab-04.svg';
     padding-inline: 4px;
     background: var(--experience-gold);
   }
-  .legend span:last-child { background: var(--experience-cream); color: #626262; }
+  .legend span:last-child { background: var(--experience-cream); color: #595959; }
   .skill .experience { position: relative; padding-inline-start: 24px; white-space: normal; }
   .experience::before {
     content: '';

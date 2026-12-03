@@ -10,7 +10,7 @@ const widths = [...new Set([480, 900, 1440, 1800].map((width) => Math.min(width,
 ---
 
 <article>
-  <a href={projectPath(id)} class="card" aria-label={title}>
+  <a href={projectPath(id)} class="card">
     <div class="preview" style={`--game-crop: ${position}`}>
       <Image src={artwork} alt="" {widths} sizes="(min-width: 760px) calc(50vw - 60px), 100vw"
         format="webp" quality={88} loading={eager ? 'eager' : 'lazy'} />

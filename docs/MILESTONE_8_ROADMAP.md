@@ -2,13 +2,16 @@
 
 Milestones 8.1 and 8.2 are complete and owner-accepted.
 [Milestone 8.3](MILESTONE_8_3_VERIFICATION.md) is complete and owner-accepted.
-Milestone 8.4 awaits separate authorization. Carry forward semantic HTML,
-heading hierarchy, accessible names, keyboard and focus behavior, and contrast.
-Verify page-specific titles and descriptions, canonical origins and URLs,
-Open Graph sharing metadata, sitemap, robots.txt, and legacy alias indexing.
-Exclude the six development-only verification routes from public output while
-preserving their test-build access. The canonical domain, metadata content,
-social preview artwork, and other owner-dependent decisions require approval.
+[Milestone 8.4](MILESTONE_8_4_VERIFICATION.md) is complete and owner-accepted.
+Milestone 8.5 awaits separate authorization. Audit all public external
+links, including project repositories, official sites and LinkedIn.
+Verify live video availability, playback and YouTube captions, and
+assess outstanding external-media accessibility. Distinguish intentional
+third-party services from Wix runtime dependencies. Verify whether both
+Wix Graphic Web Design showcases will survive Premium cancellation and
+domain migration. Obtain approval for replacements, removals or material
+redesigns. Preserve the retired Taoyou entry as plain text and leave its
+former URL unvisited.
 
 Carry representative live external-media verification into 8.5 and recheck
 the agreed release coverage in 8.6. Preserve the accepted Windows WebKit and

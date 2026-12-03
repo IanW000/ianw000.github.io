@@ -114,3 +114,22 @@ clicks, reduced-motion cross-page clicks, and history traversal retain their
 native or immediate paths. Same-page Contact adds one history entry and reuses
 it on repeat clicks. The shared handler clamps the destination to the natural
 document height. Native fragments use the browser's equivalent clamp.
+
+### Release routing and metadata
+
+The default Astro production build emits `dist/` with the public portfolio,
+legacy Other alias and SEO outputs. Development and the explicit verification
+configuration inject fixture pages and sample endpoints from
+`src/verification/`. Verification builds emit a separate
+`dist-verification/` tree, so fixture pages and their derived assets cannot
+linger in a release artifact. Automated interaction tests target the
+verification build, while release checks target the public output.
+
+The owner approved the www origin. Use Astro's configured site URL for
+canonicals, JSON-LD, sitemap and social images. The typed page metadata
+inventory builds project entries from the existing registry and listing
+artwork. The Other alias retains its canonical and native fallback. The
+[8.4 report](MILESTONE_8_4_VERIFICATION.md) records the owner-accepted
+metadata and social previews. Public pages expose a native, focus-revealed
+skip link. Existing motion behavior and the documented accessibility
+limitations are accepted for the current release.

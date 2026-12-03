@@ -21,17 +21,17 @@ for (const [index, item] of gameLayout.items.entries()) {
 }
 ---
 
-<PortfolioLayout title="UI/UX Design | Ian Wang" description="Ian Wang’s interface and experience design portfolio." activeItem="ui-ux">
-  <main>
+<PortfolioLayout activeItem="ui-ux">
+  <main id="main-content" tabindex="-1">
     <h1 class="portfolio-page-label">UI/UX Design</h1>
-    <section class="mobile-ui" aria-labelledby="mobile-ui">
+    <section class="mobile-ui">
       <h2 id="mobile-ui" class="collection-heading primary-heading">MOBILE APP UI</h2>
       <div class="ui-body mobile-body">
         <Gallery label="Mobile App UI" sources={mobileApp} defaultContainerWidth={1360}
           radius={20} captionedColumns {additionalThumbnailWidths} />
       </div>
     </section>
-    <section class="game-ui" aria-labelledby="game-ui">
+    <section class="game-ui">
       <h2 id="game-ui" class="collection-heading primary-heading">GAME UI</h2>
       <p class="ui-body notes">
         ※ The images below only present 2D Game UI. If you would like to check dynamic UI animation &amp; sound effects &amp; HUDs,<br />

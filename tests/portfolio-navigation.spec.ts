@@ -183,7 +183,11 @@ test.describe('without JavaScript', () => {
     await page.goto('/game/');
     // This WebKit port's default Tab traversal omits links. Exercise keyboard activation directly.
     if (browserName === 'webkit') await logo(page).focus();
-    else await page.keyboard.press('Tab');
+    else {
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('link', { name: 'Skip to Main Content' })).toBeFocused();
+      await page.keyboard.press('Tab');
+    }
     await expect(logo(page)).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL('/');
@@ -229,7 +233,7 @@ for (const [width, height] of viewports) {
       }
     }
     if (width < 1024) {
-      for (const item of [logo(page), ...await nav(page).getByRole('link').all()]) {
+      for (const item of [page.getByRole('link', { name: 'Skip to Main Content' }), logo(page), ...await nav(page).getByRole('link').all()]) {
         await page.keyboard.press('Tab');
         await expect(item).toBeFocused();
       }

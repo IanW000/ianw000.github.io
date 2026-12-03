@@ -7,13 +7,12 @@ import HomeProjectFade from '../components/HomeProjectFade.astro';
 import PortfolioFooter from '../components/PortfolioFooter.astro';
 import { homeArtwork } from '../data/homeArtwork';
 import { homeProjects } from '../data/homeProjects';
-import { introduction } from '../data/homeIntroduction';
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import '../styles/home.css';
 ---
 
-<PortfolioLayout title="Gameplay Programmer | Ian Wang" description={introduction} activeItem="home">
-  <main tabindex="-1" data-home-document="/">
+<PortfolioLayout activeItem="home">
+  <main id="main-content" tabindex="-1" data-home-document="/">
     <HomeHero />
     <section aria-labelledby="games-title">
       <h2 id="games-title" class="section-heading games-heading" data-home-section="games-heading">GAME DEVELOPMENT</h2>

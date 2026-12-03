@@ -12,10 +12,10 @@ const webLinks = ['https://ian9807281.wixsite.com/metamental', 'https://ian98072
 const bannerWidths = (max: number) => [...new Set([480, 960, 1440, 1820].map((width) => Math.min(width, max)))];
 ---
 
-<PortfolioLayout title="Graphic Design | Ian Wang" description="Ian Wang’s graphic design portfolio." activeItem="graphic">
-  <main>
+<PortfolioLayout activeItem="graphic">
+  <main id="main-content" tabindex="-1">
     <h1 class="portfolio-page-label">Graphic Design</h1>
-    <section aria-labelledby="commercial">
+    <section>
       <h2 id="commercial" class="collection-heading primary-heading">COMMERCIAL ARTWORKS</h2>
       <div class="collection-body commercial">
         <Gallery label="Commercial Artworks" sources={commercial} defaultContainerWidth={1360}

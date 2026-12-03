@@ -4,6 +4,8 @@ import baseline from './playwright.config';
 const coverage = [
   // Route smoke tests and native navigation.
   'browser compatibility', 'Home and Game project links', 'static Other alias',
+  'Game project cards', 'gallery landmarks are distinct', 'video selectors expose',
+  'About project-based experience text', 'skip link reveals',
   'native anchors retain Home and Contact', 'portfolio section and footer spacing at 1440px',
   // Home and Contact motion.
   'hero plays and survives', 'autoplay rejection', 'reduced motion requests no hero',
@@ -26,7 +28,7 @@ export default defineConfig({
   ...baseline,
   use: { ...baseline.use, baseURL },
   webServer: {
-    command: `node ./node_modules/astro/bin/astro.mjs preview --ignore-lock --host 127.0.0.1 --port ${port}`,
+    command: `node ./node_modules/astro/bin/astro.mjs preview --config astro.verification.config.mjs --ignore-lock --host 127.0.0.1 --port ${port}`,
     url: baseURL,
     reuseExistingServer: false,
   },

@@ -13,7 +13,7 @@ test('Home and Game project links support reload, history and modified clicks', 
   await expect(page).toHaveURL(/\/tigercat-simulator\/$/);
 
   await page.goto('/game/');
-  const other = page.getByRole('link', { name: 'Other', exact: true });
+  const other = page.getByRole('link', { name: 'Other Solo-dev', exact: true });
   const opened = context.waitForEvent('page');
   await other.click({ modifiers: ['ControlOrMeta'] });
   const tab = await opened;

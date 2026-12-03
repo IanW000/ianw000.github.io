@@ -114,7 +114,7 @@ for (const deviceScaleFactor of [1, 2]) {
       await page.goto('/ui-ux/');
       const region = page.getByRole('region', { name: 'Mobile App UI', exact: true });
       for (const name of ['EasyLife', 'Best Taste']) {
-        const image = region.getByRole('img', { name, exact: true });
+        const image = region.getByRole('link', { name: `View ${name}`, exact: true }).getByRole('img');
         await expect.poll(() => image.evaluate((element: HTMLImageElement) => {
           if (!element.complete || !element.naturalWidth) return 0;
           const selected = element.srcset.split(',').map((candidate) => candidate.trim().split(/\s+/))

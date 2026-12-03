@@ -25,9 +25,9 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open the local URL printed by Astro. Click the counter, follow the foundation
-check link, then reload the nested page. With JavaScript disabled, the page
-text and link remain usable and the counter retains its initial value.
+Open the local URL printed by Astro. The development server includes
+`/foundation-state-check/` for the counter and the gallery verification
+routes for interaction checks.
 
 ```powershell
 npm.cmd run check
@@ -35,12 +35,14 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-Preview serves the generated `dist/` output. To run automated tests, install
-the browser once and run the suite. The suite builds and starts its own preview.
+Preview serves the public `dist/` artifact. The verification build uses
+`dist-verification/` and includes the local fixtures. Install Chromium once
+and run the verification or release suite as needed.
 
 ```powershell
 npx.cmd playwright install chromium
 npm.cmd run test:e2e
+npm.cmd run test:release
 ```
 
 ## Assets and fonts
@@ -64,9 +66,9 @@ the background, hover GAME, and Tab through the logo and links to check
 focus. The menu links use technical preview destinations.
 
 The portfolio shells at `/`, `/game/`, `/graphic/`, `/ui-ux/` and `/about/`
-use the shared production destination map. On Home, increment the counter,
-scroll down, and activate either the logo or HOME. The document and counter
-state are preserved. Try CONTACT from a different route and from About,
+use the shared production destination map. On Home, scroll down and activate
+either the logo or HOME. The document and hero playback are preserved. Use
+`/foundation-state-check/` to verify counter state. Try CONTACT from a different route and from About,
 reload `/about/#contact`, then use ABOUT and browser history to check the
 destinations. Narrow widths show an interim wrapping navigation list.
 The site uses local WOFF2 files with bundled licenses. See the

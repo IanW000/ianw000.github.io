@@ -67,7 +67,7 @@ export default function ProjectVideoIsland({ label, items }: {
             </button>
           ))}
         </div>
-        {items.length > 1 && <div className="project-video-rail" aria-label="Select video">
+        {items.length > 1 && <div className="project-video-rail" role="group" aria-label="Select video">
           {items.map((video, position) => (
             <button key={video.id} type="button" disabled={!hydrated} aria-label={mediaTitle(video.title)}
               aria-pressed={index === position} onClick={() => setIndex(position)}>

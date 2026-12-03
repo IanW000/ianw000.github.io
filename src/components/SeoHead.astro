@@ -1,0 +1,46 @@
+---
+import { getImage } from 'astro:assets';
+import { defaultPreview, linkedinUrl, professionalTitle, siteName, type PageMetadata } from '../data/seo';
+
+interface Props { path: string; metadata: PageMetadata; }
+const { path, metadata } = Astro.props;
+if (!Astro.site) throw new Error('Set the canonical site origin in Astro config.');
+const canonical = new URL(path, Astro.site).href;
+const { title, description, preview, imageAlt } = metadata;
+let card = defaultPreview;
+if (preview && imageAlt) {
+  const width = Math.min(preview.width, 1200);
+  const derivative = await getImage({ src: preview, width, format: 'jpeg', quality: 88 });
+  card = { src: derivative.src, width, height: Math.round(preview.height * width / preview.width), alt: imageAlt };
+}
+const imageUrl = new URL(card.src, Astro.site).href;
+const aboutUrl = new URL('/about/', Astro.site);
+const personId = new URL('#ian-wang', aboutUrl).href;
+const person = {
+  '@type': 'Person', '@id': personId, name: siteName, jobTitle: professionalTitle,
+  url: aboutUrl.href, sameAs: [linkedinUrl],
+};
+const graph = path === '/'
+  ? [person, { '@type': 'WebSite', '@id': new URL('/#website', Astro.site).href, name: siteName, url: canonical, author: { '@id': personId } }]
+  : path === '/about/'
+    ? [person, { '@type': 'ProfilePage', '@id': canonical, url: canonical, name: title, mainEntity: { '@id': personId } }]
+    : [];
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
+---
+<link rel="canonical" href={canonical} />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:type" content={metadata.type} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={card.alt} />
+<meta property="og:image:width" content={String(card.width)} />
+<meta property="og:image:height" content={String(card.height)} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={card.alt} />
+{graph.length > 0 && <script type="application/ld+json" is:inline set:html={jsonLd}></script>}

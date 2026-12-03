@@ -10,8 +10,11 @@
     "dev": "astro dev",
     "check": "astro check && tsc --noEmit",
     "build": "astro build",
+    "build:verification": "astro build --config astro.verification.config.mjs",
     "preview": "astro preview",
-    "test:e2e": "npm run build && playwright test"
+    "preview:verification": "astro preview --config astro.verification.config.mjs",
+    "test:e2e": "npm run build:verification && playwright test",
+    "test:release": "npm run build && playwright test --config playwright.release.config.ts"
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",

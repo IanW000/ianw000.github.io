@@ -474,3 +474,17 @@ fully loaded appearance and Milestone 8.2 thumbnail optimization are
 preserved. The owner accepted the documented compatibility limits for
 the desktop-first release. Milestone 8.3 is closed.
 See the [verification report](MILESTONE_8_3_VERIFICATION.md).
+
+### Milestone 8.4 owner acceptance
+
+The owner accepted static SEO for all 15 public routes, the canonical
+www origin and trailing-slash policy, the redesigned default social
+card and its thumbnail readability, and all ten project cards.
+The owner also accepted About's 4.86:1 contrast correction, the
+native keyboard bypass, and the release and verification build
+separation. Existing automatic motion and the documented motion,
+media and résumé accessibility limitations are accepted for this release.
+The final scan detected zero automated violations across 32 sampled states.
+Strict checks, 145 Chromium tests, the focused browser checks and three
+release artifact checks passed. Milestone 8.4 is closed.
+See the [verification report](MILESTONE_8_4_VERIFICATION.md).

@@ -12,7 +12,26 @@
 | 5 — Main Page Reconstruction | Rebuild Game, Graphic, UI/UX, About and Contact. | Complete and owner-accepted, including the final Contact refinements. |
 | 6 — Individual Project Pages | Reconstruct project detail pages, including Other as a mini-project collection at `/other/`. Integrate internal project navigation. | 6.1 through 6.7 complete and owner-accepted. [Report](MILESTONE_6_VERIFICATION.md) |
 | 7 — Mobile & Responsive Design | Refine mobile and tablet layouts and obtain owner review of dedicated adaptations. May follow the initial release. | Deferred / Optional |
-| 8 — Quality and optimization | Profile, optimize measured bottlenecks, verify browser compatibility, accessibility and SEO, and audit external links and Wix independence. | 8.1 through [8.3](MILESTONE_8_3_VERIFICATION.md) complete and owner-accepted. 8.4 awaits separate authorization. [Roadmap](MILESTONE_8_ROADMAP.md) |
-| 9 — Deployment | With owner approval, use Actions and Pages, verify deployed routes, arrange domain and HTTPS, obtain final acceptance, then cancel Wix only with explicit approval. | Pending |
+| 8 — Quality and optimization | Profile, optimize measured bottlenecks, verify browser compatibility, accessibility and SEO, and audit external links and Wix independence. | 8.1 through [8.4](MILESTONE_8_4_VERIFICATION.md) complete and owner-accepted. 8.5 awaits separate authorization. [Roadmap](MILESTONE_8_ROADMAP.md) |
+| 9 — Deployment | With owner approval, use Actions and Pages, verify deployed routes, arrange domain and HTTPS, produce the Owner Maintenance Guide, obtain final acceptance, then cancel Wix only with explicit approval. | Pending |
+
+### Milestone 9 Owner Maintenance Guide
+
+Deliver `docs/MAINTENANCE_GUIDE.md` after the deployment and domain
+procedures are finalized. Use the final repository's actual paths,
+commands, data structures and practical examples so the owner can
+maintain and publish the portfolio independently of Wix and AI tools.
+
+- Map the repository and its sources of truth. Show how to edit Home
+  and About, including experience, education, skills and contact details,
+  and replace the résumé PDF.
+- Cover project pages, gallery images, animated artwork, YouTube,
+  the project registry and circular navigation, SEO and social previews,
+  and management of private originals and optimized production assets.
+- Document development and preview commands, verification and release
+  builds, and regression testing.
+- Document GitHub Desktop commits and publishing, GitHub Actions
+  deployment, release rollback, domain renewal, DNS management,
+  and safe dependency updates.
 
 The initial release path proceeds through 2.7, desktop gallery and reconstruction work, quality and optimization (8), and approved deployment (9). Milestones 2.6 and 7 are optional for this release and are not dependencies. Desktop reflow, basic narrow accessibility, testing and optimization apply throughout. See [current status](PROJECT_STATUS.md) and [acceptance criteria](ACCEPTANCE_CRITERIA.md).

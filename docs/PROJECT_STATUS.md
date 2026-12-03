@@ -1,12 +1,19 @@
 # Project status
 
+Milestone 8.4 is complete and owner-accepted. The owner approved the
+public SEO metadata, all social previews, About contrast, native
+keyboard bypass, and build separation. The owner retained the existing
+motion behavior and accepted the documented accessibility limitations.
+Milestone 8.5, External Links and Wix Independence, awaits separate
+authorization. See the
+[Milestone 8.4 report](MILESTONE_8_4_VERIFICATION.md).
+
 Milestone 8.3 is complete and owner-accepted. The narrow project-title fallback
 stabilizes DreadArmilla at 390px while preserving loaded typography.
 Chromium startup CLS was 0.00898 in every normal and delayed 390px run.
 Strict checks, the 140-test Chromium suite and both production builds passed.
 The cross-engine matrix and owner checklist are in the
 [Milestone 8.3 verification report](MILESTONE_8_3_VERIFICATION.md).
-Milestone 8.4, Accessibility and SEO, awaits separate authorization.
 
 Milestone 8.2 is complete and owner-accepted.
 UI/UX now offers an intermediate 768px gallery thumbnail. Cold startup

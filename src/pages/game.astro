@@ -5,8 +5,8 @@ import GameListingCard from '../components/GameListingCard.astro';
 import { professionalGames, sideGames } from '../data/gameListing';
 ---
 
-<PortfolioLayout title="Game Development | Ian Wang" description="Ian Wang’s game development portfolio." activeItem="game">
-  <main>
+<PortfolioLayout activeItem="game">
+  <main id="main-content" tabindex="-1">
     <h1 class="page-label">Game Development</h1>
     <section aria-labelledby="professionals">
       <h2 id="professionals">PROFESSIONAL PROJECTS</h2>

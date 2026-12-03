@@ -35,3 +35,22 @@
 :where(.inline-gutter) {
   padding-inline: clamp(1rem, 4vw, var(--desktop-gutter));
 }
+
+.skip-to-main {
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 11;
+  clip-path: inset(50%);
+  padding: 8px 12px;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.skip-to-main:focus { clip-path: none; }
+
+#main-content { scroll-margin-block-start: calc(var(--header-height) + 12px); }
+
+@media (width < 1024px) {
+  #main-content { scroll-margin-block-start: 12px; }
+}

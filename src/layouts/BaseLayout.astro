@@ -2,14 +2,21 @@
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import { publicMetadata } from '../data/seo';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
   lang?: string;
 }
 
 const { title, description, lang = 'en' } = Astro.props;
+const { pathname } = Astro.url;
+const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+const metadata = publicMetadata.get(path);
+if (!metadata && !title) throw new Error(`Missing page metadata for ${path}`);
+const documentDescription = metadata?.description ?? description;
 ---
 
 <!doctype html>
@@ -17,10 +24,13 @@ const { title, description, lang = 'en' } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <title>{metadata?.title ?? title}</title>
+    {documentDescription && <meta name="description" content={documentDescription} />}
+    {metadata ? <SeoHead {path} {metadata} /> : <meta name="robots" content="noindex, nofollow" />}
   </head>
   <body>
+    {/* An explicit tab stop keeps the bypass link reachable in WebKit's default traversal. */}
+    {metadata && <a class="skip-to-main" href="#main-content" tabindex="0">Skip to Main Content</a>}
     <slot name="header" />
     <slot />
   </body>
