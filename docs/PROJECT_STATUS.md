@@ -7,7 +7,13 @@ motion behavior and accepted the documented accessibility limitations.
 Milestone 8.5, External Links and Wix Independence, is complete and
 owner-accepted. The owner confirmed both independently published Wix
 showcases and accepted the Toy Mania alias and the Seneca, CairDrop
-and Visualhawk corrections. Milestone 8.6 awaits separate authorization.
+and Visualhawk corrections.
+
+Milestones 8.1–8.6 and Milestone 8, Testing & Optimization, are complete
+and owner-accepted. The website is an owner-accepted release candidate.
+The owner accepted the [Milestone 8.6 verification](MILESTONE_8_6_VERIFICATION.md)
+and the GO recommendation. Milestone 9, Deployment & Domain Migration,
+is next and has not started. The website migration remains open.
 See the
 [Milestone 8.5 report](MILESTONE_8_5_VERIFICATION.md) and the
 [Milestone 8.4 report](MILESTONE_8_4_VERIFICATION.md).

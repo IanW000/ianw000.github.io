@@ -504,3 +504,13 @@ aliases remain outside the 15-route sitemap. Strict checks and targeted
 verification passed. Milestone 8.5 is closed. Documented media,
 motion and third-party limits and deployment follow-ups carry forward.
 See the [verification report](MILESTONE_8_5_VERIFICATION.md).
+
+### Milestone 8.6 release acceptance
+
+The owner passed the final manual checks for the Home hero and navigation,
+project navigation, galleries and keyboard interactions, video playback
+and switching, Contact navigation and portrait layout, and résumé PDF
+access. Milestone 8.6 and all of Milestone 8 are complete and
+owner-accepted. The [verification report](MILESTONE_8_6_VERIFICATION.md)
+records the accepted release candidate, GO recommendation, and
+non-blocking limitations. Milestone 9 awaits separate authorization.

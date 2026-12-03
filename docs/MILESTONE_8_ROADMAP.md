@@ -6,8 +6,12 @@ Milestones 8.1 and 8.2 are complete and owner-accepted.
 [Milestone 8.5](MILESTONE_8_5_VERIFICATION.md) is complete and owner-accepted.
 The final release has 26 unique outbound HTTP(S) destinations and two
 intentional Wix Free Site links. The 15 public routes passed the Wix-blocked
-audit. Milestone 8.6 awaits separate authorization. Preserve the retired
-Taoyou entry as plain text.
+audit. Preserve the retired Taoyou entry as plain text.
+
+[Milestone 8.6](MILESTONE_8_6_VERIFICATION.md) is complete and
+owner-accepted. All six submilestones and Milestone 8, Testing &
+Optimization, are closed. The release candidate received a GO for
+Milestone 9, which awaits separate authorization.
 
 Carry the documented media-accessibility limits into final release review.
 Preserve the accepted Windows WebKit and
