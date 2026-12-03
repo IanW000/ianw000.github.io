@@ -12,8 +12,8 @@ and Visualhawk corrections.
 Milestones 8.1–8.6 and Milestone 8, Testing & Optimization, are complete
 and owner-accepted. The website is an owner-accepted release candidate.
 The owner accepted the [Milestone 8.6 verification](MILESTONE_8_6_VERIFICATION.md)
-and the GO recommendation. Milestone 9, Deployment & Domain Migration,
-is next and has not started. The website migration remains open.
+and the GO recommendation. [Milestone 9.1 deployment preparation](MILESTONE_9_1_DEPLOYMENT_PLAN.md)
+is complete and owner-accepted. [Milestone 9.2](MILESTONE_9_ROADMAP.md#92--initial-github-pages-deployment) is next and has not started. The website migration remains open.
 See the
 [Milestone 8.5 report](MILESTONE_8_5_VERIFICATION.md) and the
 [Milestone 8.4 report](MILESTONE_8_4_VERIFICATION.md).

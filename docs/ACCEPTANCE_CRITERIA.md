@@ -514,3 +514,13 @@ access. Milestone 8.6 and all of Milestone 8 are complete and
 owner-accepted. The [verification report](MILESTONE_8_6_VERIFICATION.md)
 records the accepted release candidate, GO recommendation, and
 non-blocking limitations. Milestone 9 awaits separate authorization.
+
+### Milestone 9.1 owner acceptance
+
+The owner accepted the [deployment plan](MILESTONE_9_1_DEPLOYMENT_PLAN.md)
+and [roadmap](MILESTONE_9_ROADMAP.md). GitHub Pages, main, manual Actions
+dispatch, and Linux release checks are approved. Initial public verification
+on the default Pages host precedes Wix-managed DNS pointing. Milestone 9.1
+is closed. Milestone 9.2 awaits separate authorization, with workflow review
+and manual commit before integration and dispatch. DNS preflight and
+cutover retain their own approval gate in 9.3.
