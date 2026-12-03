@@ -7,7 +7,7 @@ export const introduction = [
 
 export const education = [
   {"title":"Bachelor of Arts with Honours","program":"Program - Digital Media Game Arts","organization":"York University ↗","dates":"Toronto, ON · Sep 2019 - Jun 2022","href":"https://www.yorku.ca/"},
-  {"title":"College Diploma","program":"Program - Interactive Media Design","organization":"Seneca College ↗","dates":"Toronto, ON · Sep 2017 - Jun 2019","href":"http://www.senecacollege.ca/"},
+  {"title":"College Diploma","program":"Program - Interactive Media Design","organization":"Seneca College ↗","dates":"Toronto, ON · Sep 2017 - Jun 2019","href":"https://www.senecapolytechnic.ca/home.html"},
 ] as const;
 
 interface WorkExperience {
@@ -20,7 +20,7 @@ interface WorkExperience {
 export const work: readonly WorkExperience[] = [
   {"title":"Software Developer - Fulltime","organization":"Tigercat Industries Inc. ↗","dates":"Cambridge, ON · May 2023 - Sep 2025","href":"https://www.tigercat.com/"},
   {"title":"Unreal Developer - Freelance","organization":"OYA Black Arts Coalition ↗","dates":"Toronto, ON · Dec 2022 - Mar 2023","href":"https://oyablackarts.org/"},
-  {"title":"Unity Gameplay Programmer - Contract","organization":"Visualhawk Solutions Inc. ↗","dates":"Toronto, ON · Jun 2022 - Mar 2023","href":"https://www.scotty.game/"},
+  {"title":"Unity Gameplay Programmer - Contract","organization":"Visualhawk Solutions Inc. ↗","dates":"Toronto, ON · Jun 2022 - Mar 2023","href":"https://visualhawksolutions.com/"},
   {"title":"Artist Assistant - Contract","organization":"The Bentway Toronto ↗","dates":"Toronto, ON · Sep 2021 - Oct 2021","href":"https://www.thebentway.ca/"},
   {"title":"Graphic Designer - Intern","organization":"Taoyou Technology Co.,Ltd","dates":"Tianjin, China · May 2020 - Aug 2020"},
   {"title":"Graphic Designer - Intern","organization":"Chengpin Creative Design ↗","dates":"Toronto, ON · Apr 2019 - May 2019","href":"https://www.chengpin.ca/graphic-design"},

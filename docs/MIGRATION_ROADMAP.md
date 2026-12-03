@@ -12,8 +12,14 @@
 | 5 — Main Page Reconstruction | Rebuild Game, Graphic, UI/UX, About and Contact. | Complete and owner-accepted, including the final Contact refinements. |
 | 6 — Individual Project Pages | Reconstruct project detail pages, including Other as a mini-project collection at `/other/`. Integrate internal project navigation. | 6.1 through 6.7 complete and owner-accepted. [Report](MILESTONE_6_VERIFICATION.md) |
 | 7 — Mobile & Responsive Design | Refine mobile and tablet layouts and obtain owner review of dedicated adaptations. May follow the initial release. | Deferred / Optional |
-| 8 — Quality and optimization | Profile, optimize measured bottlenecks, verify browser compatibility, accessibility and SEO, and audit external links and Wix independence. | 8.1 through [8.4](MILESTONE_8_4_VERIFICATION.md) complete and owner-accepted. 8.5 awaits separate authorization. [Roadmap](MILESTONE_8_ROADMAP.md) |
-| 9 — Deployment | With owner approval, use Actions and Pages, verify deployed routes, arrange domain and HTTPS, produce the Owner Maintenance Guide, obtain final acceptance, then cancel Wix only with explicit approval. | Pending |
+| 8 — Quality and optimization | Profile, optimize measured bottlenecks, verify browser compatibility, accessibility and SEO, and audit external links and Wix independence. | 8.1 through [8.5](MILESTONE_8_5_VERIFICATION.md) complete and owner-accepted. 8.6 awaits separate authorization. [Roadmap](MILESTONE_8_ROADMAP.md) |
+| 9 — Deployment | With owner approval, use Actions and Pages, verify deployed routes, point Wix-managed DNS to GitHub Pages, validate HTTPS, produce the Owner Maintenance Guide and obtain final acceptance. Preserve the old Wix site and account. | Pending |
+
+At cutover, verify both legacy aliases on GitHub Pages, including the
+Toy Mania URL with and without a trailing slash,
+then have the owner update the LinkedIn backlink. Reopen the MetaMental
+and CairDrop free-site URLs after DNS pointing and again after Wix Premium
+Core expires on April 8, 2027.
 
 ### Milestone 9 Owner Maintenance Guide
 

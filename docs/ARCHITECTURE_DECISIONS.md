@@ -133,3 +133,13 @@ artwork. The Other alias retains its canonical and native fallback. The
 metadata and social previews. Public pages expose a native, focus-revealed
 skip link. Existing motion behavior and the documented accessibility
 limitations are accepted for the current release.
+
+### Hosting transition and domain ownership
+
+Keep `ianwang.info` registered at Wix with Wix managing DNS. The canonical
+origin stays `https://www.ianwang.info`. Milestone 9 will point DNS to
+GitHub Pages after authorization. The Wix site and account are retained,
+and the owner has disabled Core auto-renewal for the plan ending April 8,
+2027. Wix independence applies to website hosting, paid plan requirements,
+and unintended runtime dependencies. Registrar and DNS services remain
+with Wix. See the [Stage A decision record](MILESTONE_8_5_VERIFICATION.md).

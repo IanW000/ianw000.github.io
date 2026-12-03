@@ -488,3 +488,19 @@ The final scan detected zero automated violations across 32 sampled states.
 Strict checks, 145 Chromium tests, the focused browser checks and three
 release artifact checks passed. Milestone 8.4 is closed.
 See the [verification report](MILESTONE_8_4_VERIFICATION.md).
+
+### Milestone 8.5 owner acceptance
+
+The owner passed all manual checks and accepted both independently
+published Wix Free Site links, Toy Mania legacy compatibility, the
+Seneca HTTPS destination, the CairDrop label, and separate Visualhawk
+employer and Scotty project destinations. The 15-route Wix-blocked
+audit and nine interaction checks recorded 513 local requests with no
+Wix attempts. All 24 unique YouTube videos played across the inventory
+of 25 placements, and Maxverse retained its 48-second cue.
+
+The final release contains 838 files totaling 342,374,723 bytes. Both
+aliases remain outside the 15-route sitemap. Strict checks and targeted
+verification passed. Milestone 8.5 is closed. Documented media,
+motion and third-party limits and deployment follow-ups carry forward.
+See the [verification report](MILESTONE_8_5_VERIFICATION.md).

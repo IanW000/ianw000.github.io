@@ -3,23 +3,20 @@
 Milestones 8.1 and 8.2 are complete and owner-accepted.
 [Milestone 8.3](MILESTONE_8_3_VERIFICATION.md) is complete and owner-accepted.
 [Milestone 8.4](MILESTONE_8_4_VERIFICATION.md) is complete and owner-accepted.
-Milestone 8.5 awaits separate authorization. Audit all public external
-links, including project repositories, official sites and LinkedIn.
-Verify live video availability, playback and YouTube captions, and
-assess outstanding external-media accessibility. Distinguish intentional
-third-party services from Wix runtime dependencies. Verify whether both
-Wix Graphic Web Design showcases will survive Premium cancellation and
-domain migration. Obtain approval for replacements, removals or material
-redesigns. Preserve the retired Taoyou entry as plain text and leave its
-former URL unvisited.
+[Milestone 8.5](MILESTONE_8_5_VERIFICATION.md) is complete and owner-accepted.
+The final release has 26 unique outbound HTTP(S) destinations and two
+intentional Wix Free Site links. The 15 public routes passed the Wix-blocked
+audit. Milestone 8.6 awaits separate authorization. Preserve the retired
+Taoyou entry as plain text.
 
-Carry representative live external-media verification into 8.5 and recheck
-the agreed release coverage in 8.6. Preserve the accepted Windows WebKit and
+Carry the documented media-accessibility limits into final release review.
+Preserve the accepted Windows WebKit and
 branded Chrome coverage limits in the final release record.
 The release remains desktop-first. Preserve basic
 narrow navigation, keyboard access, and overflow safeguards. Milestone 7
-remains deferred. Publishing, DNS changes, and Wix cancellation remain in
-Milestone 9 under separate authorization.
+remains deferred. Publishing and DNS pointing remain in Milestone 9 under
+separate authorization. The owner already disabled Wix Premium renewal.
+The Wix-registered domain stays active with its own renewal.
 
 [Performance and release baseline](MILESTONE_8_PERFORMANCE_BASELINE.md)
 

@@ -11,7 +11,7 @@ const excluded = [
   '/gallery-check/sample-1-display.svg',
 ];
 
-test('the release ships only canonical portfolio pages, plus the Other alias', async ({ request, page }) => {
+test('the release sitemap lists canonical pages and excludes both legacy aliases', async ({ request, page }) => {
   const robots = await request.get('/robots.txt');
   expect(robots.ok()).toBe(true);
   expect(await robots.text()).toBe(`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
@@ -23,11 +23,82 @@ test('the release ships only canonical portfolio pages, plus the Other alias', a
     expect(existsSync(resolve('dist', path.slice(1))), path).toBe(false);
     expect((await request.get(path)).status(), path).toBe(404);
   }
-  const alias = await request.get('/copy-of-scotty/');
-  expect(await alias.text()).toContain(`href="${origin}/other/"`);
-  expect(await alias.text()).not.toMatch(/name="robots"[^>]*noindex/);
-  await page.goto('/copy-of-scotty/');
-  await expect(page).toHaveURL('/other/');
+  for (const [aliasPath, canonicalPath] of [['/copy-of-scotty/', '/other/'], ['/toy-mania-1/', '/toy-mania/']]) {
+    const alias = await request.get(aliasPath);
+    expect(alias.status()).toBe(200);
+    const html = await alias.text();
+    expect(html).toContain(`href="${origin}${canonicalPath}"`);
+    expect(html).not.toMatch(/name="robots"[^>]*noindex/);
+    await page.goto(aliasPath);
+    await expect(page).toHaveURL(canonicalPath);
+  }
+});
+
+test('Toy Mania supports both historical URL forms and a native fallback', async ({ page, request }) => {
+  expect(existsSync(resolve('dist/toy-mania-1/index.html'))).toBe(true);
+  const html = await (await request.get('/toy-mania-1/')).text();
+  expect(html).toContain('http-equiv="refresh" content="0;url=/toy-mania/"');
+
+  for (const path of ['/toy-mania-1', '/toy-mania-1/']) {
+    await page.goto(path);
+    await expect(page).toHaveURL('/toy-mania/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/toy mania/i);
+  }
+
+  // Suppress refresh to exercise the native link with JavaScript still disabled.
+  await page.route('**/toy-mania-1/', (route) => route.fulfill({
+    contentType: 'text/html',
+    body: html.replace(/<meta http-equiv="refresh"[^>]+>/, ''),
+  }));
+  await page.goto('/toy-mania-1/');
+  await page.getByRole('link', { name: 'Continue to Toy Mania' }).click();
+  await expect(page).toHaveURL('/toy-mania/');
+  const nav = page.getByRole('navigation', { name: 'Project navigation' });
+  await expect(nav.getByRole('link', { name: /^Previous Game:/ })).toHaveAttribute('href', '/dummy-insomnia/');
+  await expect(nav.getByRole('link', { name: /^Next Game:/ })).toHaveAttribute('href', '/traffic-jam/');
+});
+
+test.describe('targeted runtime isolation', () => {
+  test.use({ javaScriptEnabled: true });
+
+  test('approved external links render without outbound resource requests', async ({ page }) => {
+    const external: string[] = [];
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('response', (response) => {
+      if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+    });
+    await page.route('**/*', (route) => {
+      const url = new URL(route.request().url());
+      if (url.hostname !== '127.0.0.1') {
+        external.push(url.href);
+        return route.abort();
+      }
+      return route.continue();
+    });
+    const check = async (label: string, href: string) => {
+      const link = page.getByRole('link', { name: label, exact: true });
+      await expect(link).toHaveAttribute('href', href);
+      await expect(link).toHaveAttribute('target', '_blank');
+    };
+    await page.goto('/about/');
+    await check('Seneca College ↗', 'https://www.senecapolytechnic.ca/home.html');
+    await check('Visualhawk Solutions Inc. ↗', 'https://visualhawksolutions.com/');
+    await page.goto('/graphic/');
+    await check('View MetaMental', 'https://ian9807281.wixsite.com/metamental');
+    await check('View CairDrop', 'https://ian9807281.wixsite.com/cairdrop');
+    const selector = page.getByRole('region', { name: '3D Animation and Procedural Art' });
+    await selector.scrollIntoViewIfNeeded();
+    await expect(selector.getByRole('button', { name: 'Next video' })).toBeEnabled();
+    await page.goto('/scotty/');
+    const scotty = page.getByRole('main').getByRole('link', { name: 'https://www.scotty.game/', exact: true });
+    await expect(scotty).toHaveAttribute('href', 'https://www.scotty.game/');
+    await expect(scotty).toHaveJSProperty('target', '');
+    await page.goto('/toy-mania-1/');
+    await expect(page).toHaveURL('/toy-mania/');
+    expect(external).toEqual([]);
+    expect(errors).toEqual([]);
+  });
 });
 
 test('all fifteen canonical pages emit distinct, complete metadata and resolve local resources', async ({ page, request }) => {

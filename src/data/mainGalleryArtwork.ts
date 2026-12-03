@@ -350,7 +350,7 @@ export const animation = [
 
 export const webDesign = [
   { id: "gr-w-01", title: "MetaMental", alt: "MetaMental", image: gr_w_01, description: "Both MetaMental and CairDrop were nonexistent futuristic ideas and concepts that I created products and brands and built a website for them. They were both group\nprojects I did for school work that I played the role of as a web designer in the group." },
-  { id: "gr-w-02", title: "Caridrop", alt: "Caridrop.png", image: gr_w_02, description: "Both MetaMental and CairDrop were nonexistent futuristic ideas and concepts that I created products and brands and built a website for them. They were both group\nprojects I did for school work that I played the role of as a web designer in the group." },
+  { id: "gr-w-02", title: "CairDrop", alt: "CairDrop", image: gr_w_02, description: "Both MetaMental and CairDrop were nonexistent futuristic ideas and concepts that I created products and brands and built a website for them. They were both group\nprojects I did for school work that I played the role of as a web designer in the group." },
 ] satisfies readonly GallerySource[];
 
 export const mobileApp = [

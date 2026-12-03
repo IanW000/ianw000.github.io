@@ -4,8 +4,12 @@ Milestone 8.4 is complete and owner-accepted. The owner approved the
 public SEO metadata, all social previews, About contrast, native
 keyboard bypass, and build separation. The owner retained the existing
 motion behavior and accepted the documented accessibility limitations.
-Milestone 8.5, External Links and Wix Independence, awaits separate
-authorization. See the
+Milestone 8.5, External Links and Wix Independence, is complete and
+owner-accepted. The owner confirmed both independently published Wix
+showcases and accepted the Toy Mania alias and the Seneca, CairDrop
+and Visualhawk corrections. Milestone 8.6 awaits separate authorization.
+See the
+[Milestone 8.5 report](MILESTONE_8_5_VERIFICATION.md) and the
 [Milestone 8.4 report](MILESTONE_8_4_VERIFICATION.md).
 
 Milestone 8.3 is complete and owner-accepted. The narrow project-title fallback

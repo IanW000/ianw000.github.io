@@ -34,7 +34,7 @@ test('Graphic collections remain distinct and carousel can select its last slide
   await animation.getByRole('button', { name: 'Previous video' }).click();
   await expect(thumbnails.nth(2)).toHaveAttribute('aria-pressed', 'true');
   await expect(animation.locator('.project-video-stage')).toHaveCSS('overflow-x', 'visible');
-  await expect(page.getByRole('link', { name: 'View Caridrop' })).toHaveAttribute('target', '_blank');
+  await expect(page.getByRole('link', { name: 'View CairDrop' })).toHaveAttribute('target', '_blank');
 });
 
 test('Graphic lightbox continues from the original photographs through the restored collection end', async ({ page }) => {

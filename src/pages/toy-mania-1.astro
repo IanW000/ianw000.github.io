@@ -1,0 +1,17 @@
+---
+import { projectPath } from '../data/projects/registry';
+
+const destination = projectPath('toy-mania');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toy Mania | Ian Wang Portfolio</title>
+    <link rel="canonical" href={new URL(destination, Astro.site).href} />
+    <meta http-equiv="refresh" content={`0;url=${destination}`} />
+  </head>
+  <body><main><h1>Toy Mania</h1><p><a href={destination}>Continue to Toy Mania</a></p></main></body>
+</html>
