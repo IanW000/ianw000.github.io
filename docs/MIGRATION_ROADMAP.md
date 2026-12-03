@@ -13,7 +13,7 @@
 | 6 — Individual Project Pages | Reconstruct project detail pages, including Other as a mini-project collection at `/other/`. Integrate internal project navigation. | 6.1 through 6.7 complete and owner-accepted. [Report](MILESTONE_6_VERIFICATION.md) |
 | 7 — Mobile & Responsive Design | Refine mobile and tablet layouts and obtain owner review of dedicated adaptations. May follow the initial release. | Deferred / Optional |
 | 8 — Testing & Optimization | Profile, optimize measured bottlenecks, verify browser compatibility, accessibility and SEO, and audit external links and Wix independence. | 8.1–8.6 complete and owner-accepted. [Release candidate verification](MILESTONE_8_6_VERIFICATION.md). [Roadmap](MILESTONE_8_ROADMAP.md) |
-| 9 — Deployment & Domain Migration | With owner approval, use Actions and Pages, verify deployed routes, point Wix-managed DNS to GitHub Pages, validate HTTPS, produce the Owner Maintenance Guide and obtain final acceptance. Preserve the old Wix site and account. | [9.1 plan](MILESTONE_9_1_DEPLOYMENT_PLAN.md) complete and owner-accepted. [9.2](MILESTONE_9_ROADMAP.md#92--initial-github-pages-deployment) is next and has not started. |
+| 9 — Deployment & Domain Migration | With owner approval, use Actions and Pages, verify deployed routes, point Wix-managed DNS to GitHub Pages, validate HTTPS, produce the Owner Maintenance Guide and obtain final acceptance. Preserve the old Wix site and account. | [9.1 plan](MILESTONE_9_1_DEPLOYMENT_PLAN.md) complete and owner-accepted. [9.2 Stage A](MILESTONE_9_2_VERIFICATION.md) awaits owner review. |
 
 At cutover, verify both legacy aliases on GitHub Pages, including the
 Toy Mania URL with and without a trailing slash,

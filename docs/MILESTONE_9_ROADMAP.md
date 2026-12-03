@@ -1,8 +1,8 @@
 # Milestone 9 — Deployment & Domain Migration
 
 Milestone 8 is owner-accepted with a GO recommendation. Milestone 9.1
-planning is complete and owner-accepted. Milestone 9.2 is next and has
-not started. Milestones 9.3–9.6 remain pending.
+planning is complete and owner-accepted. [Milestone 9.2 Stage A](MILESTONE_9_2_VERIFICATION.md) is ready for owner review.
+Stages B and C and Milestones 9.3–9.6 remain pending.
 Feature freeze and desktop-first scope carry forward.
 [Deployment plan](MILESTONE_9_1_DEPLOYMENT_PLAN.md) ·
 [Release verification](MILESTONE_8_6_VERIFICATION.md)
