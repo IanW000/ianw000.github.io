@@ -7,14 +7,15 @@ wrapping navigation and basic narrow-width safeguards remain part of the
 foundation. Dedicated mobile navigation and page design are deferred.
 See the [migration roadmap](docs/MIGRATION_ROADMAP.md).
 
+Production is live at [www.ianwang.info](https://www.ianwang.info/) on accepted release `bc3a686`. The desktop-first delivery and remaining limitations are recorded in the [Project Closure record](docs/PROJECT_CLOSURE.md). See the [Owner Maintenance Guide](docs/MAINTENANCE_GUIDE.md) for content updates, manual publishing, and recovery.
+
 ## Development
 
-The foundation uses static Astro with strict TypeScript and React. The temporary
-home page demonstrates build-time React output and a small hydrated counter.
+The portfolio uses static Astro with strict TypeScript and React islands.
 See [project status](docs/PROJECT_STATUS.md) and [contributor instructions](AGENTS.md).
 
 Local validation uses Node.js 26.13.1 and npm 12.2.3. The exact Node baseline is
-in `.node-version`, which future GitHub Actions jobs can read through
+in `.node-version`, which the deployment workflow reads through
 `setup-node` with `node-version-file`. Supported project engine ranges are
 listed in `package.json`.
 

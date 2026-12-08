@@ -11,15 +11,14 @@
 | 4 — Home Page Reconstruction | Requires verified section inventory, hero assets and approved applicable gallery solution. Rebuild hero, PDF, featured links and lower sections. Measure and reproduce continuous scroll-driven game preview dimming. | Complete. The owner accepted Milestones 4.1–4.6, including the final Hero refinement. |
 | 5 — Main Page Reconstruction | Rebuild Game, Graphic, UI/UX, About and Contact. | Complete and owner-accepted, including the final Contact refinements. |
 | 6 — Individual Project Pages | Reconstruct project detail pages, including Other as a mini-project collection at `/other/`. Integrate internal project navigation. | 6.1 through 6.7 complete and owner-accepted. [Report](MILESTONE_6_VERIFICATION.md) |
-| 7 — Mobile & Responsive Design | Refine mobile and tablet layouts and obtain owner review of dedicated adaptations. May follow the initial release. | Deferred / Optional |
+| 7 — Mobile & Responsive Design | Refine mobile and tablet layouts and obtain owner review of dedicated adaptations. May follow the initial release. | Intentionally deferred |
 | 8 — Testing & Optimization | Profile, optimize measured bottlenecks, verify browser compatibility, accessibility and SEO, and audit external links and Wix independence. | 8.1–8.6 complete and owner-accepted. [Release candidate verification](MILESTONE_8_6_VERIFICATION.md). [Roadmap](MILESTONE_8_ROADMAP.md) |
-| 9 — Deployment & Domain Migration | With owner approval, use Actions and Pages, verify deployed routes, point Wix-managed DNS to GitHub Pages, validate HTTPS, produce the Owner Maintenance Guide and obtain final acceptance. Preserve the old Wix site and account. | 9.1 complete and owner-accepted. 9.2 is open following the initial Pages deployment. The owner accepted the [local R2 hero integration](MILESTONE_9_2_HERO_INTEGRATION_PLAN.md) and [inline Home title font](MILESTONE_9_2_INLINE_FONT.md). DNS cutover remains pending. |
+| 9 — Deployment & Domain Migration | With owner approval, use Actions and Pages, verify deployed routes, point Wix-managed DNS to GitHub Pages, validate HTTPS, produce the Owner Maintenance Guide and obtain final acceptance. Preserve the old Wix site and account. | 9.1 through 9.5 complete and owner-accepted. Production is live at `https://www.ianwang.info/` on `bc3a686`. The [Maintenance Guide](MAINTENANCE_GUIDE.md) is accepted. [9.6 closure](PROJECT_CLOSURE.md) awaits final owner acceptance. |
 
-At cutover, verify both legacy aliases on GitHub Pages, including the
-Toy Mania URL with and without a trailing slash,
-then have the owner update the LinkedIn backlink. Reopen the MetaMental
-and CairDrop free-site URLs after DNS pointing and again after Wix Premium
-Core expires on April 8, 2027.
+Both legacy aliases and both Wix free-site links passed post-cutover
+verification. The LinkedIn backlink update remains owner-operated.
+Recheck MetaMental and CairDrop after Wix Premium Core expires on
+April 8, 2027.
 
 ### Milestone 9 Owner Maintenance Guide
 

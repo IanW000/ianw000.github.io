@@ -3,8 +3,11 @@
 Milestone 8 is owner-accepted with a GO recommendation. Milestone 9.1
 planning is complete and owner-accepted. The owner deployed the site to the
 default GitHub Pages origin and deployed the separate R2 media gateway.
-Milestone 9.2 remains open for the [hero integration decision](MILESTONE_9_2_HERO_INTEGRATION_PLAN.md).
-Milestones 9.3–9.6 remain pending. The feature freeze, desktop-first scope and
+[Milestone 9.2](MILESTONE_9_2_VERIFICATION.md) is complete and owner-accepted
+on the default Pages URL. [Milestones 9.3 and 9.4](MILESTONE_9_3_9_4_VERIFICATION.md)
+are complete and owner-accepted at `https://www.ianwang.info/`.
+Milestone 9.5 is complete and owner-accepted, including the final polish of the [Maintenance Guide](MAINTENANCE_GUIDE.md). The [Milestone 9.6 closure record](PROJECT_CLOSURE.md) awaits final owner acceptance.
+The feature freeze, desktop-first scope and
 [approved browser priorities](ACCEPTANCE_CRITERIA.md#initial-release-browser-acceptance) carry forward.
 [Deployment plan](MILESTONE_9_1_DEPLOYMENT_PLAN.md) ·
 [Release verification](MILESTONE_8_6_VERIFICATION.md)
@@ -39,15 +42,18 @@ Milestones 9.3–9.6 remain pending. The feature freeze, desktop-first scope and
   static poster fallback and the [inline Home title font](MILESTONE_9_2_INLINE_FONT.md)
   in the local preview. The owner accepted the [decision to retain native
   image scheduling](MILESTONE_9_2_IMAGE_SCHEDULING.md). The feature-frozen
-  candidate completed [integrated release verification](MILESTONE_9_2_INTEGRATED_RELEASE.md)
-  with a GO recommendation pending owner approval.
-  Publication, hosted verification and domain cutover remain separate gates.
+  candidate completed [integrated release verification](MILESTONE_9_2_INTEGRATED_RELEASE.md).
+  The owner redeployed `bc3a686` and accepted the hosted release.
+  Domain cutover remains a separate gate.
 - **Rollback.** Keep custom-domain traffic at Wix. Pause dispatches and
   restore the last good Pages release through a reviewed revert if one
   exists. A first-publish exposure issue may need owner-controlled Pages
   disablement.
 
 ## 9.3 — Custom Domain & DNS Migration
+
+Complete. See the [actual verification](MILESTONE_9_3_9_4_VERIFICATION.md)
+and [migration and rollback checklist](MILESTONE_9_3_DOMAIN_MIGRATION_PLAN.md).
 
 - **Objective and scope.** Verify domain ownership, bind the Pages site to
   www, and point apex and www through Wix-managed DNS.
@@ -64,6 +70,8 @@ Milestones 9.3–9.6 remain pending. The feature freeze, desktop-first scope and
   before removing any Pages domain binding.
 
 ## 9.4 — HTTPS & Live Website Verification
+
+Complete and owner-accepted. See the [live verification](MILESTONE_9_3_9_4_VERIFICATION.md).
 
 - **Objective and scope.** Verify certificate issuance, enforce HTTPS,
   and validate live canonical routing, content and interactions.
@@ -89,8 +97,7 @@ Milestones 9.3–9.6 remain pending. The feature freeze, desktop-first scope and
   deployed configuration. The owner rehearses a content edit, publishing
   and recovery procedure and reviews it for independent use. A rehearsal
   can stop before a public publish.
-- **Publishing decision.** Revisit automatic deployment on pushes to main
-  after actual deployment and maintenance procedures are verified.
+- **Publishing decision.** Continue manual workflow dispatch on main. Automatic publishing requires a separate owner decision and workflow change.
 - **Acceptance and gate.** Cover local setup, repository sources of
   truth, text and links, About/contact, résumé, projects and navigation,
   artwork and media preparation, metadata and social previews, local
@@ -102,6 +109,7 @@ Milestones 9.3–9.6 remain pending. The feature freeze, desktop-first scope and
 
 ## 9.6 — Final Release Acceptance & Project Closure
 
+- **Status.** Final owner acceptance pending. Production remains on `bc3a686`.
 - **Objective and scope.** Record public release evidence and owner
   acceptance, and close the migration project.
 - **Prerequisites.** Accepted 9.2–9.5, owner maintenance handoff and

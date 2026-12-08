@@ -1,10 +1,45 @@
 # Milestone 9.2 — Initial GitHub Pages deployment verification
 
-This record preserves the Stage A workflow and local validation evidence.
-The owner subsequently deployed the default Pages site and the separate R2
-gateway. Milestone 9.2 remains open. See the
-[integrated release report](MILESTONE_9_2_INTEGRATED_RELEASE.md) for the
-accepted performance remediation, desktop verification and publication gate.
+**Complete and owner-accepted.** The deployment and hosted acceptance record
+below closes Milestone 9.2. The rest of this report preserves Stage A
+workflow and local validation evidence.
+
+## Hosted release acceptance
+
+| Item | Owner-provided deployment evidence |
+| --- | --- |
+| Release commit and branch | `bc3a686` on `main` |
+| Workflow | Deploy portfolio to GitHub Pages #2 |
+| Status | Success |
+| Total duration | 2m 22s |
+| Build duration | 1m 59s |
+| Deploy duration | 16s |
+| Uploaded artifact | `github-pages`, displayed size 324 MB |
+| Hosted URL | `https://ianw000.github.io/` |
+
+The owner reported PASS for cold-start loading, Home title appearance,
+hero startup and original quality, smooth playback and looping, project
+image loading and scrolling, core navigation and project pages, Graphic
+and UI/UX galleries, About typography and layout, résumé PDF and Contact
+navigation, and desktop cross-browser smoke checks. A focused read-only
+fetch confirmed the published Home HTML contains the approved R2 source,
+inline WOFF2, and canonical `https://www.ianwang.info/`. No regression
+suite or benchmark was repeated. The [integrated release report](MILESTONE_9_2_INTEGRATED_RELEASE.md)
+preserves the earlier browser and artifact evidence.
+
+The macOS Safari experience remains owner-accepted best effort, including
+the recorded Home hero and Video Gallery limitations. Comprehensive
+native Safari compatibility and the deferred iOS and mobile browser
+coverage have no new passing verification.
+
+The owner discarded the old GitHub Desktop stash containing 2,658
+changes after the read-only integrity review of
+`e7a27171ab2dd2e7c5cf8426b8598f7999439faf`. The stash list is empty.
+The independent private backup is retained, and the byte-exact archive
+was present during closure inspection.
+
+The later [Milestones 9.3 and 9.4 closure](MILESTONE_9_3_9_4_VERIFICATION.md)
+records the custom domain, DNS cutover and HTTPS acceptance separately.
 
 ## Starting baseline
 

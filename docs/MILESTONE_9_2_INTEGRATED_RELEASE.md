@@ -1,8 +1,9 @@
 # Milestone 9.2 integrated release verification
 
-**GO for the owner to commit and redeploy after reviewing this report.**
-The release remains feature-frozen and unpublished. Domain migration
-remains a separate approval.
+**Historical pre-publication verification.** This report preserves the
+feature-frozen candidate checks. The owner subsequently published and
+accepted `bc3a686`. See the [hosted closure record](MILESTONE_9_2_VERIFICATION.md).
+Domain migration remains a separate approval.
 
 ## Baseline and accepted changes
 

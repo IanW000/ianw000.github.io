@@ -17,6 +17,20 @@ records the partial Safari evidence and the remaining verification gates.
 
 ## Milestone checks
 
+### Milestones 9.3 and 9.4 closing acceptance
+
+Owner acceptance and independent live checks are recorded in the
+[domain and HTTPS verification report](MILESTONE_9_3_9_4_VERIFICATION.md).
+Both milestones are complete at `https://www.ianwang.info/`, serving
+`bc3a686`. The approved Safari and mobile scope remains in force.
+### Milestone 9.5 owner acceptance
+
+The owner accepted the [Owner Maintenance Guide](MAINTENANCE_GUIDE.md) and its final polish. Milestone 9.5 is complete. The guide covers routine edits, new projects, manual publishing, and recovery.
+
+### Milestone 9.6 final acceptance
+
+Review the [Project Closure record](PROJECT_CLOSURE.md) and confirm the deployed baseline, operational handoff, and accepted limitations. Milestone 7 remains intentionally deferred. Final owner acceptance of Milestone 9.6 and project closure is pending.
+
 | Milestone | Acceptance check |
 |---|---|
 | 0 | Confirm goals, scope, technology, fonts and behavior with the owner. Track unresolved observations. |

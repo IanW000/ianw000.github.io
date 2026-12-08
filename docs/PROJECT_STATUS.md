@@ -10,13 +10,15 @@ showcases and accepted the Toy Mania alias and the Seneca, CairDrop
 and Visualhawk corrections.
 
 Milestones 8.1–8.6 and Milestone 8, Testing & Optimization, are complete
-and owner-accepted. The website is an owner-accepted release candidate.
+and owner-accepted. This established the owner-accepted release candidate for deployment.
 The owner accepted the [Milestone 8.6 verification](MILESTONE_8_6_VERIFICATION.md)
 and the GO recommendation. [Milestone 9.1 deployment preparation](MILESTONE_9_1_DEPLOYMENT_PLAN.md)
 is complete and owner-accepted. The owner has deployed the site on the
-default GitHub Pages origin. [Milestone 9.2](MILESTONE_9_ROADMAP.md) remains
-open for the Home hero delivery decision and verification. Domain migration
-has not started.
+default GitHub Pages origin. [Milestone 9.2](MILESTONE_9_2_VERIFICATION.md)
+is complete and owner-accepted at release `bc3a686`.
+[Milestones 9.3 and 9.4](MILESTONE_9_3_9_4_VERIFICATION.md) are complete
+and owner-accepted. Production is `https://www.ianwang.info/` with HTTPS
+enforced. Milestone 9.5 is complete and owner-accepted, including the final polish of the [Owner Maintenance Guide](MAINTENANCE_GUIDE.md). Publishing remains manual. The [Project Closure record](PROJECT_CLOSURE.md) is ready for final Milestone 9.6 owner acceptance. Production remains at `bc3a686`. Milestone 7 remains intentionally deferred.
 See the
 [Milestone 8.5 report](MILESTONE_8_5_VERIFICATION.md) and the
 [Milestone 8.4 report](MILESTONE_8_4_VERIFICATION.md).
@@ -34,11 +36,10 @@ The owner accepted the [inline Home title font](MILESTONE_9_2_INLINE_FONT.md)
 in the local preview, including the blocked-font check and hero regressions.
 The owner accepted the [decision to retain native image loading](MILESTONE_9_2_IMAGE_SCHEDULING.md).
 All independent Milestone 9.2 performance remediation is locally accepted.
-The feature-frozen candidate completed
-[integrated release verification](MILESTONE_9_2_INTEGRATED_RELEASE.md)
-with a GO recommendation for owner-operated publication after approval.
-Production Home still uses its original Pages source. Separate publication
-approval and final hosted verification remain pending.
+The feature-frozen candidate passed
+[integrated release verification](MILESTONE_9_2_INTEGRATED_RELEASE.md).
+The owner redeployed it and accepted the R2 hero, inline title font, native
+image loading and desktop smoke checks at the default Pages URL.
 
 Milestone 8.3 is complete and owner-accepted. The narrow project-title fallback
 stabilizes DreadArmilla at 390px while preserving loaded typography.
