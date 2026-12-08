@@ -11,6 +11,22 @@ const excluded = [
   '/gallery-check/sample-1-display.svg',
 ];
 
+test('the Home title font is inline and About still uses Kelly Slab', async ({ page, request }) => {
+  const requests: string[] = [];
+  page.on('request', (entry) => requests.push(entry.url()));
+  await page.goto('/');
+  const title = page.getByRole('heading', { name: 'Ian Wang', level: 1 });
+  await expect(title).toHaveCSS('font-family', /^["']?Portfolio Display["']?,/);
+  const home = await request.get('/');
+  expect(await home.text()).toMatch(/data:font\/woff2;base64,[A-Za-z0-9+/]{1120}/);
+  expect(requests.some((url) => /\/fonts\/kelly-slab-/.test(url))).toBe(false);
+  const about = await request.get('/about/');
+  expect(await about.text()).not.toContain('Portfolio Display');
+  await page.goto('/about/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('font-family', /^["']?Kelly Slab["']?,/);
+  expect(requests.some((url) => /\/fonts\/kelly-slab-/.test(url))).toBe(true);
+});
+
 test('the release sitemap lists canonical pages and excludes both legacy aliases', async ({ request, page }) => {
   const robots = await request.get('/robots.txt');
   expect(robots.ok()).toBe(true);

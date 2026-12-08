@@ -1,5 +1,21 @@
 # Architecture decisions
 
+The owner approved [tiered browser support for the initial release](ACCEPTANCE_CRITERIA.md#initial-release-browser-acceptance).
+Desktop Chrome and Edge are the full-functionality targets. Firefox and Brave
+are core-functionality targets. Native macOS Safari is best effort. iOS Safari
+and other mobile browsers are deferred.
+
+The [local Home hero integration](MILESTONE_9_2_HERO_INTEGRATION_PLAN.md)
+uses the private R2 gateway for the existing 1080p60 video and the local
+static poster as a terminal fallback. It keeps application-driven retries
+and alternate media requests out of the failure path. The owner accepted it
+locally. Publication approval and hosted verification remain pending.
+
+The [Home title-only font](MILESTONE_9_2_INLINE_FONT.md) is an inline WOFF2
+subset under the internal name Portfolio Display. The component owns the
+inline face and keeps the existing typography and global full Kelly Slab
+font. The owner accepted the local preview. Image scheduling is separate.
+
 | Decision | Status and trade-off |
 |---|---|
 | Static Astro and file-based routes | Owner approved. Produces independent HTML documents for direct public URLs with no production server. The SPA alternative would require fallback routing and more client JavaScript. |

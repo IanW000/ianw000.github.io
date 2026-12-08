@@ -3,17 +3,20 @@ import DirectionalArrow from "./DirectionalArrow.astro";
 import { Image } from 'astro:assets';
 import poster from '../assets/home/hero-poster.jpg';
 import transition from '../assets/home/hero-transition.png';
+import titleFont from '../assets/home/portfolio-display-kerned.woff2?inline';
 import { featuredProjects } from '../data/homeProjects';
 import { projectPath } from '../data/projects/registry';
 import { introduction } from '../data/homeIntroduction';
 
+const criticalTitleFace = `@font-face{font-family:"Portfolio Display";src:url("${titleFont}") format("woff2");font-weight:400;font-style:normal;font-display:block;unicode-range:U+20,U+49,U+57,U+61,U+67,U+6E}`;
 ---
 
+<style is:inline set:html={criticalTitleFace}></style>
 <section class="hero" aria-labelledby="home-title" data-home-section="hero">
   <div class="backdrop" aria-hidden="true">
     <Image src={poster} alt="" widths={[1024, 1440, 1920]} sizes="100vw"
       format="webp" quality={86} loading="eager" fetchpriority="high" class="poster" data-hero-poster />
-    <video data-hero-video data-source="/videos/home-hero.mp4"
+    <video data-hero-video data-source="https://portfolio-media-gateway.ian980728.workers.dev/home-hero.mp4"
       muted loop playsinline preload="none" tabindex="-1"></video>
     <Image src={transition} alt="" format="png" class="transition" loading="eager" />
   </div>
@@ -54,39 +57,103 @@ import { introduction } from '../data/homeIntroduction';
   if (video) {
     const poster = document.querySelector<HTMLImageElement>('[data-hero-poster]');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let request = 0;
-    const hide = () => video.removeAttribute('data-playing');
+    const startupTimeout = 8000;
+    const stallTimeout = 5000;
+    const sampleInterval = 250;
+    let inView = false;
+    let expected = false;
+    let failed = false;
+    let started = false;
+    let attempt = 0;
+    let watchdog: number | undefined;
+
     const syncPoster = () => {
       if (poster?.currentSrc) video.poster = poster.currentSrc;
     };
-    poster?.addEventListener('load', syncPoster);
-    syncPoster();
-    video.addEventListener('error', hide);
-    video.addEventListener('playing', () => {
-      if (!motion.matches) video.setAttribute('data-playing', '');
-    });
-    function syncPlayback() {
-      if (!video) return;
-      const current = ++request;
+    const suspend = () => {
+      expected = false;
+      attempt++;
+      window.clearInterval(watchdog);
+      video.autoplay = false;
+      video.pause();
+    };
+    const release = () => {
+      suspend();
+      started = false;
+      video.removeAttribute('data-playing');
+      if (video.hasAttribute('src')) {
+        video.removeAttribute('src');
+        video.load();
+      }
+    };
+    const fallback = () => {
+      failed = true;
+      release();
+    };
+    const syncPlayback = () => {
+      if (failed) return;
       if (motion.matches) {
-        hide();
-        video.autoplay = false;
-        if (video.hasAttribute('src')) {
-          video.pause();
-          video.removeAttribute('src');
-          video.load();
-        }
+        release();
         return;
       }
+      if (!inView || document.visibilityState !== 'visible') {
+        if (expected) suspend();
+        return;
+      }
+      if (expected) return;
+
+      expected = true;
+      const current = ++attempt;
       video.muted = true;
       video.autoplay = true;
-      video.src = video.dataset.source ?? '';
+      if (!video.hasAttribute('src')) {
+        const source = video.dataset.source;
+        if (!source) {
+          fallback();
+          return;
+        }
+        video.src = source;
+      }
+
+      let lastTime = video.currentTime;
+      let lastSample = performance.now();
+      let idleTime = 0;
+      watchdog = window.setInterval(() => {
+        if (!expected || document.visibilityState !== 'visible') return;
+
+        const now = performance.now();
+        const time = video.currentTime;
+        // A wrap also changes the media clock. Cap delayed samples so timer
+        // throttling or a busy main thread cannot consume the budget at once.
+        idleTime = started && time !== lastTime
+          ? 0
+          : idleTime + Math.min(now - lastSample, sampleInterval * 2);
+        lastSample = now;
+        lastTime = time;
+        if (idleTime >= (started ? stallTimeout : startupTimeout)) fallback();
+      }, sampleInterval);
+
       void video.play().catch(() => {
-        if (current === request) hide();
+        if (current === attempt) fallback();
       });
-    }
+    };
+
+    poster?.addEventListener('load', syncPoster);
+    syncPoster();
+    video.addEventListener('error', () => {
+      if (video.hasAttribute('src')) fallback();
+    });
+    video.addEventListener('playing', () => {
+      if (!expected) return;
+      started = true;
+      video.setAttribute('data-playing', '');
+    });
     motion.addEventListener('change', syncPlayback);
-    syncPlayback();
+    document.addEventListener('visibilitychange', syncPlayback);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncPlayback();
+    }).observe(video);
   }
 </script>
 
@@ -122,7 +189,7 @@ import { introduction } from '../data/homeIntroduction';
   .introduction h1 {
     margin: 0 0 35px -13px;
     color: var(--color-accent);
-    font: italic 700 clamp(65px, 15.2vw, 155px)/.9 var(--font-display);
+    font: italic 700 clamp(65px, 15.2vw, 155px)/.9 'Portfolio Display', var(--font-display);
     font-synthesis: weight style;
     text-shadow: 1px 1px #c8c8c8, 0 2px #b4b4b4, 0 3px #a0a0a0, 0 4px rgb(140 140 140 / 50%),
       0 0 #787878, 0 5px 10px rgb(0 0 0 / 50%);

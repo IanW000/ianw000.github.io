@@ -2,6 +2,21 @@
 
 Record date, command or review method, result and evidence. Use the [requirements](FUNCTIONAL_REQUIREMENTS.md) for exact scope and [project status](PROJECT_STATUS.md) for current evidence.
 
+## Initial release browser acceptance
+
+| Priority | Browser | Initial release expectation |
+|---|---|---|
+| P0 | Desktop Chrome and Microsoft Edge | Full functionality. |
+| P1 | Desktop Firefox and Brave | Core functionality, including access to content and navigation, core gallery and video interactions, and the Home hero and poster fallback. |
+| P2 | macOS Safari | Best effort. Prefer readable content, basic navigation and a visible Home poster. Comprehensive Safari compatibility is not release-blocking. |
+| P3 | iOS Safari and other mobile browsers | Deferred. |
+
+Do not infer a passing browser verdict from related engine coverage. The
+[Milestone 9.2 hero integration plan](MILESTONE_9_2_HERO_INTEGRATION_PLAN.md)
+records the partial Safari evidence and the remaining verification gates.
+
+## Milestone checks
+
 | Milestone | Acceptance check |
 |---|---|
 | 0 | Confirm goals, scope, technology, fonts and behavior with the owner. Track unresolved observations. |

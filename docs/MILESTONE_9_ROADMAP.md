@@ -1,9 +1,11 @@
 # Milestone 9 — Deployment & Domain Migration
 
 Milestone 8 is owner-accepted with a GO recommendation. Milestone 9.1
-planning is complete and owner-accepted. [Milestone 9.2 Stage A](MILESTONE_9_2_VERIFICATION.md) is ready for owner review.
-Stages B and C and Milestones 9.3–9.6 remain pending.
-Feature freeze and desktop-first scope carry forward.
+planning is complete and owner-accepted. The owner deployed the site to the
+default GitHub Pages origin and deployed the separate R2 media gateway.
+Milestone 9.2 remains open for the [hero integration decision](MILESTONE_9_2_HERO_INTEGRATION_PLAN.md).
+Milestones 9.3–9.6 remain pending. The feature freeze, desktop-first scope and
+[approved browser priorities](ACCEPTANCE_CRITERIA.md#initial-release-browser-acceptance) carry forward.
 [Deployment plan](MILESTONE_9_1_DEPLOYMENT_PLAN.md) ·
 [Release verification](MILESTONE_8_6_VERIFICATION.md)
 
@@ -33,6 +35,13 @@ Feature freeze and desktop-first scope carry forward.
 - **Acceptance and gate.** Strict checks and artifact tests pass in
   Actions, only dist is deployed, and all 15 routes and both aliases pass
   on the default host. Owner accepts initial deployment before 9.3.
+- **Hero delivery gate.** The owner accepted the local R2 source and bounded
+  static poster fallback and the [inline Home title font](MILESTONE_9_2_INLINE_FONT.md)
+  in the local preview. The owner accepted the [decision to retain native
+  image scheduling](MILESTONE_9_2_IMAGE_SCHEDULING.md). The feature-frozen
+  candidate completed [integrated release verification](MILESTONE_9_2_INTEGRATED_RELEASE.md)
+  with a GO recommendation pending owner approval.
+  Publication, hosted verification and domain cutover remain separate gates.
 - **Rollback.** Keep custom-domain traffic at Wix. Pause dispatches and
   restore the last good Pages release through a reviewed revert if one
   exists. A first-publish exposure issue may need owner-controlled Pages

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { easeInOutCubic, scrollDuration } from '../src/navigation/smoothScroll';
 import { expectContactPosition } from './contact-position';
+import { useLocalHeroMedia } from './home-hero-fixture';
 
 const contact = (page: Page) => page.getByRole('heading', { name: 'GET IN TOUCH WITH ME!' });
 const contactLink = (page: Page) => page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'CONTACT' });
@@ -12,6 +13,7 @@ test('the shared easing uses an 800ms symmetric cubic curve', () => {
 });
 
 test('Home logo and HOME animate without replacing the document or hero', async ({ page }) => {
+  await useLocalHeroMedia(page);
   await page.goto('/');
   const video = page.locator('[data-hero-video]');
   await expect(video).toHaveAttribute('data-playing', '');

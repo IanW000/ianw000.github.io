@@ -30,9 +30,13 @@ test('both routes share accessible document defaults and preserve island counts'
     await expect(page.locator('body')).toHaveCSS('color', 'rgb(246, 243, 237)');
     await expect(page.locator('body')).toHaveCSS('font-family', /^Montserrat,/);
     expect(await page.evaluate(() => document.doctype?.name)).toBe('html');
-    expect(await page.evaluate(() => Array.from(document.styleSheets)
+    const fontFamilies = await page.evaluate(() => Array.from(document.styleSheets)
       .flatMap((sheet) => Array.from(sheet.cssRules))
-      .filter((rule) => rule instanceof CSSFontFaceRule).length)).toBe(8);
+      .filter((rule): rule is CSSFontFaceRule => rule instanceof CSSFontFaceRule)
+      .map((rule) => rule.style.getPropertyValue('font-family').replace(/['"]/g, '')));
+    const sharedFaces = ['Kelly Slab', 'Kelly Slab', 'Mitr', 'Mitr', ...Array(4).fill('Montserrat')];
+    const expectedFaces = route.path === '/' ? [...sharedFaces, 'Portfolio Display'] : sharedFaces;
+    expect(fontFamilies.sort()).toEqual(expectedFaces.sort());
   }
 });
 

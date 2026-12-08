@@ -1,7 +1,10 @@
 # Milestone 9.2 — Initial GitHub Pages deployment verification
 
-Stage A is implemented and locally validated, pending owner review.
-Milestone 9.2 remains open. Stages B and C await separate authorization.
+This record preserves the Stage A workflow and local validation evidence.
+The owner subsequently deployed the default Pages site and the separate R2
+gateway. Milestone 9.2 remains open. See the
+[integrated release report](MILESTONE_9_2_INTEGRATED_RELEASE.md) for the
+accepted performance remediation, desktop verification and publication gate.
 
 ## Starting baseline
 

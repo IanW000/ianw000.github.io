@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { heroGateway, useLocalHeroMedia } from './home-hero-fixture';
 
 const video = (page: Page) => page.locator('[data-hero-video]');
 const traffic = (page: Page) => page.locator('[data-home-section="traffic-jam-preview"] img');
@@ -51,10 +52,7 @@ test('hero and following section hold their positions while the video starts', a
   await page.setViewportSize({ width: 1920, height: 1080 });
   let release = () => {};
   const ready = new Promise<void>((resolve) => { release = resolve; });
-  await page.route('**/videos/home-hero.mp4', async (route) => {
-    await ready;
-    await route.continue();
-  });
+  await useLocalHeroMedia(page, ready);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => document.fonts.ready);
   const boxes = () => page.locator('[data-hero-video], .featured, [data-home-section="games-heading"]')
@@ -71,10 +69,11 @@ test('hero and following section hold their positions while the video starts', a
 });
 
 test('hero plays and survives Home and logo activation', async ({ page, browserName }) => {
+  await useLocalHeroMedia(page);
   await page.goto('/?home-check=1');
   await expect(video(page)).toHaveAttribute('data-playing', '');
   await expect(page.locator('[data-hero-poster]')).toBeVisible();
-  await expect(video(page)).toHaveAttribute('src', '/videos/home-hero.mp4');
+  await expect(video(page)).toHaveAttribute('src', heroGateway);
   const playback = await video(page).evaluate((element: HTMLVideoElement) => ({
     muted: element.muted, loop: element.loop, inline: element.hasAttribute('playsinline'),
     width: element.videoWidth, height: element.videoHeight,
@@ -104,6 +103,7 @@ test('hero plays and survives Home and logo activation', async ({ page, browserN
 });
 
 test('an autoplay rejection keeps the original poster visible', async ({ page }) => {
+  await page.route(heroGateway, (route) => route.abort());
   await page.addInitScript(() => {
     Object.defineProperty(HTMLMediaElement.prototype, 'play', {
       configurable: true,
@@ -114,6 +114,7 @@ test('an autoplay rejection keeps the original poster visible', async ({ page })
     });
   });
   await page.goto('/');
+  await expect(video(page)).not.toHaveAttribute('src');
   await expect(video(page)).toHaveCSS('opacity', '0');
   await expect.poll(() => page.locator('[data-hero-poster]').evaluate((element: HTMLImageElement) => element.naturalWidth))
     .toBeGreaterThan(0);
