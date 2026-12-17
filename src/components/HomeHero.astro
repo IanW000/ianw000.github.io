@@ -6,7 +6,7 @@ import transition from '../assets/home/hero-transition.png';
 import titleFont from '../assets/home/portfolio-display-kerned.woff2?inline';
 import { featuredProjects } from '../data/homeProjects';
 import { projectPath } from '../data/projects/registry';
-import { introduction } from '../data/homeIntroduction';
+import { introduction, resumePreviewUrl } from '../data/homeIntroduction';
 
 const criticalTitleFace = `@font-face{font-family:"Portfolio Display";src:url("${titleFont}") format("woff2");font-weight:400;font-style:normal;font-display:block;unicode-range:U+20,U+49,U+57,U+61,U+67,U+6E}`;
 ---
@@ -24,7 +24,7 @@ const criticalTitleFace = `@font-face{font-family:"Portfolio Display";src:url("$
     <h1 id="home-title">Ian Wang</h1>
     <div class="intro-copy">
       <p>{introduction}</p>
-      <a class="home-button resume" href="/resume.pdf" target="_blank" rel="noopener">RESUME<span aria-hidden="true"></span></a>
+      <a class="home-button resume" href={resumePreviewUrl} target="_blank" rel="noopener noreferrer">RESUME<span aria-hidden="true"></span></a>
     </div>
   </div>
   <div class="featured">

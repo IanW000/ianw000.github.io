@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { resumePreviewUrl } from '../src/data/homeIntroduction';
 import { expect, test } from '@playwright/test';
 import { projectPath, projects } from '../src/data/projects/registry';
 
@@ -124,6 +125,13 @@ test('all fifteen canonical pages emit distinct, complete metadata and resolve l
   const localReferences = new Set<string>();
   for (const path of routes) {
     expect((await page.goto(path))?.ok(), path).toBe(true);
+    const resume = page.getByRole('link', { name: 'RESUME', exact: true });
+    await expect(resume).toHaveCount(path === '/' ? 1 : 0);
+    if (path === '/') {
+      await expect(resume).toHaveAttribute('href', resumePreviewUrl);
+      await expect(resume).toHaveAttribute('target', '_blank');
+      await expect(resume).toHaveAttribute('rel', 'noopener noreferrer');
+    }
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.getByRole('main')).toHaveCount(1);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);

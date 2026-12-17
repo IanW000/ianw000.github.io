@@ -1,5 +1,15 @@
 # Project status
 
+## Post-release résumé update · owner-accepted, publication pending
+
+Home now links to the [Google Docs preview](MAINTENANCE_GUIDE.md#résumé) in the local build so saved edits can reach visitors without redeploying. This supersedes the Milestone 4 PDF destination. Keep `public/resume.pdf` as a manual fallback until removal is approved.
+
+Strict checks, both builds, seven focused Chromium tests and six release checks passed. Signed-out Chromium loaded the preview. Button screenshots matched before and after at all four desktop widths in default, hover and keyboard-focus states.
+
+The owner completed all manual acceptance checks and approved the Google Docs résumé integration on 2026-12-16. The owner will publish the change manually through GitHub Desktop and GitHub Actions.
+
+## Migration record
+
 Milestone 8.4 is complete and owner-accepted. The owner approved the
 public SEO metadata, all social previews, About contrast, native
 keyboard bypass, and build separation. The owner retained the existing

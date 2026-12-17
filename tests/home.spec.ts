@@ -131,22 +131,21 @@ test('reduced motion requests no hero video and leaves game artwork clear', asyn
   expect(requests.some((url) => url.endsWith('.mp4'))).toBe(false);
 });
 
-test('résumé is an inline PDF and opens in a separate tab', async ({ page, request, context }) => {
-  const response = await request.get('/resume.pdf');
-  expect(response.ok()).toBe(true);
-  expect(response.headers()['content-type']).toContain('application/pdf');
-  expect(response.headers()['content-disposition'] ?? '').not.toContain('attachment');
-  expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+test('résumé opens the approved Google Docs preview in a separate tab', async ({ page, context }) => {
+  const preview = 'https://docs.google.com/document/d/1bLa8whdpVapn2c7ZE9kra6tlgxfY4iQ1VsqmoUhjJRI/preview';
+  // Exercise real popup navigation without depending on Google in CI.
+  await context.route(preview, route => route.fulfill({ contentType: 'text/html', body: '<title>Preview</title>' }));
   await page.goto('/');
   const resume = page.getByRole('link', { name: 'RESUME', exact: true });
+  await expect(resume).toHaveAttribute('href', preview);
   await expect(resume).toHaveAttribute('target', '_blank');
-  // The headless shell can hand the PDF to a downloader instead of committing it.
-  const [popup, navigation] = await Promise.all([
+  await expect(resume).toHaveAttribute('rel', 'noopener noreferrer');
+  const [popup] = await Promise.all([
     page.waitForEvent('popup'),
-    context.waitForEvent('request', (request) => request.url().endsWith('/resume.pdf') && request.isNavigationRequest()),
     resume.click(),
   ]);
-  expect(navigation.url()).toBe(new URL('/resume.pdf', page.url()).href);
+  await expect(popup).toHaveURL(preview);
+  expect(await popup.evaluate(() => window.opener === null && document.referrer === '')).toBe(true);
   await expect(page).toHaveURL('/');
   await popup.close();
 });

@@ -27,7 +27,7 @@ The production site is [www.ianwang.info](https://www.ianwang.info/). The last a
 | Home introduction | [`src/data/homeIntroduction.ts`](../src/data/homeIntroduction.ts) |
 | Featured projects | [`src/data/homeProjects.ts`](../src/data/homeProjects.ts), `featuredProjects` |
 | About content and contact | [`src/data/aboutContent.ts`](../src/data/aboutContent.ts) and the contact block in [`src/pages/about.astro`](../src/pages/about.astro) |
-| Replace the r?sum? | [`public/resume.pdf`](../public/resume.pdf), keeping the same filename |
+| Update the résumé | Edit the original Google Doc and [check the public preview](#résumé) |
 | Add a game project | [Section D](#d-add-a-game-project) |
 | Edit Graphic or UI/UX galleries | [`src/data/mainGalleryArtwork.ts`](../src/data/mainGalleryArtwork.ts) and [Section E](#e-galleries-and-media) |
 | Update design tokens | [`src/styles/tokens.css`](../src/styles/tokens.css) |
@@ -48,7 +48,7 @@ Astro generates static documents from [src/pages](../src/pages). One `.astro` fi
 | [Content data](../src/data) and [components](../src/components) | Listings, captions, shared galleries and page sections |
 | [Styles](../src/styles) | Tokens, fonts, shared CSS and project conventions |
 | [src/assets](../src/assets) | Approved production inputs imported by Astro and processed into responsive variants |
-| [public](../public) | Stable paths copied directly. Includes MP4s, fonts, résumé and branding |
+| [public](../public) | Stable paths copied directly. Includes MP4s, fonts, the fallback résumé PDF and branding |
 | `asset-library/` | Ignored original media, inventory, review captures and scratch tools. Keep an independent backup |
 | [Astro config](../astro.config.mjs) and [verification config](../astro.verification.config.mjs) | Public `dist/` and verification-only `dist-verification/` builds |
 | [Deployment workflow](../.github/workflows/deploy-pages.yml) | Builds on Ubuntu, runs release checks and publishes only `dist/` to GitHub Pages |
@@ -90,9 +90,16 @@ For a copy or link edit, run strict checks, inspect the changed page in preview 
 
 - **Home.** Edit `introduction` in [homeIntroduction.ts](../src/data/homeIntroduction.ts). Edit `featuredProjects` in [homeProjects.ts](../src/data/homeProjects.ts) for the hero cards, and `homeProjects` for the longer Game Development highlights. Preserve complete data and per-image framing settings. Layout is in [HomeHero](../src/components/HomeHero.astro), [HomeProject](../src/components/HomeProject.astro) and [index.astro](../src/pages/index.astro).
 - **About.** Edit `introduction`, `education`, `work` and `skills` in [aboutContent.ts](../src/data/aboutContent.ts). Edit the contact block in [about.astro](../src/pages/about.astro). Keep the `contact` element ID and update both the visible email and `mailto:` destination together. Check the Contact shortcut from another route.
-- **Résumé.** Replace [public/resume.pdf](../public/resume.pdf) with the approved public PDF. Keep the filename so `/resume.pdf` remains stable. Check the document for unintended personal data and confirm the Home link opens the PDF in a separate tab.
 - **Links.** Shared navigation lives in [siteNavigation.ts](../src/data/siteNavigation.ts), social destinations in [PortfolioFooter](../src/components/PortfolioFooter.astro) and the shared LinkedIn value in [seo.ts](../src/data/seo.ts). Graphic's Wix showcase destinations are `webLinks` in [graphic.astro](../src/pages/graphic.astro), indexed against `webDesign`. Keep that order aligned. For project links, check the project's data and the rendered destination. Use `projectPath(id)` for internal project links.
 - **Existing projects.** Start with the file in [src/pages](../src/pages) and follow its imports to the source data. Some projects use [representative.ts](../src/data/projects/representative.ts). Change copy, imports, gallery records or video records at the source. Keep the old slug unless a URL migration is intentional.
+
+### Résumé
+
+Once the Google Docs link is published, edit the original résumé in Google Docs and wait for it to save. Visitors who open **RESUME** on Home see the latest saved version in a new tab. Content updates require no local PDF replacement, Git commit, build or website deployment.
+
+Keep sharing set to **Anyone with the link — Viewer**. Check the [public preview](https://docs.google.com/document/d/1bLa8whdpVapn2c7ZE9kra6tlgxfY4iQ1VsqmoUhjJRI/preview) in a signed-out window after editing. If access becomes restricted, restore viewer sharing. If the document ID changes, update `resumePreviewUrl` in [homeIntroduction.ts](../src/data/homeIntroduction.ts) and the expected preview URL in [home.spec.ts](../tests/home.spec.ts), then test and publish the link change through the manual workflow.
+
+Keep [public/resume.pdf](../public/resume.pdf) until the owner approves removal. It remains publicly accessible at `/resume.pdf` as a manual fallback. It does not track Google Docs edits or open automatically if Google Docs is unavailable.
 
 ## D. Add a game project
 
@@ -413,7 +420,7 @@ These intervals are reminders for the owner. Follow the actual service deadlines
 | When | Owner check |
 | --- | --- |
 | Monthly | Review Cloudflare Worker requests and errors, R2 usage and billing, and whether the budget alert is active. Review current allowances if pricing or usage changes. |
-| Quarterly | Review content, r?sum? and external destinations. Spot-check project embeds and captions, canonical TLS, and both legacy aliases. The owner handles any LinkedIn backlink update. |
+| Quarterly | Review content, résumé sharing and external destinations. Spot-check project embeds and captions, canonical TLS, and both legacy aliases. The owner handles any LinkedIn backlink update. |
 | Every six months and before risky changes | Review security and dependency advisories. Keep upgrades focused and verify the build and relevant browsers. Verify backup manifests and hashes and test extraction to a scratch directory. |
 | After April 8, 2027 | Reopen MetaMental and CairDrop after the recorded Wix Premium Core expiry and check both showcase links still work. Preserve the original Wix site for rollback. |
 | Before the recorded December 23, 2027 payment date | Verify the renewal notice, payment method, and domain auto-renewal in Wix. The recorded registration is prepaid through January 22, 2028. Refer to [Section I](#i-wix-domain-and-dns) for the distinction between domain and Premium renewal. |
