@@ -24,6 +24,9 @@ const documentDescription = metadata?.description ?? description;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <title>{metadata?.title ?? title}</title>
     {documentDescription && <meta name="description" content={documentDescription} />}
     {metadata ? <SeoHead {path} {metadata} /> : <meta name="robots" content="noindex, nofollow" />}

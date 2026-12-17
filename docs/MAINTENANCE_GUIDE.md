@@ -93,6 +93,10 @@ For a copy or link edit, run strict checks, inspect the changed page in preview 
 - **Links.** Shared navigation lives in [siteNavigation.ts](../src/data/siteNavigation.ts), social destinations in [PortfolioFooter](../src/components/PortfolioFooter.astro) and the shared LinkedIn value in [seo.ts](../src/data/seo.ts). Graphic's Wix showcase destinations are `webLinks` in [graphic.astro](../src/pages/graphic.astro), indexed against `webDesign`. Keep that order aligned. For project links, check the project's data and the rendered destination. Use `projectPath(id)` for internal project links.
 - **Existing projects.** Start with the file in [src/pages](../src/pages) and follow its imports to the source data. Some projects use [representative.ts](../src/data/projects/representative.ts). Change copy, imports, gallery records or video records at the source. Keep the old slug unless a URL migration is intentional.
 
+### Favicon
+
+Export the gold symbol on a transparent background to `public/favicon.png` (32×32) and `public/apple-touch-icon.png` (180×180). Use the larger PNG for the 16×16 and 48×48 sizes and the smaller PNG for 32×32. Package all three sizes into `public/favicon.ico` with transparency preserved. Keep these names so the shared links in [BaseLayout.astro](../src/layouts/BaseLayout.astro) continue to work. Check `/favicon.ico` and the browser tab in a fresh browser profile before publishing.
+
 ### Résumé
 
 Once the Google Docs link is published, edit the original résumé in Google Docs and wait for it to save. Visitors who open **RESUME** on Home see the latest saved version in a new tab. Content updates require no local PDF replacement, Git commit, build or website deployment.
@@ -427,4 +431,4 @@ These intervals are reminders for the owner. Follow the actual service deadlines
 
 Retain rollback media and experimental infrastructure until the owner confirms recoverability and decides what can be retired.
 
-- **Known scope.** Chrome and Edge are full-functionality targets, Firefox and Brave core targets, macOS Safari best effort. Safari previously showed degraded hero and Video Gallery behavior. Dedicated mobile and native iOS verification are deferred. Accepted accessibility limitations include continuous-motion pause controls, caption and audio-description gaps, local media alternatives and PDF accessibility. See [Milestone 8.4](MILESTONE_8_4_VERIFICATION.md). The implicit `/favicon.ico` 404 observed in Chrome is cosmetic, with no other failed Home requests in that sample. A favicon and experimental Worker cleanup are optional future work.
+- **Known scope.** Chrome and Edge are full-functionality targets, Firefox and Brave core targets, macOS Safari best effort. Safari previously showed degraded hero and Video Gallery behavior. Dedicated mobile and native iOS verification are deferred. Accepted accessibility limitations include continuous-motion pause controls, caption and audio-description gaps, local media alternatives and PDF accessibility. See [Milestone 8.4](MILESTONE_8_4_VERIFICATION.md). Experimental Worker cleanup remains optional future work.
