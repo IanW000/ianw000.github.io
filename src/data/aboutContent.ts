@@ -1,8 +1,10 @@
 export const introduction = [
   "Hello! 你好! こんにちは! Salut!",
-  "I’m Ian, a Game Developer passionate about turning complex ideas into engaging interactive experiences. With a background in gameplay programming and real-time simulation, I enjoy tackling technical challenges, exploring new technologies, and finding creative solutions to complex problems.",
-  "I believe great development comes from a balance of technical expertise, creativity, and continuous learning. Whether I'm building gameplay systems, optimizing performance, or experimenting with new ideas, I'm always looking for ways to push my skills further and create something meaningful.",
-  "Beyond development, I value collaboration and communication. I enjoy exchanging ideas, sharing knowledge, and working with people from different backgrounds to bring projects to life. I also believe that being a good developer means more than writing good code — it's about understanding the bigger picture, communicating ideas clearly, and contributing to a team that builds something great together.",
+  "I'm Ian, a Software and Game Developer with a background in gameplay programming, technical art, real-time simulation, tools development, and UI/UX. But beyond my professional experience, I'm someone who has loved video games for as long as I can remember.",
+  "I was fortunate to grow up surrounded by games. At the age of 3, I began exploring game worlds on my GBA and PC, sharing countless wonderful memories with my siblings and friends. During my years at boarding school, when I couldn't play games during the week, I spent my time imagining and designing games of my own. Becoming a game developer was never just a career choice—it was a childhood dream.",
+  "Years later, that dream became a reality. Entering the game industry, however, taught me that pursuing a passion isn't always easy. Despite the challenges, my enthusiasm for games has never faded. Every obstacle has given me another reason to grow, improve, and keep pursuing what I love.",
+  "As a developer, I always try to see games through the eyes of the player. Beyond writing efficient code, creating beautiful visuals, or building sophisticated systems, I constantly ask myself: Is this fun? Does it feel intuitive? How can I make the experience more memorable?",
+  "Ultimately, I hope to create experiences that bring players the same sense of wonder, excitement, and joy that I felt when I first discovered video games as a child.",
 ] as const;
 
 export const education = [
